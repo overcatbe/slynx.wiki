@@ -7,36 +7,59 @@ toolkit (libslynx), its own compositor and window manager (slynx-wm), its own pr
 GLib, no GNOME, no KDE, no Wayland. Born on Slackware (**S**lackware in front, **X** at the end, a lynx in the middle),
 with packages for Slackware, Debian and Arch. Want it on your distribution? Contributors welcome.
 
-**[Principles](Principles)**: what slynx stands for, in ten points.
+## Principles
+
+1. **X11, and only X11.** No Wayland, on purpose (perhaps XLibre later, let's see).
+2. **Written from scratch, independent.** Its own toolkit, compositor and window manager, in C on
+   Xlib and Xft. No GTK, GLib, Qt, GNOME or KDE: `meson test` checks every program on every build.
+   More in [Design](https://github.com/overcatbe/slynx/blob/main/docs/design.md).
+3. **Security built in from the start.** Root only through one small helper and polkit, nothing
+   setuid. A firewall, and a traffic guard that shows which program talks to where. Its own keyring
+   and polkit agent. SSH with keys only, or a password plus a code from your phone. More in
+   [Security](Security).
+4. **Private AI built in.** Your models run on your own machine, with AIcoveSX: chat, pictures,
+   voice. Nothing goes to a cloud.
+5. **Nothing behind your back.** Nothing starts by itself, nothing goes online by itself: only
+   what you press, and then anonymously.
+6. **Says where it writes.** Every file outside its own folders is listed in
+   [Where slynx writes](Where-slynx-writes), and slynx-clean takes them out again.
+7. **One place for settings: slynxsys.** Set things once, properly, then just use the system.
+   Programs stay simple: that's why slynxterm has no menu. More in [One place](https://github.com/overcatbe/slynx/blob/main/docs/philosophy.md).
+8. **Plain text underneath.** Every setting is a file in `~/.config/slynx` you could just as well
+   edit by hand.
+9. **Light and fast by default.** Whatever costs speed (shadows, fades, effects) is something you
+   switch on yourself.
+10. **Programs that do one thing well.** For more, use the specialists (tmux, other terminals,
+    other editors): slynx runs them all.
 
 ## Programs
 
-- **slynxsys**: the heart of slynx, the control center for everything: appearance, programs,
+- **[slynxsys](slynxsys)**: the heart of slynx, the control center for everything: appearance, programs,
   network, sound, screens, security, AI, updates, services and the hardware, in one window with a
   search. No settings scattered over a dozen programs and menus: you set it once, there, and then
   just use your desktop.
-- **slynx-wm**: window manager and compositor in one: no tearing, shadows and fades if you want
+- **[slynx-wm](slynx-wm)**: window manager and compositor in one: no tearing, shadows and fades if you want
   them, games straight through. Up to 8 workspaces, each free or with a tiling template; the pin
   keeps any window on top; Alt+Tab shows every window with a live preview and its title.
-- **slynxbar**: up to four bars at any edge, with launchers, open windows, tray, network and sound.
-- **slynxcal**: a click on the bar's clock shows the month, public holidays if you want them.
-- **slynxnav**: the menu on a right click on the desktop.
-- **slynxcontrol**: the Super key: programs, windows and the system in one view.
-- **millerSX**: the file manager, in Miller columns.
-- **slynxterm**: a quick and quiet terminal, one window, one shell.
-- **slynxedit**: an editor for code and text, with a folder beside it and tabs.
-- **slynxview**: pictures, fitted to the window, the next one with an arrow key.
-- **slynxshot**: screenshots of a region, a window or the whole screen, then crop, pen, marker,
+- **[slynxbar](slynxbar)**: up to four bars at any edge, with launchers, open windows, tray, network and sound.
+- **[slynxcal](slynxcal)**: a click on the bar's clock shows the month, public holidays if you want them.
+- **[slynxnav](slynxnav)**: the menu on a right click on the desktop.
+- **[slynxcontrol](slynxcontrol)**: the Super key: programs, windows and the system in one view.
+- **[millerSX](millerSX)**: the file manager, in Miller columns.
+- **[slynxterm](slynxterm)**: a quick and quiet terminal, one window, one shell.
+- **[slynxedit](slynxedit)**: an editor for code and text, with a folder beside it and tabs.
+- **[slynxview](slynxview)**: pictures, fitted to the window, the next one with an arrow key.
+- **[slynxshot](slynxshot)**: screenshots of a region, a window or the whole screen, then crop, pen, marker,
   blur or a solid box over what nobody should see.
-- **slynxclip**: what you copied stays, even when its program is closed.
-- **slynxlock**: the locked screen, on your desktop's picture.
-- **slynxnote**: notifications and the tray, quiet and in the theme's colours.
-- **slynxtraffic**: shows which program talks to where, and blocks places you never want reached.
-- **slynx-keyring**: keeps your programs' passwords, opened by your login; with its own polkit agent.
-- **slynx-power**: battery, screen brightness, the lid, suspend and hibernate.
-- **slynx-mount**: network places (sftp://) as folders every program can open.
-- **slynxhandle**: on a touch screen, one round handle for the menu and the bar.
-- **AIcoveSX**: AI on your own machine, nothing goes to a cloud.
+- **[slynxclip](slynxclip)**: what you copied stays, even when its program is closed.
+- **[slynxlock](slynxlock)**: the locked screen, on your desktop's picture.
+- **[slynxnote](slynxnote)**: notifications and the tray, quiet and in the theme's colours.
+- **[slynxtraffic](slynxtraffic)**: shows which program talks to where, and blocks places you never want reached.
+- **[slynx-keyring](slynx-keyring)**: keeps your programs' passwords, opened by your login; with its own polkit agent.
+- **[slynx-power](slynx-power)**: battery, screen brightness, the lid, suspend and hibernate.
+- **[slynx-mount](slynx-mount)**: network places (sftp://) as folders every program can open.
+- **[slynxhandle](slynxhandle)**: on a touch screen, one round handle for the menu and the bar.
+- **[AIcoveSX](AIcoveSX)**: AI on your own machine, nothing goes to a cloud.
 
 ## Built in
 
@@ -52,6 +75,12 @@ with packages for Slackware, Debian and Arch. Want it on your distribution? Cont
 
 - **slynxcap**: an Xorg module that makes programs draw fewer frames.
 - **slynx-clean**: takes away again what slynx wrote outside its package.
+
+## Wanted: contributors and packagers
+
+slynx is made on Slackware, with packages for Slackware, Debian and Arch. Want it on your
+distribution, in your language, or something fixed or added? Packagers, translators and
+programmers are very welcome: see [CONTRIBUTING.md](https://github.com/overcatbe/slynx/blob/main/CONTRIBUTING.md).
 
 ## Using slynx
 
