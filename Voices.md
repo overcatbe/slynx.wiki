@@ -18,10 +18,11 @@ whatever you use, and they show up in its menu with their own icons. slynx itsel
 ## Why Fish Audio S2 Pro, and why llama.cpp
 
 We tried several voice models and listened to them side by side, the same text, the same voice.
-S2 Pro won clearly, and the reason is emotion. You write cues into the text, like `[laughing]`,
-`[whisper]`, `[shouting]` or `[sigh]`, right where they belong in a sentence, and it actually laughs,
-whispers or shouts there. The others we tried either ignored such cues or read them out loud as
-words. S2 Pro also copies a voice from a short clip of 15 to 30 seconds. No training, no waiting.
+S2 Pro won clearly, and the reason is emotion. The persona writes cues into its answers, like
+`[laughing]`, `[whisper]`, `[shouting]` or `[sigh]`, right where they belong in a sentence (slynx tells
+every persona that speaks with S2 Pro how to use them), and S2 Pro actually laughs, whispers or
+shouts there. In slynxvoice you can write them yourself, to try a voice. The other models we tried
+either ignored such cues or read them out loud as words. S2 Pro also copies a voice from a short clip of 15 to 30 seconds. No training, no waiting.
 
 It runs on [llama.cpp](https://github.com/ggml-org/llama.cpp), the same program that already runs
 your chat models. That means no Python, no separate voice program, and it works on AMD, NVIDIA or
