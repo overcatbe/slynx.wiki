@@ -6,6 +6,14 @@ Draws the windows' frames and title bars and puts them on the screen without tea
 title bar to move a window. A right click on the desktop opens the menu, a tap on Super opens
 slynxcontrol.
 
+A window's menu: a right click on its title bar, on its button on a bar, or Alt+Space. Minimise,
+Maximise (Restore), Fullscreen, Move and Resize (with the arrow keys, Enter: for a window you can't
+grab), To workspace, Always on top (the pin), On every workspace, Add to a bar…, Close.
+
+A title bar never leaves the screen at the top: a window stops there (or under a bar at the top),
+also when a program places itself; at the bottom its title bar stays above a bar, at the sides a
+part of it stays on the screen. Fullscreen windows aside.
+
 Workspaces: one to start with, up to eight (slynxsys → Appearance → Workspaces). Ctrl+Alt+← and → or
 Ctrl+Alt+1 … 8 change between them; with Shift the window you're in goes along.
 
@@ -25,5 +33,9 @@ gets a folder), Apply. From then on:
 
 Starting again means starting the program again, not its tabs, open files or ssh sessions. Remove
 template is a real reset: the workspace's windows close and its setup is forgotten.
+
+Firefox comes without a title bar: it draws its tabs up there, so it gets no slynx frame and can't
+be dragged into a zone. Switch its title bar on: a right click on its tabs → Customize Toolbar… →
+tick Title Bar (bottom left).
 
 All programs: [Programs](Programs)

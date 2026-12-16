@@ -6,18 +6,23 @@ slynx programs keep what you do often on keys. This is the list.
 
 ## Everywhere
 
-Most of these can be changed (or switched off) in slynxsys → System → Keys.
+Most of these can be changed (or switched off) in slynxsys → System → Keys. A key does one thing:
+one that's taken there asks first ("Alt+F7 is taken by …: use it here instead?"; yes takes it from
+the other), and Alt+Tab, Print, the workspaces' keys, Ctrl+Alt+Escape and the consoles are always
+slynx's. A left Alt, Ctrl, Super or Shift that an active layout puts something else on is listed
+at the Keys page's top right, under Remapped keys (my_keyboard: Left Alt → AltGr).
 
 | Keys | What |
 |---|---|
-| Super | slynxcontrol: pinned programs, all apps, every window, the system |
-| Alt+Tab, Alt+Shift+Tab | the window before; held: this workspace's windows side by side, each a preview and its title (Tab, Shift+Tab or ← → move, letting go of Alt switches, Escape stays, a click picks one) |
+| Super | slynxcontrol: pinned programs, all apps, every window, the system (no Super key: give it another) |
+| Alt+Tab, Alt+Shift+Tab | the window before; held: this workspace's windows side by side, each a preview and its title (Tab, Shift+Tab or ← → move, letting go of Alt switches, Escape stays, a click picks one). With slynxsys → Workspaces → "Alt+Tab: windows of all workspaces" on, the other workspaces' windows come under them, a line each (W2, W3 …): icon and title, no preview; picking one goes there |
 | Alt+F2 | run a command (also "Run…" in the menu) |
 | Alt+F1, Ctrl+Escape | the menu |
 | Ctrl+Alt+T | a terminal |
 | Super+E | the file manager |
 | Super+L, Ctrl+Alt+L | lock the screen |
 | Ctrl+Alt+Delete | lock, suspend, log out, restart or shut down |
+| Ctrl+Shift+Escape | the task manager: what is running, to find and end it (slynxsys → System → Task manager) |
 | Alt+F4 | close the window |
 | Alt+Space | the window's menu |
 | Super+D | show the desktop; again: the windows come back |
@@ -30,10 +35,10 @@ Most of these can be changed (or switched off) in slynxsys → System → Keys.
 | Ctrl+Alt+Left / Right, Ctrl+Alt+1 … 8 | workspaces; with Shift the window goes along |
 | Super+PgDn / Super+PgUp | the next / previous window in a tiling zone's stack |
 | Print, Super+Shift+S | a picture of the screen; of a part |
-| Alt + left drag | move a window |
-| Alt + right drag | resize a window |
+| Alt + left drag | move a window (can be switched off in System → Keys, for programs that use Alt + click themselves, such as Blender) |
+| Alt + right drag | resize a window (the same switch) |
 | Ctrl+Alt+Escape | something holds the mouse and won't let go: it's freed |
-| your own | a key and a command each, in slynxsys → System → Keys → Your own (e.g. Super+KP_Add: `wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+`); a key slynx uses stays slynx's |
+| your own | a key and a command each, in slynxsys → System → Keys → Your own (e.g. Super+KP_Add: `wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+`); a key that's taken asks first |
 
 ## The menu
 
@@ -51,9 +56,14 @@ Most of these can be changed (or switched off) in slynxsys → System → Keys.
 | Ctrl+Shift+C | copy the selection |
 | Ctrl+Shift+V | paste |
 | Shift+Insert, middle click | paste what's selected |
+| Ctrl+Shift+A | select all |
+| Ctrl+Shift+F | find in the scrollback: Enter the next one up, Shift+Enter down, Escape done |
+| Ctrl+Shift+N | a new window, in the same folder |
 | Shift+PgUp / Shift+PgDn, the wheel | scroll back and forth |
+| Shift+Home / Shift+End | to the top / the bottom of the scrollback |
 | mouse | select; a double click takes a word |
-| Shift + mouse | when a program uses the mouse (vim, mc, htop): select and scroll anyway |
+| Ctrl + click | open an address (http://, https://, file://, www.) |
+| Shift + mouse | when a program uses the mouse (vim, mc, htop): select and scroll anyway (Ctrl+Shift+click opens an address) |
 | right click | Copy, Paste, Select all, New window |
 
 ## The command line (bash and most shells)
@@ -98,6 +108,7 @@ Most of these can be changed (or switched off) in slynxsys → System → Keys.
 | Shift+wheel, tilting the wheel | scroll the columns sideways |
 | dragging with the right button | asks on drop: copy, move or link |
 | F5 | reload |
+| F9 | fold the columns on the way here into a strip (also the button between Search and Menu); F9, a click on it or ← out of the first column: all back |
 | Ctrl+N, middle click on a folder | a new window |
 | Alt+Home, Alt+/ | your home, Computer (disks, sticks, shares) |
 | Ctrl+W, Ctrl+Q | close |
@@ -117,6 +128,9 @@ Most of these can be changed (or switched off) in slynxsys → System → Keys.
 | Keys | What |
 |---|---|
 | Ctrl+S | save |
+| Ctrl+Shift+S | save as |
+| Ctrl+N, Ctrl+O | a new file, open a file |
+| Ctrl+/ | comment on or off (the line, or the selection's lines) |
 | Ctrl+R | reload from the disk |
 | Ctrl+W | close the file |
 | Ctrl+F | find; Enter: the next, Shift+Enter: the one before, Esc: done |
@@ -125,6 +139,8 @@ Most of these can be changed (or switched off) in slynxsys → System → Keys.
 | Ctrl+Z, Ctrl+Y | undo, redo |
 | Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+A | copy, cut, paste, select all |
 | middle click | paste what's selected (here or in any other program) where you click |
+| right click | a menu: undo, redo, cut, copy, paste, select all |
+| Ctrl+B | hide or show the folder on the left (a double click on its edge too) |
 | Home | the line's first character; again: its very start |
 | Ctrl+Home / Ctrl+End | the start / the end of the file |
 | Ctrl+Left / Ctrl+Right | a word back / forward |

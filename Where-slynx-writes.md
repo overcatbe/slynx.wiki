@@ -11,6 +11,8 @@ fontconfig look for them. Here is every place outside its own folders, so nothin
   `slynx theme: start` and `slynx theme: end`. Everything else in those files stays as it was.
 - `~/.config/fontconfig/conf.d/50-slynx.conf`: how text is drawn (antialiasing, hinting).
 - `~/.config/kdeglobals`: the colours and fonts for Qt and KDE programs.
+- `~/.local/share/color-schemes/slynx.colors`: the same colours as a colour scheme, which Krita and
+  other programs with a theme menu of their own list as "slynx".
 - missing home folders (Desktop, Documents …) and `~/.config/user-dirs.dirs`, through
   `xdg-user-dirs-update`, as other desktops do.
 
@@ -18,12 +20,18 @@ fontconfig look for them. Here is every place outside its own folders, so nothin
 
 - `~/.config/mimeapps.list`: default programs
 - `~/.config/gtk-3.0/bookmarks`: bookmarks in millerSX
-- `~/.config/xkb`: your own keyboard layout
+- `~/.local/share/icons/slynx-colors`: slynx's icons with their colours written in, for GTK and Qt
+  (Appearance → Render slynx icons for GTK; about 4 MB; switched off, it goes)
+- `~/.local/share/dbus-1/services`: the slynx keyring's files, while it's in use (they make every
+  program's passwords go to slynx-keyring)
 
 ## slynx's own
 
-`~/.config/slynx`, `~/.cache/slynx`, `~/.local/share/slynx` (the keyring, your own languages),
-`~/.local/state/slynx` (the session's log).
+`~/.config/slynx` (slynxmail's mailboxes too), `~/.cache/slynx`, `~/.local/share/slynx` (the keyring,
+slynxvault, slynxcal's lists, your own languages), `~/.local/state/slynx` (the session's log). Two
+programs keep a folder of their own beside them: `~/.cache/slynxmail` (copies of your mails) and
+`~/.local/state/aicovesx` (AIcoveSX's log and the backups of files an AI changed). AIcoveSX's
+personas, chats and writing are yours, in `~/AIcoveSX`.
 
 ## The system, at install
 
@@ -50,18 +58,27 @@ fontconfig look for them. Here is every place outside its own folders, so nothin
 - Passwords & keyring → Move: three optional lines in `/etc/pam.d/system-auth`
 - Browsers: `slynx.json` in the browser's managed policies
 - WireGuard: `/etc/wireguard/NAME.conf`
+- Input → your own keyboard layouts: `/usr/share/X11/xkb/symbols/NAME`, X's own folder, the only
+  place setxkbmap looks. Only files with slynx's line on top (`// slynx: your own layout`) are
+  written or deleted; X's own layouts and files put there by hand are never touched. `slynx-clean`
+  leaves them too: they're yours.
 
 ## Going back: slynx-clean
 
+`slynx-clean` takes it all back out. It comes with slynx: run it **before** removing the package.
+Removed already? The same script is in the source and on GitHub:
 [extras/slynx-clean](https://raw.githubusercontent.com/overcatbe/slynx/main/extras/slynx-clean)
-takes it all back out:
+(`sh slynx-clean`).
 
 ```sh
-sh slynx-clean              # shows what it would take away, changes nothing
-sh slynx-clean --do         # as you: your home (the gtk.css blocks, 50-slynx.conf, slynx's colours in kdeglobals)
-sh slynx-clean --do         # as root: the system (rc.slynx-guard and its rc.local blocks, the log,
+slynx-clean                 # shows what it would take away, changes nothing
+slynx-clean --do            # as you: your home (the gtk.css blocks, 50-slynx.conf, slynx's colours in kdeglobals,
+                            #   slynx.colors, the GTK icon copy, the keyring's D-Bus files)
+slynx-clean --do            # as root: the system (rc.slynx-guard and its rc.local blocks, the log,
                             #   slynx's rc.firewall, its SSH and PAM lines, the browsers' slynx.json)
-sh slynx-clean --do --own   # also slynx's own folders, after asking (the keyring is in them)
+slynx-clean --do --own      # also slynx's own folders, after asking
 ```
 
-Your own lines in those files stay, and `/etc/wireguard` is never touched.
+Before `--own` asks, it says what of yours goes with those folders: slynxmail's mailboxes, slynxvault's
+passwords, the keyring, slynxcal's lists (export what you want to keep first). Your own lines in
+those files stay, `~/AIcoveSX` and `/etc/wireguard` are never touched.

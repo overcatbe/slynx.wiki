@@ -5,6 +5,918 @@
 The downloads, with the full lists, are on the
 [releases page](https://github.com/overcatbe/slynx/releases).
 
+## Next
+
+## 0.4.0
+
+- **slynxvoice, the voice workshop.** Try a voice on any text, with moods, breaths and pauses
+  ([pause 2s]). S2 Pro's settings as a table, each with what it does; Keep this seed; Save sound….
+  How: carry on (each piece hears the one before), all at once, or in pieces; afterwards: speed,
+  loudness, the gap, Denoise. Voices of your own or a persona's: Record, Save, Save as…, and one
+  file to pass on (.voice.zip). The settings are kept with the voice for each model, and AIcoveSX
+  speaks with exactly them.
+- **AIcoveSX: Web, Pictures, Voice under the field are yes or no for every message.** Web: what you
+  wrote is searched first. Pictures: every answer gets a picture the persona describes. Voice: read
+  aloud, after its picture. An image server that can't be reached: one on this machine paints, and
+  a line says so. An answer you stop gets neither.
+- **Every answer remembers what it was made with** (chat.json): the switches, the search, its
+  picture's description, its sound with the voice and the seed. Its window (✎): Answer, Thinking,
+  Voice (the seed, 🎲 another throw, Speak, Save sound…), Picture (its description, the picture
+  window, Save picture…, Paint one). Say it again rolls new dice; changed words keep the seed.
+  Chats from before (chat.txt) aren't opened any more.
+- **Story so far is each chat's own:** folded at the top, ◀ older · newer ▶ through the summaries
+  before, right-click a message → Add to this chat's story. The persona keeps About me, World, and
+  Style and rules.
+- **Models on this machine** (slynxsys → AI → Defaults): the chat model, the picture server and the
+  voice stay loaded together while they fit in the GPU's memory (measured, not guessed: AMD, NVIDIA
+  or the computer's memory); otherwise what isn't needed steps aside and the chat model comes back
+  right after. Recommended for each machine. A helper that's busy is never cut off.
+- **Voices are S2 Pro**; the VoxCPM voice configurator isn't used any more. **AIcoveSX** has its
+  armchair icon again; the log strip copies (drag over lines, Ctrl+C).
+
+- **slynxmedia, recording the screen and its sound.** Picture: the whole screen, a window (click it)
+  or a region (drag a frame), or none; the camera; sound: what's playing and the microphone. Each
+  its own track in the file, nothing mixed: the editor (later) turns them up, down, off, cuts them
+  and puts the camera where it likes. Record, Pause,
+  Resume, Stop. Everything goes into a project, a folder of its own in ~/slynxmedia, named by the
+  date and time, renamable. The graphics chip makes the video where it can (VAAPI, NVENC); ffmpeg
+  does the recording. It opens quiet: nothing is read until ▶ Preview or Record; the microphone
+  and the camera are off at every start.
+  slynxsys → Programs → slynxmedia: the projects folder, 30 / 60 fps, the preview at start.
+  One program's sound only; a red dot in the tray while it records (a click stops); slynxmedia
+  --record / --pause / --replay for keys of your own; a replay buffer that keeps the last seconds
+  (off as it comes).
+  **Edit**: the recordings on a timeline, a row per track (each with its small pictures or its
+  waveform; switched off whole, a sound row's volume), cut at the playhead, delete a part (the
+  gap stays, or closed in every row), drag parts along, undo; the preview, Play with sound, and
+  Export, its format, size and name asked each time: MP4, MKV, WebM (AV1), or the sound only as
+  MP3, Opus, FLAC or WAV.
+- **slynxsys → AI, rebuilt: Defaults · Machines · Chat · Pictures · Voice · Listen · Search.**
+  Defaults: which model, image server, voice, speech to text and web search AIcoveSX takes when a
+  persona doesn't say (Auto: the one that runs, else the first; another machine's too), and when
+  what nobody uses stops: the model and now every helper too; a helper that's busy counts as used.
+  Models is called Chat.
+- **The AI helpers start by themselves.** Each tab finds its program and its models and lists them
+  with ▶, no command line to write: Listen (whisper.cpp's whisper-server, a Whisper per model, the
+  language you speak), Pictures (stable-diffusion.cpp's sd-server with Z-Image, Qwen-Image or
+  FLUX.2, also from plugged-in drives), Voice (Fish Audio S2 Pro through llama-server, downloaded
+  right there), Search (a SearXNG of your own). What isn't found can be set in its fields. One of a
+  kind runs at a time.
+- **AIcoveSX speaks with Fish Audio S2 Pro.** A persona's voices: a clip of 15 to 30 s (a file, or
+  recorded right there), how it speaks, whose voice it is; Speak tries one. Sound tags: [laughing],
+  [whisper] … in its answers are heard, not shown, and one short how-to (Voice cues…) tells every
+  persona with S2 Pro how to use them. A take gone wrong: right-click the answer, Say it again.
+  S2 Pro is Fish Audio's, for personal, non-commercial use. Built with Fish Audio.
+- **AIcoveSX personas as zips.** Export… and Import… under + New: its picture, memories, LoRA (the
+  file, or a link checked against its checksum), knowledge, jobs (they arrive paused) and its voice
+  (only with a second tick: your own or a made-up one, and you're responsible for it). An imported
+  persona arrives with no rights: no files, no machines.
+- **Everything of a persona in its folder**, its LoRAs and voices too: trashed, exported or copied,
+  it all goes along. The persona window in parts: Pictures, Voice, Chat settings. Painting on
+  another machine, its LoRA is copied there first.
+- **slynxterm's scroll bar is always there** when there's a scrollback, ready to drag back to the
+  start. Output no longer pulls you down while you're scrolled back (typing and pasting still do), so
+  the bar stops jumping in and out at every new prompt (brobr).
+
+## 0.3.3
+
+- **slynxsaver, the screensaver.** Off as it comes: System → Power → Screensaver after. What it
+  shows is set in slynxsys → Programs → slynxsaver, with a preview and Test now: the slynx clock (two
+  cards that flip every minute, slynx's own digits; background, cards and digits in your theme's
+  colours), the lynx (your theme's colours flowing through it, drifting slowly), pictures from a
+  folder (shuffled, fading, every 10 s … 5 min), fortunes (one a minute, as slynxlock has them set)
+  or a command of your own (it gets XSCREENSAVER_WINDOW). A key or the mouse ends it and goes
+  nowhere else; when the lock comes, it goes on over the locked screen.
+- **slynxbar's volume popup:** every program playing with its own volume, and the microphone: who
+  records from it, and its Mute.
+- **slynxnav:** Tools (Run … Create file) and Session (Lock screen … Shut down) as folders; in
+  slynxsys a row dragged out stands on its own. Show all and Nav settings… at the bottom, New
+  category… above the menu.
+- **slynxterm:** the scrollbar can be dragged; a click above or below its thumb jumps a screen.
+
+## 0.3.2
+
+- **slynxmail: tags, and they are groups.** Yours only (none until you make one), each with a name
+  and a colour. A right click on mails → Tag ▸ puts their sender into that group (or out of it):
+  every mail from them, old and new, shows the group's colour, and a sender in two groups gets both
+  colours. A sender who isn't a contact yet becomes one right then; a contact's card has a Tags line.
+  Mail from a mailing list counts as from its list (GitHub: each repository on its own). An open
+  mail shows its tags over the subject; a click on one lists all mail with that tag. With your
+  first tag a tag picker comes into the bar; slynxsys → Programs → slynxmail → Tags renames,
+  recolours, reorders and deletes them.
+- **slynxedit: suggestions as you type** (slynxsys → Programs → slynxedit, off at first), as in
+  slynxterm: the rest of a word quiet after the cursor at a line's end; → takes it.
+- **slynxlock:** the keyboard layout menu as in slynxsys → Input, with variants.
+- **Default programs:** "Not chosen" now really takes your choice away; Apply writes only what you
+  changed.
+- **Contacts:** a Region field (state, province, region).
+- **Fixes:** slynxmail no longer crashes when closed; "Saved" shows at once.
+
+## 0.2.10
+
+- **Your own keyboard layouts, in X's own folder:** a layout only in ~/.config/xkb was listed but
+  never loaded, since setxkbmap looks only in X's folder (/usr/share/X11/xkb/symbols). Now Save in
+  slynxsys → Input puts it there (root's password, through slynx-roothelper), with slynx's line on
+  top; Delete takes it out again. X's own layouts and files put there by hand are never touched. A
+  file still only in ~/.config/xkb shows as "not in X's folder yet": Edit, then Save.
+- **Layout variants in a flyout:** in slynxsys → Input, a layout with variants opens them beside it
+  (▸): Serbian → "Cyrillic, ZE and ZHE swapped", "Latin, Unicode, QWERTY" … X's own, no file of
+  your own needed. Kept as XKB writes them (`rs(yz)`), set with the same one setxkbmap line.
+- **Menus jump by letter:** in every slynx menu a letter goes to the next item starting with it.
+- **The clipboard history after a restart, if you want:** slynxsys → Programs → slynxbar → Widgets →
+  Clipboard, "Keep them after a restart" (off at first): the remembered texts also go to
+  ~/.local/state/slynx/clip-history, readable only by you, and are back at the next login. Switched
+  off, the file goes at once. Passwords marked as secret are never kept, on disk or not.
+- **slynxterm, selecting more than a screen:** drag past the top or bottom of the window and it
+  scrolls on by itself (faster the further out), the selection with it; or click where it starts,
+  scroll, and Shift+click where it ends (as in xterm and VTE).
+
+## 0.2.9
+
+- **The root password on Arch, Manjaro and other systemd distributions:** since polkit 127 its
+  password checker (polkit-agent-helper-1) isn't setuid there any more but waits behind a socket
+  (/run/polkit/agent-helper.socket). slynx's polkit agent only knew the old way, so every password
+  looked wrong (pamac, Open as root, slynxsys). Now it asks at the socket first, as polkit's own
+  agent library does, and starts the checker itself only where there's no socket (Slackware).
+
+## 0.2.8
+
+- **slynxlock: an on-screen keyboard.** A keyboard button beside the eye opens slynxkbd's keys at
+  the bottom of the locked screen, so a machine with no keys at hand (a tablet, a convertible
+  folded back) can be unlocked too. Its keys type straight into the password line, in the layout in
+  use, dead keys and AltGr included; no XTest, nothing outside the lock sees them. Closed, nothing of
+  it runs. slynxkbd and slynxlock share one board now (apps/kbd/board.c).
+- **slynxlock on two monitors:** the password line, the layouts and the fortune sat in the middle
+  of the whole screen, on the seam between two monitors. Now they're in the middle of the main
+  (primary) one, and move there again when a monitor comes or goes.
+- **Two monitors, the rest of it:** slynxsys, slynxview, slynxcal's year and AIcoveSX's windows
+  took their size from the whole screen, so on two monitors they opened across both. Now they open
+  sized for the monitor under the mouse (where slynx-wm puts them). slynxcontrol (Super) fills the
+  monitor with the mouse instead of stretching over all; notifications show top right of the main
+  monitor, where the bar is; slynxsys's small windows by the mouse stay on its monitor. New in
+  libslynx: sx_pointer_monitor().
+
+## 0.2.7
+
+- **Two monitors or more** (one X screen, as NVIDIA's driver and xrandr set them up): slynx-wm and
+  slynxbar knew only the whole screen, so a maximised window spread over both and the bar ran across
+  both. Now one workspace still spans them all, but a window maximises, goes fullscreen, takes a half
+  (Super+← / →) and snaps at an edge on the monitor it's on (the seam between two is crossed, not
+  snapped at); a new window opens on the monitor under the mouse, a dialog over its window. A tiling
+  template counts on every monitor: each has the template's zones, a window is dragged into a zone
+  on either, and the programs a template starts land on the main monitor. slynxbar sits on the main
+  monitor (xrandr's primary) and keeps room only there. Unplug a monitor and its windows come over to
+  the others (zones into the same zone); the bar follows a new primary.
+- **slynxkbd, an on-screen keyboard** (off until switched on: slynxsys → Programs → slynxkbd). Along
+  the bottom of the main monitor, above a bar there, in the theme's colours; windows make room for
+  it. It never takes the focus: the keys go to the window you type in (XTest), in the layout in use,
+  and show what they type (us, Greek, your own; it follows a switch). Shift, Ctrl, Alt, AltGr and
+  Super are sticky (once: the next key, twice: kept). Shown and hidden by slynxbar's new keyboard
+  button (Widgets → On-screen keyboard), a swipe up from the touch handle (which then sits above it),
+  or its ⌄ key. Three sizes. Not on the lock screen. Needs libxkbcommon (stock everywhere).
+- **slynxsys → Server → Remote machines** shows what ssh will really use for each machine (`ssh -G`:
+  user, address, port, key), so a `User` from `Host *`, wildcard blocks, `Match` and `Include` count
+  as they do for ssh. A `Host` line with several names shows each of them (it was left out).
+- **slynxterm links**: the one under the mouse is underlined (the hand pointer), also an address
+  that runs on over lines slynxterm wrapped itself. OSC 8 links (`ls --hyperlink`, gcc, git,
+  systemd: text that stands for an address) work: underlined, their real address in a tip, opened
+  with Ctrl+click like the others, but only http(s), mailto and files on this machine
+  (`file://thishost/…`). Kept in the cells without making them bigger.
+
+## 0.2.6
+
+- **The harmony wheel is a disc**, as colour wheels usually are: the hue round, white in the middle,
+  and a bar beside it from full colour down to black. A dot moves anywhere on it (how strong), the
+  bar makes the dot last touched brighter or darker. In Appearance and in slynxterm's colours.
+
+## 0.2.5
+
+- **slynxmail: a contact book** (Contacts, or Ctrl+Shift+C): names, addresses, numbers, postal
+  addresses, birthdays and notes; no pictures. Import from a .vcf (any vCard) or a .csv (Google's or
+  Outlook's export: contacts.google.com → Export), Export into a .vcf. Duplicates are shown side by
+  side, and only merged (nothing lost) or kept apart when you say so. A right click on an address in
+  a mail: Add to contacts…; To, Cc and Bcc suggest your contacts first. Block… puts a contact's
+  addresses on the spam list (never their domain), and a blocked domain never sends a contact's mail
+  into Junk. One sealed file, its key in
+  your keyring (any: slynx-keyring, gnome-keyring, KWallet, KeePassXC), or a password of its own
+  when there is none. slynxcal shows the birthdays and anniversaries as a list of their own.
+- **slynxmail: back from the Trash**: right click on a mail in the Trash → Back to …: where it was
+  (the folder slynxmail trashed it from), else the Inbox.
+- **slynxedit**: File → Quit (Ctrl+Q); while Compare's marks are on, the two sides scroll together,
+  the lines both have kept level.
+- **Paths complete as you type**: in millerSX's location, slynxedit's Save as, slynxshot's path,
+  slynxsvg and slynxsys' folder and file fields, what's on disk shows under the field; Tab fills in
+  as a shell does. Never on a network mount (a dead server can't freeze the window).
+- **millerSX: Paste as link** (Ctrl+Shift+V, or the right-click menu): links to what you copied,
+  where a paste would put it.
+- **slynxmail in the tray while it runs**: its logo with the unread count; a click brings it to the
+  front. The window is never hidden (minimised: in the bar, as every window).
+- **slynxlock: the keyboard layout under the password line**, a dropdown: yours first, then every
+  layout X knows. Only for the password: unlocked, the keyboard is exactly as it was before, your
+  settings untouched.
+- **A Fedora package**: every release now also has an `.rpm` for the current Fedora (also added
+  to 0.2.4's downloads). Pick "slynx" at the login screen.
+- **The Arch package on OpenSSL 3**: it installs on Manjaro (its openssl is 3.5) and on current
+  Arch, where pacman brings openssl-3 along.
+- **The six fun languages complete**: Pirate (and its salty grown-up one), Wizard, Wienerisch,
+  LOLCAT and USS Enterprise speak every text now.
+
+## 0.2.4
+
+- **slynxcal: several days at once**: drag across the days in the year (or click the first, then
+  Shift+click the last) and the new date's window opens with its first and last day filled in:
+  school holidays, a trip.
+- **slynxcal: a list's window**: right click a list → Open…: every date in it, sorted, a search on
+  top, Add…, Edit… (or a double click) and Delete.
+- **The colour chooser has a Use button**: Use or Enter takes the colour and closes it (a click
+  outside or Escape still close it too). Opened from a menu (slynxcal's Colour…), its keys no
+  longer went to the window behind it: a closing menu took the chooser's hold on the keyboard along.
+- **The desktop's gradient at any angle, and there and back**: Appearance → Edit → Desktop offers
+  A, A → B or A → B → A, and an Angle (0 up, 90 right, 180 down: 160 is a gentle diagonal) for
+  the gradients; slynx-wm, the lock screen and the previews draw it alike (sx_gradient_new). Older
+  themes' vertical and horizontal still read, and are written as 180 and 90 from now on: at the
+  next login your themes are tidied once more, and an imported one is converted too.
+- **Notifications go without opening**: each bubble has a × at its top right, and a right or a
+  middle click closes it too, without opening anything (five YouTube bubbles, gone without five
+  windows). A left click still opens it, as before.
+- **A tint keeps the desktop**: Appearance → Edit → Windows → Tint on a theme you loaded or made by
+  hand no longer works its desktop's colours out anew; they stay, as your own.
+- **slynx's own programs as defaults**: in a slynx session, mail links open slynxmail, calendars
+  slynxcal, folders millerSX and PDFs slynxview unless you chose others (as text → slynxedit and
+  pictures → slynxview already did). Default programs shows the terminal that's really used when
+  none is chosen.
+
+## 0.2.3
+
+- **Default programs: slynx's own first** (thanks, random_guy): in slynxsys → Programs → Defaults
+  each kind's list starts with slynx's program for it, right after "Not chosen" (slynxedit, slynxmail,
+  slynxcal, millerSX, slynxterm, slynxview), listed even where its file doesn't name the type.
+- **The keyring, switched off, stays off** (thanks, random_guy): started anyway (another desktop's
+  startup, by hand), slynx-keyring is only polkit's agent and leaves passwords alone, instead of
+  offering a new keyring while a program asks for its own password.
+- **No more two password windows at once**: while slynx-keyring asks for its password, programs wait
+  for it (up to 2 minutes) instead of giving up after 5 seconds and asking themselves.
+- **Office files in Default programs**: Documents, Spreadsheets and Presentations; with
+  nothing chosen anywhere yet, the office suite that's installed (LibreOffice, OnlyOffice, Calligra,
+  AbiWord, Gnumeric, WPS) is picked, and Apply keeps it.
+- **slynxmail: Trash it and Delete now** (random_guy): Del (and the bin on a row) moves a mail into
+  its mailbox's Trash folder; Shift+Del deletes it on the server for good, asked first. In the Trash
+  already, Del asks too: it's for good then.
+- **slynxedit: File → Recent files** (random_guy): the last 10 files, the folder they're in beside
+  each; a click opens it (its folder on the left when it's elsewhere).
+- **millerSX: Count all can be stopped** (random_guy): while it counts, its button says Stop; the
+  size counted so far stays ("Stopped: 191 GB, 521 524 files so far"). The button sits at the row's
+  right end now, so it doesn't run away while the numbers grow.
+- **The cursor behind an emoji**: in slynxedit (and AIcoveSX's editors, Compare) the cursor, a
+  click and the selection were a letter off on a line with an emoji or a Chinese character: they're
+  two columns wide, as in a terminal, and drawn on their own place in the grid now.
+- **Themes are data, nothing else**: a saved theme is written without comments and without
+  colour names nothing uses; a new one no longer carries the comments of the theme it started from.
+  Import writes it the same way, and so are the themes that come with slynx.
+- **Terminal is terminal**: slynxterm's opacity, copy on select and right click are its own
+  settings now (slynxsys → slynxterm, `~/.config/slynx/term`), not the desktop theme's. What a
+  theme still says (`terminal-…`) moves over once, and saved themes leave it out.
+- **Pictures that come with a theme**: Import copies a theme's picture into your wallpapers
+  folder (`~/.local/share/slynx/wallpapers`), named after the theme (`Morning_Frost.jpg`); a picture
+  named in a theme is looked for there first, then in slynx's. Export puts it beside the theme with
+  the same name (`Cobalt_Dawn.slynxtheme` + `Cobalt_Dawn.jpg`); slynx's own (`slynx.svg`) is only
+  named. Deleting a theme takes its picture along when no other theme uses it.
+- **Theme info on demand**: Made by and About sit behind ▸ Theme info in Appearance → Edit.
+- **Five themes** ship with slynx: Cobalt Dawn (new), and slynx, sunny, mars and
+  TheOriginalSlynx in their new looks.
+- **Theme files without spaces, and .slynxtheme**: saved themes are named with `_`
+  (`Cobalt_Dawn`), the theme keeps its name inside; Export and slynx.org give
+  `Cobalt_Dawn.slynxtheme`, Import takes either. The Themes list shows only real themes (no
+  README or picture from a theme repo) and each under its own name. The login tidy renames yours.
+- **A theme change never touches your fonts**: slynxterm and AIcoveSX's text open their fonts
+  again only when the fonts changed (libslynx counts that, `fonts_serial`), never for a colour.
+- **Your themes in the new format, at login** (temporary): slynx-wm writes the theme in use and
+  your saved ones clean once: no comments, no fonts, nothing of the terminal, with `theme-author`
+  and `theme-about`. A clean one stays as it is. In for 0.2.3 and 0.2.4, out in 0.2.5.
+- **slynxterm's colour wheel without the random button**: your own terminal colours come from
+  the wheel and the harmonies only.
+- **No terminal theme chosen: Theme colours**: the terminal follows the desktop theme until
+  you pick a terminal theme of your own (it was black and white, or two hidden theme lines).
+- **Fonts are yours, not the theme's**: they live in `~/.config/slynx/fonts` and lie on top
+  of every theme. Themes no longer carry them (Save, Import, Export leave them out), and the
+  Fonts tab no longer rewrites all your saved themes. Your theme's fonts move over once.
+- **Made by and About**: Appearance → Edit has a field for who made the theme and one for a
+  line about it (80 characters, text only), with a dice that writes the line from the theme itself.
+  Themes shows both under the theme's name. A theme saved as new doesn't take the old one's: no
+  author, and the line in words, unless you typed them.
+- **The 3D look in the theme preview**: Appearance's preview (and the saved themes' pictures)
+  shows it as the windows do: title bar and buttons raised, the field sunk.
+- **The eye in every password question** (thanks, random_guy): slynxmail's at start, slynx-mount's,
+  the keyring's: a click shows what you typed, another hides it again.
+- **millerSX and links to nothing** (thanks, brobr): a link whose target is gone made its name look
+  free, so making a link of that name failed with "no permission, or the disk is full?", and a
+  paste, a Put back or Save as .diff could go over it without asking. A dead link counts as there
+  now: a new link gets "name (2)", a paste asks Replace / Skip / Keep both.
+- **Links open in your browser again**: a link from a mail (and every web address slynx hands to a
+  program whose Exec line has %u or %U, such as Chromium) arrived as file://https://… and the
+  browser stayed empty. Only a file path gets file:// before it now.
+
+## 0.2.2
+
+- **slynxsys → Hardware, the processor's temperature with zenpower** (SCerovec): Ryzen machines on
+  the zenpower driver (instead of k10temp) said "not told"; its Tctl (else Tdie) counts now.
+- **slynx speaks Spanish** (Español), and German and Greek are complete again: every text of every
+  program, translated on a machine of our own (a local model, never a cloud), with a proofreading
+  pass and `msgfmt --check`. Corrections from people who speak them are very welcome in `po/`.
+
+- **Task manager** (slynxsys → System, **Ctrl+Shift+Escape** from anywhere): what is running, to find
+  and end it calmly. Rows stay where they are (only the numbers change), a click on a column's name
+  sorts once, the selection stays on its process. Find by name, command or PID; your own or
+  everyone's; End, Kill, or End all of a program (what a game under Wine leaves behind); the picked
+  one's command, folder, parent and start below. The Monitor has a button to it. Nothing on screen
+  moves by itself: where you scrolled to stays, an ended process keeps its row ("ended", no
+  buttons) until the tidy every 20 seconds, and rows gone above the screen scroll the list along.
+  The list reaches the window's bottom; its columns are dragged wider at their names' edges.
+- **slynxedit, column view from a tab** (brobr): a tab's right click says what it does: Column view
+  (not split yet), Move to the left / right column (greyed when its column would be left empty),
+  Back to tabs. A tab dropped in its own row, even past the last tab, only moves along the row;
+  column view needs the drop in the text below.
+- **Links to nothing are shown as such** (brobr): millerSX greys the name and puts the link emblem
+  on the warning colour (the preview says where it pointed, "missing"); slynxedit's folder side
+  marks it with a warning sign and "(points to nothing)".
+- **slynx-wm: no frame round invisible windows.** A program's hidden helper window (InputOnly, e.g.
+  xdg-desktop-portal-gtk's after a game) got a frame of its own that nothing could close. Such
+  windows are never framed now, and the session log names every window slynx-wm takes in.
+- **millerSX, folder sizes on demand** (random_guy): a folder's size is counted by itself only as far
+  as it makes sense. A huge one stops after 2 seconds or 100 000 files ("Huge folder: …") with
+  **Count all** beside it; disks mounted inside are only counted then. slynxsys → Programs →
+  millerSX → **Folder sizes**: Always, Not on network disks (the default) or Never, where a
+  **Count** button does it.
+- **millerSX, F9 folds the columns on the way here** (random_guy): working deep down, every column
+  left of the one you're in folds into a narrow strip ("‹ 5"); F9 again, a click on the strip, or
+  ← out of the first column shown brings them back. The same as a button between Search and Menu,
+  lit while folded.
+- **AI → Stop all**: one button at the right of the AI tabs (and in AIcoveSX's top bar) stops the
+  model and every helper marked for it (pictures, voice …).
+- **Image servers get the GPU**: a helper marked "never on together with a model" stops the model
+  first; AIcoveSX starts it again afterwards and the answer goes on.
+- **AIcoveSX keeps an answer that only thought** (stopped, or out of length while thinking), with a
+  note and "answer again"; your last message without an answer has "answer again" too.
+- **AI tabs say which other machines are in use**, with a Machines… button.
+- **Listen: talk instead of typing.** AI → Listen (whisper.cpp's whisper-server), and in AIcoveSX
+  hold the microphone beside Send, talk, let go: the words land in the message field.
+- **AIcoveSX, machines for personas**: a persona can be given other machines to look after (its
+  window → Machines). Looking runs by itself; a command only with your yes, and only once you allow
+  commands at all (look only is the default), over its own restricted key (Make its key). Starter
+  persona **Scotty**, a Scottish chief engineer who keeps an eye on your machines. No fixed number of
+  tool rounds any more: past 70 % of the context the older ones are summed up.
+
+- **slynxbar: windows dragged into place**: press a window's button, move it along the bar, and the
+  others make room as it passes; let go where you want it. A click stays a click (to the front,
+  minimise, ×); a grouped program moves as one, and its list now opens when you let go. With all
+  workspaces shown, a window moves among its own workspace's.
+
+## 0.2.1
+
+- **slynxmail, Check connection**: in a mailbox's window, beside Save: what's in the fields right now,
+  tried in the background (logged in and out again, nothing saved, nothing sent); the answer right
+  there, for incoming and outgoing ("Incoming: logged in.  Outgoing: …: Connection refused"), so
+  with several mailboxes you see whose it is (random_guy).
+
+## 0.2.0
+
+- **millerSX, the trash of network disks** (NFS, SMB, SSHFS …): looked at in the background, so a
+  server that stopped answering never holds millerSX; after Delete there the cat wakes up at once
+  (brobr, for millerX).
+- **millerSX, Compare**: the older file is the old one, whatever the order you picked them in; its
+  own window got **Swap sides** and **Save as .diff…** (brobr, for millerX).
+- **slynxedit, Compare**: two files in column view, Compare (at the right of the tabs) marks the
+  lines that differ: in the file you're in as new, in the other (what it's compared against) as
+  old, unsaved changes included; Compare again and the marks go (brobr).
+- **The keyring and slynxvault on OpenSSL 1.1.1** (Slackware 15.0, random_guy): Argon2id from
+  libargon2 there (`l/argon2`), the encrypted Secret Service session with 1.1.1's own calls. The
+  same keys and files as on -current (tested byte for byte, and a keyring made with 1.1.1 opened by
+  the -current build), so an upgrade opens them. With OpenSSL 3.2 nothing changes;
+  `-Dkeyring=disabled` stays for systems with neither.
+- **The keyring says why**: when a password can't be stored, slynx says why: no keyring running
+  (outside the slynx session, or a build without slynx-keyring), the keyring locked or not set up
+  yet, or it refused. slynxmail's Save says so (before: always "is it locked?"), and slynx-mount,
+  which forgot a password you ticked "remember" for without a word, tells you (random_guy).
+- **slynxmail without a keyring**: no keyring running (IceWM and the like, or a build without
+  slynx-keyring), slynxmail still saves the mailbox, keeps the password in memory while it runs
+  and asks for it at the next start; never on the disk (random_guy).
+- **slynxsys, Activate slynx keyring**: with no gnome-keyring to move from, the button says so
+  ("Move to the slynx keyring…" stays for those who have one).
+- **slynxmail, new mail**: slynxsys → Programs → slynxmail: how often it looks (a slider, 1 to 120
+  minutes, 5 as before), and Tell me: off (the default), from everyone, or only from people you
+  wrote to (who's in your Sent folders): unread mail in the inbox that arrived while slynxmail runs,
+  "New mail from Anna" or "3 new mails" (random_guy).
+- **slynxmail, the eye**: beside each password field, shows what you typed (and hides it again);
+  the keyring button there has slynx-keyring's icon now (random_guy).
+- **slynxedit, dragging tabs**: a tab dragged from the right column onto the left one's tabs goes
+  there (it only worked onto the left half of the text).
+- **slynxedit, Column view**: what was "Side by side" (a tab's right click, the Text menu,
+  Ctrl+\\) is called Column view now; Ctrl+\\ with one file open does nothing (brobr).
+- **slynxedit, words**: the line at the bottom counts the words (the selection's while there is
+  one): 2 seconds after the typing stops, at once for a selection or another file; nothing is
+  counted while you type; in column view the line splits too, each file's under it, Compare's result under the file you're in (brobr).
+
+## 0.1.9
+
+- **slynxmail, your mail, simple**: every mailbox (IMAP and SMTP) in one list, filtered and searched,
+  the mail in a column on the right; write, reply, forward, Bcc, attachments, a signature per
+  mailbox; Thunderbird's mailboxes and passwords imported (passwords in the keyring). Spam: that
+  sender's mail deleted from now on, their domain into Junk. Starred mails never go by the way;
+  several mails picked at once; the Trash as millerSX's cat (or bin), emptied by itself if you
+  want. **Private HTML** and **HTML full**: a mail as its sender made it, cleaned, in a locked
+  browser window (no JavaScript, no cookies; Private loads nothing from the web). Addresses in a
+  mail: Write to…, Copy address; To, Cc and Bcc suggest addresses; mailto: links open a new mail.
+- **slynxcal, a real calendar**: the year in a window: your lists (Birthdays, Work …) in colours,
+  dates all day or with times, over several days, repeating, "count the years" (Anna (36)). Each
+  list a standard .ics file (import, export). The month beside the clock shows your dates. No
+  network, nothing running while it's closed.
+- **slynxdisk**: an ISO or a .img onto a USB stick or an SD card, read back and compared (millerSX:
+  right click → Write to USB stick…). Only sticks and SD cards are offered.
+- **Writing like writing**: slynxmail's and AIcoveSX's writing windows and persona fields got a text
+  field of their own (normal font, no line numbers): undo word by word, Ctrl+F and F3, links while
+  you type; long chapters stay fast. slynxedit keeps the code editor.
+- **GTK and Qt**: slynx's colours as a colour scheme (slynx.colors: Krita and co. list it as
+  "slynx"); Appearance → "Render slynx icons for GTK" gives GTK and Qt programs a coloured copy of
+  slynx's icons (off by default).
+- **Lists**: several rows picked at once, columns dragged wider, row buttons on hover. A lupe in
+  every search field. slynxview shows PDF pages.
+- **slynxcontrol**: the pinned programs sorted by dragging, as slynxnav's menu.
+- **slynxbar's music**: the title's width (icon only, narrow, normal, wide) and a title that scrolls
+  while it plays (thanks, SCerovec).
+- **slynx-clean** comes with slynx: run it before removing slynx. It also takes the keyring's D-Bus
+  files, slynx.colors and the GTK icon copy, and says first what of yours goes with `--own`.
+- Fixes: back from a text console, the compositor draws the whole screen again (thanks, SCerovec);
+  no warnings at -O0, -O2 or -O3; AIcoveSX keeps a file's old version before an AI changes it, no
+  backup no change; slynx-guard's log moves aside at 5 MB.
+
+## 0.1.8
+
+- **Appearance → Edit: your own colours stay**: a colour set by hand under Colours
+  (background, text, fields …) was overwritten as soon as Your colour, the harmony, the wheel or
+  the tint changed. Now it stays yours (theme-own), and the text and accent are made to stand out
+  from your background (sx_palette_make_on). **↺** beside Colours works them out again; Dark ↔
+  Light starts over.
+- **Light themes are calmer**: a light theme's greys are now #e9e9e9 (background), #c2c2c2 (fields,
+  lines) and #d1d1d1 (dark background) instead of near-white. Saved themes keep their colours.
+- **slynxsys: text bleeding over the sidebar with many saved themes** (thanks, SCerovec): a page
+  held at most 128 rows and a window 512 widgets; Appearance with many themes went past that, and
+  the rows past it (the language tab's) were drawn at the top left. Both lists grow now.
+- **slynxedit: one window, tabs that move**: a file opened while slynxedit is open goes into it as
+  a tab. A tab's right click: Own window, Side by side; or drag it (another place in the row, the
+  editor's left or right half, another slynxedit window, the desktop); what isn't saved goes along
+  (a private copy, 0600). Save and Split left the tabs' line (File, Text); Reload stays at the
+  right, usable when the file changed on the disk while yours isn't saved. File → New window.
+  Side by side, each column has its own tabs (drag one into the other row to move it there; an
+  emptied column: one again). A window whose last tab was moved away closes; when the first window
+  goes, another open one takes over (files opened later land there). libslynx: sx_tabs_on_drop.
+- **slynxedit: line 1 was hidden** when a file opened (it scrolled by a line before it had a size).
+- **slynxedit: a menu bar, encodings, line endings**: File (New, Open a folder or a file, Reopen
+  last time, Save, Save as, Close) and Text (comment on or off, count lines and words, side by
+  side, Colours, Encoding, Line endings) on top, each with its key; the left side's big buttons
+  are gone. A file keeps its encoding (UTF-8, with or without the mark, or Latin-1) and its line
+  endings (Windows' CRLF were quietly turned into LF before); both can be changed for the next
+  Save. New in libslynx: sx_menubar, sx_code_count.
+- **Versions** (thanks, brobr and SCerovec): slynxsys → Documentation → About slynx shows the
+  version, the build (git: "0.1.7-12-g82b773f", 12 changes after 0.1.7), when and on what system
+  (distro and processor, never the computer's name) it was built, with Copy for a bug report;
+  `slynxsys --version` and `slynx-wm --version` print it, the sidebar's foot shows the version.
+  Built with SOURCE_DATE_EPOCH if set, so builds stay the same.
+- **Bigger title bars** (Appearance → Fonts → Title bars): Normal, Bigger or Biggest; the bar,
+  its text, the buttons and the window's little icon grow together. The same in every theme, like
+  the fonts (title-size).
+- **Icon colours** (Appearance → Edit → Icons → Colours): the two they're drawn in; set them and
+  they're yours (the same twice for one colour), ↺ gives the theme's back. The theme's are now
+  made to stand out from the background, so pale ones no longer wash out on light themes. The
+  desktop's colours got a ↺ too (the theme's gradient again).
+- **slynxbar: opacity down to 0 %** (thanks, random_guy): the background can go away completely,
+  and what is on the bar (icons, clock, text) floats over the desktop.
+- **slynxbar: pinned programs follow the theme**: after a theme change (or new icon colours) the
+  launchers and drawers kept their old colours until the bar restarted; now they change with
+  the rest.
+- **The dice is a slynx icon**: 🎲 (an emoji in full colour) is now a die drawn like slynx's other
+  icons, in the theme's colours (Appearance → Edit, slynxterm's colours).
+- **Defaults: the terminal** (thanks, SCerovec): slynxsys → Defaults → Terminal, the one every slynx
+  program opens (the keys, the menu, Terminal here, slynxsys' tools) and $TERMINAL in a slynx
+  session; not chosen: slynxterm, as before. A program run in it gets the terminal's own flag
+  (-e; xfce4-terminal and terminator -x; gnome-terminal --; kitty and foot none).
+- **slynxsys: a greyed control greys its name too**: a row's label (e.g. Appearance → Screen's
+  frame rate sliders without slynxcap) looked active next to its greyed control.
+- **The bar's calendar: a holiday's name on mouseover**: the mouse on a tinted day shows its
+  holiday (all of them, if a day has several); the line under the month cut them off.
+- **slynxedit: Replace… in the find bar**: Ctrl+F, then Replace… opens the same bar up to find and
+  replace, with what you looked for kept (as Ctrl+H).
+
+## 0.1.7
+
+- **A notification closes on a click anywhere on it**: a click on its title or text did nothing,
+  only one on the bubble's edge closed it. Its buttons work as before.
+- **The puking cat, drawn properly**: hunched, head down, a drop and a little pile, after a
+  warning sign (it had X eyes and looked dead).
+- **millerSX: a trash button in the toolbar** (thanks, brobr): a click opens the trash, a right
+  click empties it. Its icon is a cat, asleep while the trash is empty (the new lying cat) and
+  being sick when it's full, and it changes as soon as something lands in the trash. slynxsys →
+  Programs → millerSX → **Trash**: the button, the bookmark line, a cat or a bin.
+- libslynx: a button can have a right click of its own and an icon as big as it lets it.
+- **slynxlock: you choose the text under the line** (thanks, SCerovec): slynxsys → Programs →
+  slynxlock picks fortune's collections (the ones installed), only fortunes with certain words
+  ("Twain, Wilde": one of them at random every time), or the MOTD instead, or nothing.
+- **The bar's calendar: two or three months** (thanks, SCerovec), under each other, each with its
+  holidays: two is this one and the next, three the one before as well. As many as fit on the
+  screen. Fetch now gets last year's holidays too, so January's neighbour has them.
+- **slynxsys → slynxbar, tidied**: the calendar's and the clipboard's settings moved from their own
+  pages (Programs → slynxcal, slynxclip) to Widgets → Clock and Clipboard, where a right click on
+  the clock now goes. Each widget there has
+  its icon and name like Documentation → Programs, Clock right after Tray. The open windows'
+  switches (for all bars) are back on the Bars tab, at the top.
+- **The bar's music: a preferred player**: with two open, the widget follows the one that began
+  playing last. "Always prefer this one" in its menu (or slynxsys → slynxbar → Widgets → Music)
+  keeps it on yours whenever it's open, whatever else plays.
+- **The bar's music: MPD, and buttons** (thanks, SCerovec): MPD is one more player, straight over
+  its own protocol, found by itself on this machine if MPD is installed (slynxsys → slynxbar →
+  Widgets → Music → MPD: On this computer, Elsewhere… host:port, or Off), with a playlist editor
+  to open from the menu: the MPD clients installed (Cantata, ymuse, ncmpcpp in your terminal …) or
+  a command. Preferred player: a list of the players and browsers installed, and MPD.
+  ⏮ ⏯ ⏹ ⏭ on the bar if you want them, for every player; what a player can't do stays dim. Stop in
+  the menu too; a right click on the music opens its settings.
+
+- **No black screen during a film or a game** (thanks, SCerovec): X's own screen saver blanked
+  after 10 minutes without a key, past everything slynx-power decides. While slynx-power runs, X's
+  own times are 0 (it dims and turns off itself, as System → Power says), and X gets its own back
+  when it ends. A fullscreen window in front now keeps the screen on by itself too, also without
+  the compositor's direct mode.
+
+- **slynxterm: Start in** (thanks, brobr): slynxsys → slynxterm → Features → Start in: home (as
+  it comes), Desktop or a folder of yours, for every new terminal (menu, bar, keys, the one at
+  login). Opened in a folder (millerSX's Terminal here, New window) it still starts there. The login
+  terminal no longer goes to ~/Desktop by itself.
+
+- **The bar: "Windows of all workspaces" off works on every bar**: a bar without the workspace
+  numbers on it showed every workspace's windows, switch or not (it only counted the workspaces
+  with the numbers there).
+
+- **slynxnav: no more hand-written entries**: [entry Name] command=… in nav.conf put a bare command
+  into the menu, past everything slynxsys shows. Gone: something of your own goes in as a launcher
+  (a .desktop file in ~/.local/share/applications), then slynxsys → slynxnav has it like any
+  program. In a category, "New category…" is no longer offered on a program (it looked like it
+  would make one inside: there are only categories at the top).
+
+- **slynxsys → Power: the power symbol** instead of a battery, and **the bar's cable connection
+  as three joined computers** instead of a plug (thanks, random_guy): a desktop has no battery, and
+  the plug looked like power, not like eth0.
+
+- **-Dkeyring=disabled, for older systems** (thanks, random_guy): the keyring and slynxvault need
+  OpenSSL 3.2 (Argon2id); without them OpenSSL 1.1.1 is enough (Slackware 15.0, Debian 12).
+  slynx-keyring is then only polkit's agent (the administrator's password), slynxsys has no
+  Passwords & keyring and no slynxvault. Not tried on a real 15.0 yet.
+
+- **slynxedit: colours chosen by hand, and BBCode**: a right click on a file's tab → Colours,
+  by its name or any of the languages (Markdown in a file without an ending, BBCode in a .txt …),
+  while it's open. BBCode is new: forum posts' tags in the tag colour, what's inside [QUOTE]…[/QUOTE]
+  quiet; .bbcode files get it by themselves.
+
+- **A fourth theme: TheOriginalSlynx**: green on deep plum, the desktop from yellow into violet;
+  the colours slynx was made in.
+
+- **slynxedit: the find bar lets you write**: open, it took every Enter as "the next one", also
+  back in the text. Now Enter is the bar's only in its own fields; in the text it's a new line, the
+  bar stays open and quiet. A × at its right end closes it (as Escape).
+
+- **slynxterm: a selection no longer stays lit** (thanks, brobr): typing, or a program switching to
+  its own screen (mc, sbopkg, dialog, vim), takes the highlight away, so nothing shines through. What
+  was selected is still there for a middle click.
+
+## 0.1.6
+
+- **Alt+F2: a program you ran there once isn't suggested twice** (random_guy, AIcoveSX): the run box
+  listed your history and every program in PATH, so one from both showed two times.
+- **Your menu: an icon for a category** (brobr): Programs → slynxnav → Your menu, right click on a
+  category → Icon…: slynx's category and place icons to pick from, or As it comes. Saved with Apply
+  (nav.conf, [category-icons]); the menu shows it when "Icons in the menu" is on. Renaming keeps it.
+- **108 new slynx icons to choose from**: useful categories (music, video, photos,
+  chat, mail, writing, money, books, calendar, maps, 3D …), funny ones (lynx paw, rubber duck,
+  coffee, rocket, ghost, puking cat …), weather, sport, music (guitars, piano, drum, vinyl …),
+  nature, animals (fox, owl, bear, whale …), the fun languages' (LOLCAT, pirate, wizard) and
+  Wienerisch (Melange, Riesenrad, Sachertorte, Schnitzel). The Icon… window shows them in groups.
+- **Documentation → Icons shows every icon**: the menu's categories, the new groups, slynxsys',
+  the actions and the status icons too (it showed programs, places, files, emblems and letters only),
+  under translated headings.
+- **slynxbar: "Windows of all workspaces" greyed out with one workspace** (brobr): slynx starts with one,
+  so the switch had nothing to show; now it says where more are set (Appearance → Workspaces).
+- **Workspaces: "Free" instead of "None"** (brobr): a workspace without a template is called Free, and
+  under Zones it says so (no tiling, windows open where they like) instead of showing nothing.
+- **slynxbar: minimised windows quiet in a group's list** (brobr): a click on a grouped button lists its
+  windows, and the minimised ones show quiet (as XFCE does); a click still brings them back.
+- **Updates: SlackBuilds without slackpkg** (brobr): with sbopkg or sbotools and no slackpkg list, the page
+  still shows your SlackBuilds and how many need an update (it showed nothing before). An empty copy of
+  the SlackBuilds isn't called up to date.
+- **Frame rate limit without slynxcap** (brobr): Appearance → Screen greys the limit out while the
+  module isn't loaded (your values stay) and says why, with a button to System → Frame rate limit;
+  that page now explains why slynxcap comes as source: Xorg only loads a module built against itself.
+  slynxcap is highly experimental: build it and use it at your own risk.
+- **slynxterm: suggestions as you type** (SCerovec): Programs → slynxterm → Features, "Suggestions as
+  you type", off by default, bash only. The rest of a command shows quiet after the cursor, from what
+  you typed in that window, your bash history, then slynx's list (data/term-words: common Slackware
+  commands, nothing destructive; add yours by pull request). → takes it; it's never run. bash marks its
+  prompt itself (PROMPT_COMMAND from slynxterm, nothing written into your .bashrc); without the marks
+  (another shell, a password prompt, vim, ssh, tmux) nothing is suggested.
+- **slynxterm: an own start command** (SCerovec): slynxsys → Programs → slynxterm has two tabs now,
+  Looks (font, colours, cursor, title) and Features. Features: "Own start command", off by default; on,
+  the field shows what runs now (your shell) to change: bash -l, tmux new -A -s main, ssh myserver …
+  A program slynx asks for (ssh, an update in a terminal) still starts that program. If your command
+  fails, the window stays and says how it ended. The terminal key is shown there, with a button to
+  System → Keys, where it's changed.
+- **Security → Updates: sbotools too** (SCerovec): your SBo packages are compared with sbotools' tree
+  (SBO_HOME/repo from /etc/sbotools/sbotools.conf, /var/lib/sbotools/repo by default; LOCAL_OVERRIDES
+  first) as with sbopkg's, › runs sboupgrade in a terminal, sbotools.conf is in the Edit row. Each tool
+  only when it's installed; with both, a package comes from the one that has it (sbopkg first).
+  Syncing stays yours (sbocheck), as sbopkg -r.
+- **slynxterm: dialog and other ncurses programs in a C or Latin-1 locale** (slackpkg's lists): lines
+  came out one piece long, the columns slid left and the shadow's black cells sat in the middle.
+  ncurses writes a run as one character and "repeat it" (REP, which xterm-256color says the terminal
+  has), and slynxterm skipped the repeat; now it repeats it, as xterm.
+- **A picture per monitor** (SCerovec): slynxsys → Appearance → Edit, under the picture: "A picture per
+  monitor", shown with two monitors or more. On, each monitor has its own row (left to right, by its
+  name: eDP, HDMI-A-0) with Choose… and The theme's; a monitor keeps its picture when another is
+  plugged in or out. This computer's, not the theme's: saved at once in ~/.config/slynx/wm, and
+  slynx-wm paints it at once. Strength and the theme's colours stay the theme's.
+- **Desktops get a Power page of their own** (random_guy): without a battery there's no Battery section,
+  one set of times under "When it's left alone" instead of Plugged in / On battery, and no battery
+  warnings; without a lid nothing about closing it. Laptops see it as before. A lid is
+  /proc/acpi/button/lid or an input device with the lid switch.
+- **A wireless mouse's battery is no laptop battery**: a Battery with scope "Device" (mice, keyboards,
+  gamepads) is skipped. Before, a desktop with one counted as a laptop, and its low battery could put
+  the computer to sleep ("Sleep by itself at"); slynx-power, slynxbar and slynxsys all read it the
+  same way.
+
+- **Security → Updates: Edit greylist** (SCerovec): slackpkg+'s /etc/slackpkg/greylist (shown in
+  slackpkg, but not ticked) opens like the blacklist and is saved through slynx-roothelper.
+
+- **slynxshot saves PNG, JPG or WebP** (random_guy): a list beside the name in the window after the
+  picture; the name's ending follows it, and a name typed or chosen with .jpg, .jpeg, .webp or .png
+  says the format. The last format saved stays. WebP is lossless (as sharp as PNG, about half the
+  size); JPG at slynxsys → Programs → slynxshot → JPG quality (90). The clipboard stays PNG.
+
+- **Alt + drag can be switched off** (SCerovec, Blender): slynxsys → Keys, under the fixed keys, "Alt +
+  drag moves and resizes", on by default. Off: slynx-wm leaves every Alt+click to the program; windows
+  still move by the title bar, Alt+F7, Alt+F8. Changes at once, no restart.
+
+## 0.1.5.2
+
+- HOTFIX - Keyboard: each layout is one line, setxkbmap -layout NAME. Login sets the first, the bar's Keyboard widget sets the one you click. No variants, no switch key, nothing merged. Relog needed.
+- **millerSX: the preview's text can be copied** (SCerovec): a text file's start and an archive's
+  list lie in a read-only text box: drag over the lines, Ctrl+C copies, a middle click in another
+  program pastes. Nothing can be typed or pasted into it, nothing is ever written.
+- **Text boxes select with the mouse**: every box of several lines (slynxsys, AIcoveSX …) marks
+  what you drag over, not only everything with Ctrl+A; typing, Ctrl+X and Ctrl+V act on what's
+  marked, and a middle click elsewhere pastes it. For programs: `sx_textbox_readonly` (a text to
+  read and copy from: no frame, no cursor) and `sx_textbox_font`.
+
+## 0.1.5
+
+- **slynxsvg, a small drawing editor** (reworked): shapes of points, lines and Bézier curves, filled,
+  outlined or both, with a width. Click to add a point (after the chosen end, else a new shape), on
+  a line to put one in; Shift or a frame chooses several, dragged together; Delete, M merges (two
+  ends join or close), B curve with handles, C close, N new shape, G grid, undo. New, Open, Save,
+  Save as. Reads paths, rectangles, circles, ellipses, lines and polygons with their transforms;
+  writes clean paths in the slynx gradient. No text.
+- **slynxbar: Music** (new widget): the player that plays (MPRIS: VLC, Strawberry, Spotify, the
+  browsers, Audacious with its plugin, mpv with mpv-mpris), its note and "artist – title"; faint
+  with no player. A click: Play/Pause, Next, Previous, which player to follow, Show it. The media
+  keys work, and `slynxbar --music play-pause | next | previous` for your own keys.
+- **slynxbar's status icons are slynx's own**: network, sound, battery, clipboard and music in the
+  icon style and the theme's gradient, the same with any icon theme, new colours with a new theme.
+- slynxbar's clock keeps one width: a narrower second or day no longer moves its neighbours.
+- slynxsys → Programs → slynxbar: tabs **Bars** and **Widgets**; Widgets lists every widget with its
+  settings or the page that has them. Clock, grouping, all workspaces and workspace hover are one
+  setting for all bars. Programs shows its programs as a column, as System does, their names in
+  colour.
+- **slynxbar: Keyboard** (new widget, add it in slynxsys → slynxbar): the layout in use by its
+  name; a click lists the active layouts, the one in use ticked, a click switches. X tells the bar
+  when it changes, Win + Space included.
+- **System → Input → Keyboard, reworked**: your own layouts on top (one file each, by its name,
+  Edit and Delete, Create new under them), seen at once when a file is added or removed. Active
+  layouts with the switch key beside the heading; a row is one layout, ↑ ↓ Remove. Its dropdown
+  has every layout X knows, the ones with variants as a fly-out (German → German (no dead keys) …).
+- The layout editor takes the whole window and grows with it; Save closes it.
+- **System → Keys**: the keys 2/3, what's fixed 1/3 (each key on one line); Fixed keys (was
+  "Always") as a table, the keys in bold. Remapped keys at the top right: a left Alt, Ctrl, Super
+  or Shift an active layout puts something else on (my_keyboard: Left Alt → AltGr).
+- Layouts that are gone no longer break the others: at login (and every change) a layout whose
+  file is missing is left out, the rest are set, and X is only told the names of what it really
+  has. On the page such a row says "my_keyboard_game (missing)" and isn't kept. Delete names the file
+  ("Delete test?") and a double click doesn't confirm it; your own layouts stay in the order you
+  made them; Add a layout opens the menu instead of copying the last row.
+- Every list's bar can be dragged (Updates' 675 packages, the passwords …): it gets wider under the
+  mouse; a click beside it jumps there. Before only the wheel moved a list.
+- Lists with columns: when they don't fit, the widest columns give way (cut with …) and the last
+  keeps room. Security → Updates takes the whole width, each package with the start of its
+  description, and the new packages on top (what slackpkg install-new would bring, from the same
+  mirror: its ChangeLog's Added, Split, Renamed …, not installed here).
+- Updates: a blacklisted package (the kernel) has ⤓, and "Download all blacklisted" fetches them
+  all: from slackpkg's mirror (slackpkg+'s for its repositories) into Downloads, each checked
+  against slackpkg's CHECKSUMS.md5. Installing stays yours.
+- Updates: security fixes have a ⚠ sign, the blacklisted come right after the new ones. Your
+  SlackBuilds (_SBo) against sbopkg's active repository, read from sbopkg.conf and its repos.d
+  (SBo 15.0, or Ponce's SBo-git current, …): a different version or build is listed, with its
+  README. Every _SBo package is listed, the same ones with their version, those not in it
+  marked.
+- Updates: Edit opens slackpkg's mirrors, blacklist, slackpkgplus.conf and sbopkg's sbopkg.conf,
+  blacklist (the ones there) in a window: lines in use in the accent, comments quiet, and "Only
+  active lines" to see just those; Save writes it through slynx-roothelper.
+- Text boxes' bars can be dragged too (the layout editor, notes …), like the lists'.
+- Lists can have a row of their columns' names; a click sorts by that column, again the other way
+  (Updates: name, version, source, description). Updates: your SlackBuilds right under the new
+  packages, "SBo" in front; › on a newer one updates it in a terminal (sbopkg -i); ⓘ is always the
+  last icon. "Download all blacklisted" is gone again: ⤓ per package.
+- Security → Open ports: the whole width, its columns' names to sort by, ⚠ for what every network
+  can reach, and Used for: the program's package (from Slackware's package records), else what
+  /etc/services notes for the port. Name all brings root's programs' files too.
+- Security → Firewall: Allowed in is a table, Port · Protocol · Program · Used for · Who may connect.
+- Security → Passwords & keyring → Saved passwords… (new window): the programs' own saved passwords,
+  read only: the Chromium family (Chromium, Chrome, Brave, Vivaldi, Opera, Edge), the Mozilla
+  family (Firefox, LibreWolf, Waterfox, Thunderbird; its primary password asked when it has one)
+  and the keyring. Site · User · Password · Last used to sort, a search, each shown or copied, and
+  Export… into Documents as a CSV browsers import. Nothing is written into the programs.
+  The page's own list is Saved passwords too: the keyring's entries and every program's logins,
+  Name · Where, to sort; a program locked with its primary password has a row that opens the window.
+- Security → Browsers: also Vivaldi and the Mozilla family (Firefox, LibreWolf, Waterfox,
+  Thunderbird): their add-ons with who put them there, on or off, what they may do. Block for
+  Firefox too (its documented /etc/firefox/policies/policies.json, the file's other policies kept);
+  where a browser's policies are read isn't documented (Vivaldi, LibreWolf, Waterfox, Thunderbird),
+  ⊘ says so instead of pretending.
+- Themes' previews look like a screen: 16:10, the wallpaper or gradient all over, a window left of
+  the middle with its title bar as slynx-wm draws it (icon, title, pin, –, □, ×), a sidebar, a field
+  with the focus, a switch, a list, Revert and Apply; no terminal any more.
+- slynxnav: Icons in the menu (slynxsys → Programs → slynxnav, off as it comes): each program with
+  its icon, each category with slynx's own (new: a pencil, < / >, a cap, a gamepad, a picture, the
+  globe, a film strip, a briefcase, a flask, the chip, a box), every label lined up after them.
+  libslynx menus: sx_menu_icon, an icon for an item.
+- slynx-wm: no invisible resize strip on the desktop any more. A hidden window (minimised, on
+  another workspace, behind in its stack) that resized itself (Chromium does) got its strip back
+  where it had been: the bottom-right arrow on the empty desktop, and a click there began a
+  resize. The strip is only there while its window is shown; a click inside a window's own area
+  on its strip hides the strip instead of resizing.
+- millerSX: the trash first in Bookmarks.
+- "Root password" wherever slynx asked for "the administrator's".
+  The page reads itself again when a package was installed meanwhile.
+
+## 0.1
+
+- **slynxvault: your passwords** (new): your own logins in one file that only your master password
+  opens, Argon2id (256 MiB a guess) and AES-256-GCM, the names sealed too. A page of slynxsys:
+  Programs → slynxvault (the menu's slynxvault opens it). The list with show, copy (the clipboard
+  forgets a password after 45 seconds), copy user, edit, delete; New… with a strong password ready;
+  Import… right on the page from pass, the keyring (a copy), Chromium, a CSV export or a slynxvault
+  export, ticked by type; Export… and Change master password… in its Settings. It locks after 5
+  minutes without use and when you leave the page. Security → Passwords & keyring is the keyring's
+  again; its old pass list is gone (the pass store stays on disk, Import… reads it).
+- **slynxterm opens links**: Ctrl + click on an address (http://, https://, file://, www.) opens
+  it in your browser; in a program that uses the mouse (mc, vim, htop) it's Ctrl+Shift+click.
+- **slynxterm finds**: Ctrl+Shift+F opens a find bar at the bottom. Enter takes the next one up
+  the scrollback, Shift+Enter the one below, Escape closes it; what it finds is selected
+  (Ctrl+Shift+C copies it).
+- **slynxterm's usual keys**: Ctrl+Shift+A selects all, Ctrl+Shift+N opens a new window in the same
+  folder, Shift+Home and Shift+End go to the top and the bottom of the scrollback. All of them in
+  slynxsys → Documentation → Keys.
+- **Tall or wide only** (SCerovec): a middle click on a window's □ makes it only as tall as the
+  screen, a right click only as wide; the same click again brings it back. Programs that ask for
+  just one direction get just that.
+- **The keyring explains itself, and can go** (brobr): slynxsys → Security → Passwords & keyring
+  says what the keyring is (where programs keep their own secrets, locked with your login password)
+  and what the passwords are (your own logins, locked with your GnuPG key). With the slynx keyring
+  on: Switch it off… (what's in it stays, locked) or Delete it… (everything in it goes at the next
+  login). Both ask first and say who keeps your programs' secrets then: the system's keyring, or
+  nobody, which leaves programs like Chromium keeping their passwords almost unprotected.
+- **slynxedit's folder side: wider, narrower, hidden** (brobr): drag the edge between the folder and
+  the files; dragged nearly shut, the folder hides and the file gets the whole window. A double
+  click on that edge, or Ctrl+B, hides or shows it. It's kept for next time.
+- **A right-click menu in the editors** (brobr): Undo, Redo, Cut, Copy, Paste and Select all, with
+  their keys beside them, in slynxedit and AIcoveSX's editors. A right click outside the
+  selection puts the cursor there first, so Paste goes where you clicked.
+- **Clicks next to a zone's edge** (brobr): a window in a zone no longer has a resize edge
+  outside it. That edge lay over its neighbour, so a click just inside the neighbour went to the
+  wrong window, with a resize pointer that did nothing.
+- **The lock screen's fortune can go** (glorsplitz): slynxsys → Programs → slynxlock, a page of
+  its own for the locked screen. On as before; off, slynxlock doesn't even run fortune.
+- **No more stray resize arrow** (SCerovec, there since the start): a window that came to a still mouse
+  (a workspace switch, back from minimised, a program showing its window) showed the arrow its edge
+  had last time, often the bottom-right one, until the mouse moved. Now it gets the right one at once.
+- **The menu keeps all its programs** (SCerovec): nav.conf was read in pieces of 4096 bytes, and the
+  line with the menu's programs (or a category's) was cut after about 100 to 160 of them; the rest
+  was gone, and a save from slynxsys made that for good. Now every line is read whole: no limit.
+- **Alt+Tab over all workspaces** (SCerovec): slynxsys → Workspaces → "Alt+Tab: windows of all
+  workspaces", off by default. This workspace's windows stay on top with their live pictures; under
+  them a line for each other workspace (W2, W3 …) with its windows, all one size: icon and title on
+  two lines. No pictures for those: a window on another workspace isn't drawn, and keeping a copy of
+  each would cost memory all day. Picking one goes to its workspace. Up to 64 windows.
+- **Windows of all workspaces on the bars**, as in XFCE: slynxsys → Programs → slynxbar, one switch
+  for all bars, off by default. After this workspace's windows come the others', dimmed, with
+  "W2 · " before the title; a click goes there. Grouped only with their own workspace's.
+- **Bars swap instead of saying no** (brobr): in slynxsys → Programs → slynxbar, putting a bar on an
+  edge another bar is on swaps them (the status line says so), and a bar switched on where one already
+  is takes the first free edge. The row on top names each one with its place: Bar 1 · Bottom,
+  Bar 2 · Top, Bar 3 · off. Bar 1 stays your main bar wherever it goes; Apply always works.
+- **Scroll on the desktop changes workspace**, as in XFCE: slynxsys → Workspaces, off by default. The
+  wheel on the bare desktop goes to the workspace before or after, stopping at the first and last;
+  over a window it stays the window's. Like everything on that page, it's saved the moment you flip it.
+- **AIcoveSX lets a model finish**: the idle stop (10 minutes by default) counted from Send, so a
+  model that read or thought longer than that was stopped halfway and no answer came. A model with
+  an answer open counts as busy now: reading a long text, thinking or writing.
+
+## 0.0.9.2
+
+- **The lock screen opens again**: in 0.0.9.1 the right password (or finger) closed the lock
+  screen and it came straight back, every time. Only a login on another console got you in.
+
+## 0.0.9.1
+
+- **The lock screen and fingerprints** (brobr): PAM runs on the side from the moment the screen
+  locks. With fprintd set up, a finger alone opens it; what PAM says ("Place your finger on the
+  fingerprint reader") shows under the line; the screen never freezes while PAM waits (the first
+  try was always "wrong", once it seemed frozen). Without a fingerprint reader nothing changes.
+- **millerSX in a short window** (brobr): the preview's details no longer lie over the Gallery |
+  Details bar and the name; what doesn't fit at the bottom is left out.
+
+## 0.0.9
+
+- **A full bar keeps its clock**: a bar's layout was cut after 255 characters (about 23 launchers),
+  so the end of it, the clock first, was lost, and slynxsys saved it that way: settings of any
+  length now (put the clock back in slynxsys → slynxbar if it went). A bar that really is full: the
+  right side keeps its place, the launchers that don't fit go behind a **»**, the windows get
+  narrower, then group by program, then go behind their own **»**.
+- **Long menus scroll**: every slynx menu is at most three quarters of the screen; the wheel, the
+  arrows at its ends, Home, End, Page Up and Page Down. The menu has a **slynx** group with slynx's
+  own programs.
+- **slynxcontrol** says how many windows more there are than cards.
+- **A window's menu** on a right click on its title bar or its button on a bar (Alt+Space as
+  before), with Always on top, On every workspace and Add to a bar… new in it. **Maximise** from it
+  works (it was asked twice and undid itself; so was any program asking for both halves at once).
+- **A title bar never leaves the screen**: not above the top (or under a top bar), dragged, resized
+  or placed by its program; its title bar stays above a bottom bar, and a part of it on the screen
+  at the sides (random_guy's slynxterm out of reach).
+- **slynxcontrol on any key**: slynxsys → System → Keys → Open slynxcontrol, Super (tapped alone)
+  as before; another key for a keyboard without one (dchmelik's Model M), or both.
+- **Fullscreen over the bars**: Alt+F11 (or a game going fullscreen) covered everything but the
+  bars; now the bars too, and back out they're on top again (SCerovec). A new window while a
+  fullscreen one is in front keeps the bars right; an autohidden bar doesn't pop over a fullscreen
+  window when the mouse touches the edge.
+- **The lock screen**: an eye to show the password (random_guy), and a fortune under the line when
+  the system has fortune, as on a console login (old Latin-1 fortunes and their typewriter
+  underlining shown right, no boxes).
+- **A battery on the bar**: how full, charging, resting at the charge limit, low; how long (to the
+  charge limit, not to 100 %); a click opens Power. New bars have it, existing ones add "Battery".
+- **Workspace flyout**: rest the mouse on a workspace's number on slynxbar and it shows that
+  workspace small, its windows as frames with icon and title; a click goes there. Off as it comes
+  (slynxsys → slynxbar).
+- **Sleeping a second time locks first again**: after waking, slynx-power asked elogind too early
+  for its "wait for the lock" and was told no; it asks again until yes now.
+- **Terminal themes** (SCerovec): slynxterm's colours are their own now, apart from the desktop theme.
+  Night, Paper, Solarized dark and light (credited: the Credits page), Haze and Mist (soft, pastel), slynx (the
+  logo's yellow and cyan), Mars, Theme colours; your own from the colour wheel (red and green stay the
+  desktop theme's), every colour editable with a warning where one is hard to read, a live preview;
+  Save as…, Import…, Export…. All 16 colours change (before: only background and text). Nothing
+  changes until you pick one. "Code in these colours too": slynxedit (and every code view) in the
+  terminal theme, live; off by default.
+- **slynxshot: a region's delay comes after choosing it** (SCerovec): the frame first, then the
+  seconds (open a menu or a tooltip in it), then the picture; before, the screen was frozen after
+  the delay and the region chosen on that.
+- **slynxshot: the region's hint is only "Esc: cancel"** (the list of ways looked like buttons; how
+  to take it was chosen before).
+- **slynxshot: Save as…** beside the name: millerSX's save dialog, in your Pictures folder (SCerovec).
+- **Default programs: any program** (SCerovec): Other… at the end of each list opens the whole menu;
+  a program whose launcher doesn't say it opens that kind (Slackware's Thunderbird and SeaMonkey for
+  mail) can be chosen, and it stays in the list once it's the default.
+- **The Themes gallery shows each theme's wallpaper** (SCerovec): the previews lost it, a value read
+  from a theme file was overwritten by the next one read (mars's lynx too).
+- **Keys that are taken ask first**: typed or set, a key another action (or one of your own) has
+  shows a red note beside it, and Set… or Apply asks "taken by …: use it here instead?"; yes takes it
+  from the other, so a key always does one thing (before, a taken key was saved and quietly didn't
+  work). Typos and slynx's fixed keys (Alt+Tab, Print …) are flagged too. The Keys page in German and
+  Greek.
+- **Off after install, one switch each**: the firewall, the traffic guard, the D-Bus guard (On demand)
+  and the frame rate limit. Switched on: on now and at every boot or login; off: off in both. The
+  firewall's and the guard's separate "On at boot" are gone; slynxtraffic's Start and Stop are the
+  guard's switch. The keyring stays as it is: on for a new user.
+- **The firewall at boot** works again where an older slynx wrote `/etc/rc.d/rc.firewall` (it called
+  a helper that has a new name since): installing slynx puts it right. The page says when the
+  firewall should have come up at boot and didn't.
+- **System → Frame rate limit**: whether slynxcap is there for the Xorg that runs, how to build it
+  when it isn't, and its switch (no more copying the conf file by hand).
+- **slynxterm draws boxes**: dialog (pkgtool, slackpkg), mc, alsamixer and tmux drew their frames as
+  `lqqqk` / `x` / `mqqqj` (SCerovec); the line drawing set is understood now, and every box and block
+  character (lines, double and heavy ones, rounded corners, shades) is drawn edge to edge, no gaps
+  between rows.
+- **slynxterm: the cursor** as a full cell, a thin line or an underline, blinking if you like; a
+  program may ask for another one while it runs (vim's thin line while you type).
+- **slynxterm: scrollback** of 5 000, 10 000, 20 000 or 50 000 lines (slynxsys → slynxterm); and the
+  **bell** can flash the window.
+- **The charge limit at boot** too, if you switch it on (Power → Also at boot); and slynx-power sets
+  the limit again when a battery or its firmware forgets it.
+- **AIcoveSX**: a menu bar (Personas, Writing, Jobs, Settings).
+- **Fixes**: a fortune with an empty line on the lock screen is drawn right (it could crash
+  slynxlock); a diff's removed lines stay red in the terminal's colours; the battery's tooltip follows
+  a new charge limit; long theme colour names in a terminal theme are kept.
+
 ## 0.0.8
 
 - **Alt+Tab** with a window switcher: held, every window of the workspace side by side, a preview

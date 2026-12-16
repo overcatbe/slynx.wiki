@@ -4,7 +4,7 @@
 
 ## What
 
-A whole Linux desktop for X11 (perhaps XLibre later, let's see), written from scratch in C on
+A whole Linux desktop for X11 (X.Org and XLibre), written from scratch in C on
 Xlib: its own toolkit, window manager, compositor, settings center and some programs. No GTK, no
 GLib, no GNOME, no KDE, no Wayland. Sleek, beautiful, fast, simple and logical.
 
@@ -27,7 +27,7 @@ private AI built in. Every setting in one place.
 
 ## Principles
 
-1. **X11, and only X11.** No Wayland, on purpose (perhaps XLibre later, let's see).
+1. **X11, and only X11.** No Wayland, on purpose. Runs on X.Org and XLibre.
 2. **Written from scratch, independent.** Its own toolkit, compositor and window manager, in C on
    Xlib and Xft. No GTK, GLib, Qt, GNOME or KDE: `meson test` checks every program on every build.
    More in [Design](https://github.com/overcatbe/slynx/blob/main/docs/design.md).
@@ -55,19 +55,23 @@ private AI built in. Every setting in one place.
 [slynxsys](slynxsys) ·
 [slynx-wm](slynx-wm) ·
 [slynxbar](slynxbar) ·
-[slynxcal](slynxcal) ·
 [slynxnav](slynxnav) ·
 [slynxcontrol](slynxcontrol) ·
 [millerSX](millerSX) ·
 [slynxterm](slynxterm) ·
 [slynxedit](slynxedit) ·
+[slynxmail](slynxmail) ·
+[slynxcal](slynxcal) ·
 [slynxview](slynxview) ·
 [slynxshot](slynxshot) ·
+[slynxmedia](slynxmedia) ·
+[slynxdisk](slynxdisk) ·
 [slynxclip](slynxclip) ·
 [slynxlock](slynxlock) ·
 [slynxnote](slynxnote) ·
 [slynxtraffic](slynxtraffic) ·
 [slynx-keyring](slynx-keyring) ·
+[slynxvault](slynxvault) ·
 [slynx-power](slynx-power) ·
 [slynx-mount](slynx-mount) ·
 [slynxhandle](slynxhandle) ·
@@ -75,7 +79,7 @@ private AI built in. Every setting in one place.
 
 ## Guides
 
-[Getting started](Getting-started) · [Tiling](Tiling) · [Keys](Keys) ·
+[Getting started](Getting-started) · [Voices](Voices) · [Tiling](Tiling) · [Keys](Keys) ·
 [Themes](Themes) · [Language & locale](Language-and-locale) · [Security](Security) ·
 [Where slynx writes](Where-slynx-writes) · [FAQ](FAQ) · [Changes](Changes)
 
