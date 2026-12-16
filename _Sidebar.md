@@ -32,6 +32,7 @@
 **Guides**
 
 - [Getting started](Getting-started)
+- [AI: getting started](AIcoveSX-guide)
 - [Voices](Voices)
 - [Tiling](Tiling)
 - [Keys](Keys)

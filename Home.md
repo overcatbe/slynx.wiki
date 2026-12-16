@@ -79,7 +79,7 @@ private AI built in. Every setting in one place.
 
 ## Guides
 
-[Getting started](Getting-started) · [Voices](Voices) · [Tiling](Tiling) · [Keys](Keys) ·
+[Getting started](Getting-started) · [AI: getting started](AIcoveSX-guide) · [Voices](Voices) · [Tiling](Tiling) · [Keys](Keys) ·
 [Themes](Themes) · [Language & locale](Language-and-locale) · [Security](Security) ·
 [Where slynx writes](Where-slynx-writes) · [FAQ](FAQ) · [Changes](Changes)
 
