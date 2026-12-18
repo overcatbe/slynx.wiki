@@ -77,7 +77,7 @@ slynxmail runs. While slynxmail runs it's in the tray: its logo, the unread mail
 a number on it; a click brings slynxmail to the front. The window is never hidden: minimised, it's
 in the bar like any window, and closed, slynxmail ends, its tray icon with it. The list comes from the
 copy in ~/.cache/slynxmail, so it's there at once, offline too. A refused login isn't tried again by
-itself (servers lock you out): fix the password, then Refresh.
+itself (servers lock you out): fix the password, then Sync now.
 
 **Contacts** (the button beside Write…, or Ctrl+Shift+C): your contact book. A card holds a name,
 email addresses, phone numbers and postal addresses (each private, work or other), websites, an

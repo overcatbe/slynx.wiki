@@ -67,28 +67,56 @@ are ("Recording 1 (part 1) (screen).mkv" and so on), each a good file the editor
 click, puts one at the end of the timeline, each of its tracks on its row: Screen, Camera, Screen
 sound, Microphone), the preview (the finished picture at the playhead: the camera in its corner,
 rows switched off left out), the timeline under it. **Import…** (beside Add, or Project → Import
-from disk…) copies a video or sound file into the project folder (mp4, mov, mkv, webm, mp3, m4a,
+from disk…) copies a video, sound or picture file into the project folder (mp4, mov, mkv, webm, mp3, m4a,
 wav, ogg, opus, flac; a phone's upright video stays upright); then it's in the list like a
-recording.
+recording. A right click in the list has Add and Import… too.
+
+**Pictures** (png, jpg, webp) come in the same way. Add puts one on the row Pictures, over the others,
+at the playhead (or right after the picture that's there): 5 seconds, as big as it is, a big one as
+big as fits. **Drag its end** to show it longer or shorter. What's see-through in it stays so: a logo
+shows the video round it. Moving, sizing, turning and blending go as with a video.
 
 - **The playhead**: click or drag on the ruler (or in empty space); Home / End, ← → a frame
   (Shift: a second). **▶ Play** (Space) plays it with its sound from there.
-- **Cut** (S): every row in two at the playhead; Shift+S only the chosen clip's row. Click a
+- **Cut at the playhead** (S, or the Edit menu): every row in two; Shift+S only the chosen clip's
+  row. Click a
   part to choose it (Shift+click: one more).
-- **Razor** (C; V or Esc: back to the arrow): a click cuts a part right where the mouse is, only
+- **Razor** (the blade button, a right click, or C; V or Esc: back to the arrow): a click cuts a part right where the mouse is, only
   its row; with Shift every row. A line shows where; it snaps to the playhead and the other cuts.
-- **Delete**: the chosen parts away, a gap stays (that row is black, see-through or quiet there).
+- **Delete** (the key, or a right click): the chosen parts away, a gap stays (that row is black, see-through or quiet there).
 - **Copy** (Ctrl+C) / **Paste** (Ctrl+V): the chosen parts, pasted at the playhead, each on its
   row, over what's there.
-- **Right click** on the timeline: Normal (the arrow), Razor, Copy, Paste, Fade in, Fade out, Blend
-  into the next, Delete. It works on what you chose with a left click.
-- **Fade in / Fade out** (right click): from or to black or white, 0.5, 1 or 2 s (None takes it
-  away). A picture fades its own part (a camera in its corner: that corner); a sound part fades
-  its volume. Shown as a dark or light corner on the part.
-- **Blend into the next** (right click, a part another follows right after on its row): the two
-  run into each other across the cut, 0.5, 1 or 2 s, half before and half after it. It uses the
-  recordings past the cut, so the timeline keeps its length; where a recording doesn't reach
-  that far, the blend is shorter. Shown as a cross over the cut. Picture and sound alike.
+- **Right click** on the timeline: Normal (the arrow), Razor, Copy, Paste, Blend at the start,
+  Blend at the end, Add mask, Add text…, Delete. It works on what you chose with a left click.
+- **Keys**: a picture that moves, grows or turns. A chosen picture has a dark lane along its foot: a
+  click in it makes a **key** (a diamond) with the place, size and angle it has there. Then go to
+  another time and move, size or turn it in the preview: that makes the next key by itself, and it
+  goes evenly from one to the other; before the first and after the last it stays. A click on a key
+  takes the playhead to it, so what you change in the preview is that key; dragging it makes it
+  sooner or later. A right click on it: **Edit** (the playhead there) and **Delete** (a double click
+  too). A clip with keys takes longer to export.
+- **Add text…** (right click on the timeline): a title. It comes on the row Text, over the others, at the
+  playhead, for 5 seconds, and its window opens: the words (Enter: a new line), font, size (how high
+  the letters are in the finished picture), colour and, if you like, a dark box behind. The preview
+  shows it as you type. A double click on it in the timeline opens the window again. Otherwise it's
+  like a picture: drag its end, move, size and turn it, blends, keys, a mask. It's drawn anew for the
+  size it's shown in, so it stays sharp.
+- **Add mask** (right click, on a chosen picture or video): only what's inside shows, round it you see the
+  rows below. A thin amber row opens over the layer, and in the preview the mask has an amber frame:
+  drag its sides or corners, or all of it (the wheel: bigger or smaller); it catches at the picture's
+  edges and middle. Esc or a click beside it: done; a click on the thin row: back to it. A right click
+  on it: **Rectangle**, **Ellipse** (with equal sides it catches as a circle), **Remove mask**. It sticks
+  to its picture, moved, sized or turned. **Keys of its own**: while it's worked on, a click in its thin
+  row makes one, then as with a picture's keys. Half and half: two videos, each with a mask over its
+  half; what shows catches at the middle.
+- **Blend at the start / Blend at the end** (right click, on the chosen parts): half a second, there at
+  once. Where another part follows right after, it goes across the cut: one runs into the other.
+  **Drag its end** to make it shorter or longer (it catches at 0.25, 0.5, 1 and 2 s). A **right click on
+  the blend**: **See-through** (from or to nothing, the rows below show; on the lowest row that's
+  black), **Black**, **White**, and **Remove**. A picture blends its own part only (a camera in its
+  corner: that corner); a sound gets louder or quieter. See-through is drawn as a slope, across a
+  cut as a cross, black and white as a corner of the part. The timeline keeps its length: a blend
+  uses the recordings past the cut, and where one ends there, its last (or first) picture is held.
 - **Gain** (↑ / ↓, Shift: 6 dB; Edit → Louder / Quieter): the chosen sound parts louder or quieter,
   from silent up to +12 dB. The part shows it ("+4 dB"), its waveform follows.
 - **The line on a part**: on a sound part its volume, on a picture part how much of it shows (at
@@ -100,25 +128,36 @@ recording.
   ticked) and Level (loud and quiet speech evened out), for the whole row, before each part's
   gain. **▶ Listen** plays only that row from the playhead, cleaned as ticked; a tick changes it
   as it plays.
+- **Tone…** (a right click on a sound row's name): what's in the row's sound from low (left) to high
+  (right), the loud parts as hills: a mains hum is a spike at 50 Hz, hiss a carpet at the right. **The
+  line over it**: click it and pull that point down or up, and that part of the sound gets quieter or
+  louder (-36 to +12 dB; a double click: the point away). **Its two ends** pulled in cut the lows and
+  the highs. For the whole row, after its cleaning; a flat line changes nothing. **▶ Listen** plays only
+  that row with it; what you change is heard when you let go.
 - **Move**: drag a part along its row, or up and down onto another row of its kind (picture or
   sound); it snaps to the playhead and other parts' edges, never onto another part.
 - **Rows**: the picture rows on top, a line, then the sound rows. The upper picture row is on top
   in the picture: drag a row by its name up or down to change that. The box switches a whole row
   off (not seen, not heard); a sound row's volume: drag its bar (0 … 200 %, a double click:
   100 %) or the mouse wheel over its header. A right click on the headers: **New video track**,
-  **New sound track**, **Clean the sound…** (sound rows), **Remove track** (only an empty one).
+  **New sound track**, **Clean the sound…** and **Tone…** (sound rows), **Remove track** (only an empty one).
   More rows than fit: a scroll bar at the right, or Shift+wheel.
 - **Format** (beside Export): the finished picture's shape. As recorded (the first recording's
   size), 16:9 (1920 × 1080, YouTube), 9:16 (1080 × 1920, Shorts, Reels) or 1:1 (1080 × 1080). In
   the preview each picture is placed by hand: drag it to move it (it snaps to the middle and the
   edges), the wheel over it or a drag on its corners makes it bigger or smaller (bigger than the
-  canvas too: what reaches past the edge is cut off; blown up, it gets softer), a double click
-  puts it back. With Shift it's
+  canvas too: what reaches past the edge is cut off; blown up, it gets softer). Just outside a
+  corner the mouse turns it, to any angle (it catches at 0°, 45°, 90° …); a right click on it has
+  **Turn left** and **Turn right**, a quarter each, and one that filled the canvas fits it again.
+  A double click puts it back, straight. With Shift it's
   every part of that row at once. Each part keeps its place, so after a cut one part can show a
   detail close up. A frame shows the picture under the mouse, all of it.
 - **Undo / Redo** (Ctrl+Z, Ctrl+Shift+Z), as far back as the project was opened.
 - **Zoom**: Ctrl+wheel around the mouse, − / + around the playhead; a double click on the ruler
-  shows all of it. The wheel alone goes along the timeline.
+  shows all of it, from the start.
+- **More room**: drag the line between the recordings and the preview, or the one over the timeline (a
+  double click on it: as it was). slynxmedia remembers both. View → Reset view puts them back and
+  shows the whole timeline. The wheel alone goes along the timeline.
 - **Export** asks every time: the format, the size, the name (the last ones chosen come first;
   a video's and the sound's apart), then makes it in the project. **Even loudness** evens the
   finished sound out to -14 LUFS (what YouTube and the others play at), the loudest peaks under
@@ -132,7 +171,7 @@ recording.
     makes no VP9.
 
 The timeline is kept in the project folder as slynxmedia.edit (plain text), saved with every
-change; the recordings are never changed. **Open…** works on another project (Record records into
-it then, too). Not yet: blends (to black, A/B), keyframes.
+change; the recordings are never changed. **Open project…** works on another one (Record records into
+it then, too).
 
 All programs: [Programs](Programs)

@@ -179,8 +179,13 @@ A persona is who the AI is in a chat: its name, its face, its character, what it
 
 ## The switches under the field
 
-- **Web**: what you write is searched on the web first, and the persona answers with what it found
-  (needs Search).
+- **Web/links**: the persona may use the web. Post a link and it's opened and read before the answer,
+  localhost and your own network too. Beyond that the persona decides: it searches (that needs Search),
+  opens pages and follows the links in them, as often as it takes. Grey lines in the chat show where it
+  went, and why a page didn't open. A model that can't call tools reads your links too; with no link
+  in it, your message is searched first.
+  It reads words only: no pictures, no PDFs, and little on pages that need JavaScript. Off: nothing
+  goes to the web.
 - **Pictures**: every answer gets a picture (needs Pictures).
 - **Voice**: every answer is read aloud (needs the voice).
 - **Thinking**: the model thinks before it answers. Slower, but better for hard questions. Only
@@ -201,7 +206,7 @@ Copy these as they are.
 Explain in three short sentences what a GGUF file is.
 ```
 
-**2. With the web** (Web on, Search set up):
+**2. With the web** (Web/links on, Search set up):
 
 ```
 What's new in the Linux kernel this week? Give me the three most important points.
@@ -430,7 +435,7 @@ along. An imported persona arrives with no rights at all: no files, no machines,
   llama.cpp: update and build it again.
 - **Answers are very slow.** The model doesn't fit on the card and runs partly on the processor.
   Take a smaller one, or a smaller quant.
-- **Web or files do nothing.** The model can't call tools: tick **The model's own chat template
-  (Jinja)** in its settings, or take a newer model.
+- **Files do nothing, or Web/links only searches for your own words.** The model can't
+  call tools: tick **The model's own chat template (Jinja)** in its settings, or take a newer model.
 - **The strip at the bottom of AIcoveSX** shows what's happening: starting, stopping, searching,
   painting, speaking, and every error. Drag over lines and press Ctrl+C to copy them.

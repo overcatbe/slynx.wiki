@@ -16,7 +16,7 @@ when you have any, and whatever you change for a persona's voice here, AIcoveSX 
   the table a new voice. **For** says whose: one of your
   own (for anything: narrating a video, a persona later through AIcoveSX → a persona → + New → From
   slynxvoice…) or a persona's. Opened from a persona's voice it starts on that persona, and the name
-  is its next free one (Nate_1 …). It asks whose voice it is; 15 s of clip at least. Your own voices live in ~/.local/share/slynx/voices,
+  is its next free one (Buddy_1 …). It asks whose voice it is; 5 s of clip at least. Your own voices live in ~/.local/share/slynx/voices,
   a folder each (clip.wav and voice.txt, the same as a persona's).
 - **Voice ▾** (next to Save as…): **Rename…** (its name and whose voice it is; a persona
   that speaks with it follows), **Delete…** (into the trash), **Export…**, **Import…**.
@@ -24,7 +24,7 @@ when you have any, and whatever you change for a persona's voice here, AIcoveSX 
   its settings for every model, for passing on or keeping (only with "my own or a made-up voice"
   ticked). millerSX shows it with a voice's icon, and a double click imports it into slynxvoice.
   **Import…** takes such a file, any zip with a voice in it, or the voice out of an AIcoveSX persona's zip, as one of your own voices: only the
-  clip (15 to 30 s, 5 MB at most, made anew) and its voice.txt are taken, and it has to say whose
+  clip (5 to 30 s, 5 MB at most, made anew) and its voice.txt are taken, and it has to say whose
   voice it is.
 - **Words**: what's said in the clip. The voice clones closer with them. Listen fills them in
   through slynxsys's speech server.
@@ -77,7 +77,7 @@ when you have any, and whatever you change for a persona's voice here, AIcoveSX 
 ### Voices: what goes where, why llama.cpp, and the patch
 
 **What a voice is.** A voice model is the engine: a big file (S2 Pro …) that has learned to
-turn text into speech. A voice is what you give it: a clip of 15 to 30 s and the words said in it.
+turn text into speech. A voice is what you give it: a clip of 5 to 30 s and the words said in it.
 The model listens to the clip and speaks like it, no training needed (cloning). So a voice isn't
 tied to one model: models come and go, your voices stay. Next to its clip a voice keeps its
 settings, one set per model.
@@ -90,7 +90,7 @@ settings, one set per model.
 **To start, the way we use it ourselves:**
 1. slynxsys → AI → Voice: Download S2 Pro (read Fish Audio's licence first: personal,
    non-commercial use). llama-server is found by itself, or choose it there.
-2. slynxvoice: ● Record or Other clip… (15 to 30 s of one voice, clear, no music), Listen fills in
+2. slynxvoice: ● Record or Other clip… (5 to 30 s of one voice, clear, no music), Listen fills in
    its words, Generate, tune the table, **Save as…**
 3. AIcoveSX → a persona → Voice: + New → From slynxvoice…, pick it, Save. (Or the other way
    round: + New → In slynxvoice…, and Save as… there is for that persona already.)

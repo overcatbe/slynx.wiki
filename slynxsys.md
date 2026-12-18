@@ -44,6 +44,8 @@ Changes show at once in every slynx program.
   by dragging, right click for categories (Icon… gives one its own icon from slynx's set); a star marks
   programs installed since you last looked.
 - slynxcontrol: the programs pinned to the Super key, in your order.
+- slynxbar: up to four bars: which edge, how thick, hidden or always there,
+  what's on each and in which order. **Widgets**: the clock, the music, the clipboard's history and the rest.
 - slynxterm: Looks: the terminal's font, its colours (terminal themes, apart
   from the desktop theme: the ones that come with slynx, yours, your own from a harmony, a live
   preview), the cursor and the title. Features: an own start command instead of your shell (bash -l,
@@ -54,9 +56,16 @@ Changes show at once in every slynx program.
 - millerSX: the file manager: hidden files, the columns, the
   gallery, its helpers and the thumbnail cache.
 - slynxedit: the Tab key, spaces, wrapping long lines.
+- slynxmail: how often it looks for mail, who it tells you about, the browser for
+  HTML mails, the Trash (a cat or a bin, emptied by itself if you like), your tags.
+- slynxmedia: the projects folder, 30 or 60 frames a second, the preview at
+  start, the replay buffer.
 - slynxshot: what the snip and Print keys take, and where it goes.
 - slynxclip: what you copied stays when its program closes; a
   history of copied texts, if you want one.
+- slynxlock: what waits under the password line: a fortune, the MOTD or nothing.
+- slynxsaver: what the screensaver shows, its colours, and Test now.
+- slynxkbd: the on-screen keyboard, on or off, and its size.
 - slynxvault: your passwords. A new user makes the vault here
   (its master password); then the list, Import… (pass, the keyring, Chromium, a CSV), Export…,
   and when it locks itself.
@@ -70,8 +79,9 @@ Changes show at once in every slynx program.
 - Sound: where sound plays and is heard, how loud, every program playing or
   recording, and how each sound card is used.
 - Network: Wi-Fi, your saved connections (VPNs too) and the devices; and
-  Bluetooth: devices, pairing, blocking, being visible.
-- Power: the battery, the screen's brightness, and what happens when you leave
+  Bluetooth: devices, pairing, blocking, being visible, and the
+  Bluetooth sign on the bar; Off at login switches it off each time you log in.
+- Power: the battery, the screen's brightness (now and at each login), and what happens when you leave
   the computer alone, close the lid or press the power button. A desktop (no battery) gets one set
   of times under "When it's left alone" and no battery warnings; without a lid nothing about
   closing it. A wireless mouse's or keyboard's battery doesn't count as the computer's.
@@ -86,6 +96,8 @@ Changes show at once in every slynx program.
   graphics card that says how busy it is (AMD, NVIDIA), and
   every running process (busiest first): ■ asks one to stop, ⊘ stops it at once. slynxcontrol's meters
   open it.
+- Task manager (Ctrl+Shift+Escape): what is running, to find and end: End asks it, Kill stops
+  it at once, or all of one program together.
 - Startup: what starts at login, what programs may wake
   on demand, and the system's services at boot.
 

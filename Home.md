@@ -21,7 +21,7 @@ private AI built in. Every setting in one place.
 
 ## How
 
-- Packages for Slackware, Debian 13 and Arch: [releases](https://github.com/overcatbe/slynx/releases)
+- Packages for Slackware, Debian 13, Arch and Fedora: [releases](https://github.com/overcatbe/slynx/releases)
 - From source: the [README](https://github.com/overcatbe/slynx#readme)
 - Then type `slynx`, or pick it in your login manager: [Getting started](Getting-started)
 
@@ -63,18 +63,23 @@ private AI built in. Every setting in one place.
 [slynxmail](slynxmail) ·
 [slynxcal](slynxcal) ·
 [slynxview](slynxview) ·
+[slynxsvg](slynxsvg) ·
 [slynxshot](slynxshot) ·
 [slynxmedia](slynxmedia) ·
 [slynxdisk](slynxdisk) ·
 [slynxclip](slynxclip) ·
 [slynxlock](slynxlock) ·
+[slynxsaver](slynxsaver) ·
 [slynxnote](slynxnote) ·
 [slynxtraffic](slynxtraffic) ·
 [slynx-keyring](slynx-keyring) ·
 [slynxvault](slynxvault) ·
 [slynx-power](slynx-power) ·
 [slynx-mount](slynx-mount) ·
+[slynx-btsend](slynx-btsend) ·
 [slynxhandle](slynxhandle) ·
+[slynxkbd](slynxkbd) ·
+[slynxvoice](slynxvoice) ·
 [AIcoveSX](AIcoveSX)
 
 ## Guides

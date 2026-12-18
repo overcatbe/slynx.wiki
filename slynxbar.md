@@ -17,6 +17,13 @@ changes), the network, the sound, the clipboard and the date and time.
   of other workspaces.
 - Network: cable or Wi-Fi with its strength, a small lock while a VPN is up. A click opens
   Network, a right click lists your VPNs to switch on or off.
+- Bluetooth (only where there is an adapter): the Bluetooth sign, faint while it's off, with a dot
+  either side while something is connected; its words name what's connected and its battery. A
+  click opens a small window: Bluetooth on or off, every paired device with its switch (connected
+  or not), Send a file … and Bluetooth settings …. A right click has the same as one menu, with
+  Search for devices … (the Bluetooth tab, searching) and Remove
+  from the bar. Pairing stays on that tab. New bars have it; on yours, tick "Show on the bar" there,
+  or add "Bluetooth" in slynxsys → slynxbar.
 - Sound: a click opens a small window with a volume slider, mute and the way to Sound;
   under them every program playing with its own volume, and the microphone: who records from it,
   and its Mute. The wheel makes it louder or quieter, a middle click mutes.
@@ -32,6 +39,8 @@ changes), the network, the sound, the clipboard and the date and time.
   and from MPD, if its address is set. A click: play, stop, next, the players; "Always prefer this
   one" keeps it on yours whenever it's open. A right click: its settings (buttons on the bar, the title's width, scrolling, MPD,
   a playlist editor).
+  The player you pick or prefer is the only one it minds: while it's away the widget waits for it, and
+  "The last one playing" lets it follow whatever plays again. The media keys then reach what plays.
 - Clock: the time, as slynxsys → slynxbar → Widgets → Clock has it (24 or 12 hours, the date,
   seconds). A click opens the calendar beside the bar: one, two or three months under each other,
   today and the weekends in the theme's colours, the wheel or ‹ › for the months before and after,

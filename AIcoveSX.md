@@ -8,9 +8,12 @@ the jobs you give a persona. Which ones it takes when a persona doesn't say:
 slynxsys → AI → Defaults; what nobody uses stops after a while.
 
 - **Personas** on the left, each with its own character, settings and chats, the chat on the
-  right, the answer word by word as the model writes it.
-- **Web, Pictures, Voice** under the field: yes or no for each message, nothing more, nothing less.
-  Web on: what you wrote is searched first, and the persona answers with what was found. Pictures
+  right, the answer word by word as the model writes it. Mark words with the mouse (a double click:
+  one word) and copy them with Ctrl+C or a right click → Copy: as you see them. The Copy icon under
+  an answer gives all of it, with its Markdown.
+- **Web/links, Pictures, Voice** under the field: yes or no for each message.
+  Web/links on: a link in your message is opened and read first, and the persona searches and opens pages
+  itself, as it needs them (localhost and your own network too); grey lines say where it went. Pictures
   on: the answer gets a picture (the persona describes it, AIcoveSX paints it; when the chosen image
   server can't be reached, one on this machine paints it, and a line under the answer says so, or
   that there's none). Voice on: the answer is read aloud, after its picture. Off: none of it. An
@@ -43,7 +46,7 @@ slynxsys → AI → Defaults; what nobody uses stops after a while.
   several). **Edit…** opens it in slynxvoice: its clip, words and settings, Rename…, Delete….
   **+ New**: In slynxvoice… (make one there; Save as… is for this persona already), From
   slynxvoice… or From another persona… (a voice's folder, its clip.wav and voice.txt, never the clip
-  alone, copied in at once as Nate_1, Nate_2 …, its settings with it). Voice from (else as in
+  alone, copied in at once as Buddy_1, Buddy_2 …, its settings with it). Voice from (else as in
   Defaults), and Sound tags: [laughing] … in its answers are for the voice only, not shown in the
   chat (there only for a voice model that takes tags).
 - **Voice cues** (a persona's window → Voice cues…): one short how-to for every persona whose voice is Fish Audio
@@ -79,7 +82,7 @@ slynxsys → AI → Defaults; what nobody uses stops after a while.
   private or big starts unticked. An imported persona arrives with no rights (no files, no machines),
   its jobs paused, a LoRA by link only downloaded when you say so and checked against its checksum.
   Its voice goes only with a second tick (your own or a made-up voice, and you're responsible for
-  it): its clip as a plain WAV (15 to 30 s, 5 MB at most) with the words said in it, which any voice
+  it): its clip as a plain WAV (5 to 30 s, 5 MB at most) with the words said in it, which any voice
   server can clone from. On import it's checked again and lands in its voices, its LoRA in its loras.
 
 All programs: [Programs](Programs)
