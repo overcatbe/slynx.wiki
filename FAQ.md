@@ -1,51 +1,38 @@
-<!-- made by tools/wiki-sync from docs/faq.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/faq.txt in the slynx repository: change it there -->
 
-# FAQ
+# FAQ: frequent questions
 
-**Is slynx a theme for XFCE (or a window manager with a panel)?**
-No, it's a whole desktop, with its own toolkit, window manager, settings and programs.
+## Is slynx a theme for another desktop?
+No, a complete desktop with its own toolkit, window manager, settings & programs.
 
-**Wayland?**
-No. X11, on purpose. X.Org and XLibre both work.
+## Does it support Wayland?
+No, X11 only. X.Org & XLibre both work.
 
-**Which distributions?**
-Every release has packages for Slackware -current, Debian 13, Arch and the current Fedora. Anywhere else,
-Slackware 15.0 too: build it from source, the [README](https://github.com/overcatbe/slynx/blob/main/README.md) says how.
+## Which distributions?
+Packages exist for Slackware -current, Debian 13, Arch & the current Fedora. Everywhere else it is built from source, as
+the [README](https://github.com/overcatbe/slynx#install-from-source-on-slackware) describes.
 
-**Can I use just one program, without the slynx session?**
-Yes. Install slynx, stay on your own X11 desktop and start what you like.
+## Can single programs be used without the slynx session?
+Yes, on any X11 desktop, without changes to its settings. See [Getting started](Getting-started).
 
-**Will it change my XFCE (or other desktop)?**
-Not if you only start a program or two. A slynx session also gives GTK and Qt programs its colours, and your
-other desktop sees those too. `slynx-clean` takes them out again.
+## Does it change other desktops?
+No. The settings for GTK & Qt are restored at logout, see [Files](Files).
 
-**Can I try it without touching my own setup?**
-Yes, with a [test user](https://github.com/overcatbe/slynx/blob/main/README.md#try-it-with-a-test-user-first).
+## How is it removed?
+With slynx-clean, then the package. See [Files](Files).
 
-**How do I get rid of it again?**
-Run `slynx-clean` first, then remove the package. Your mails, passwords and calendars stay unless you say
-otherwise. [Step by step](https://github.com/overcatbe/slynx/blob/main/README.md#remove-as-root).
+## What does the AI need?
+A graphics card with 8 GB or a laptop with 16 GB of memory for small models. Without starting a model nothing of it runs.
 
-**Do my GTK and Qt programs run on it? Steam, games?**
-Of course.
+## Does slynx go online?
+Never by itself. See [Security](Security).
 
-**What do I need for the AI?**
-A graphics card with 8 GB, or a laptop with 16 GB of memory, is enough to start. The rest is in
-[Getting started with AI](AIcoveSX-guide). Don't want any AI? Then don't start it.
+## Are there tabs in the terminal?
+No. tmux has them, a [tiling template](slynx-wm) gives every program tabs.
 
-**Does slynx go online?**
-Never by itself, and there's no account. Your mail, AIcoveSX's web search, downloads and updates go online
-when you use them. More in [Security](Security).
+## What does it cost?
+Nothing. slynx is free software, GPL-3.0-or-later.
 
-**Tabs and splits in the terminal?**
-Not in slynxterm, on purpose. Use tmux, or [tiling](Tiling): there every program gets tabs.
-
-**Pirate? Wizard? USS Enterprise?**
-Yes. slynxsys → Appearance → Language & locale → More languages…
-
-**What does it cost, and can I help?**
-Nothing, it's free software, GPL-3.0-or-later. Help is [welcome](https://github.com/overcatbe/slynx/blob/main/CONTRIBUTING.md).
-
-**Where do I report a bug?**
+## Where are bugs reported?
 On [GitHub](https://github.com/overcatbe/slynx/issues) or in the LinuxQuestions thread. The log helps:
-`~/.local/state/slynx/session.log`.
+\~/.local/state/slynx/session.log.

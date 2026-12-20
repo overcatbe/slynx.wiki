@@ -1,18 +1,35 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxtraffic.txt in the slynx repository: change it there -->
 
-# slynxtraffic: who talks to where
+# slynxtraffic: outgoing connections
 
-Every outgoing connection, by program: which program connected, to which name and address. Root
-sees everyone's; anyone else sees their own and the system's.
+Shows every new outgoing connection: program, host name or address, port. The service slynx-guardd
+records them. Only the first packet of a connection is inspected, the content isn't.
 
-- **Live**: the newest connections first.
-- **By program**: every program, how often, to how many places; choose one to see where.
-- **Never**: places nobody on this machine may reach. **Never** on a connection adds it; a name
-  like `*.example.com` covers everything below it. **Allow again** takes it off.
+Start switches slynx-guardd on, now & at every boot. Stop switches it off for both. Both need the root
+password. Off by default.
 
-It needs slynx's watcher running (Start, with the root password; Stop ends it). The
-watcher only writes down and lets everything through, except your Never list. It's off at boot
-unless you switch it on: slynxsys → Security → Traffic, which shows
-slynxtraffic inside the tab too.
+## Views
 
-All programs: [Programs](Programs)
+- Live: the newest connections first
+- By program: each program with its hosts, how often, when last
+- Never: blocked hosts
+
+Root sees all connections. Members of the group users see only their own & those of the system.
+
+## Never
+
+Never on a connection blocks its host for all programs, for example example.com. Never \*.example.com
+blocks the domain with all its subdomains. Allow again removes the entry. A connection without a known
+host name can't be blocked.
+
+The list can be edited by hand, one host per line, # starts a comment. Never & Allow again change only their own
+line. Up to 20000 hosts are used.
+
+If slynx-guardd isn't running, nothing is blocked or recorded, the network keeps working.
+
+## Files
+
+| File |  |
+| --- | --- |
+| `/etc/slynx-guard/never` | blocked hosts |
+| `/var/log/slynx-guard.log` | all connections; over 5 MB it is moved to .old |

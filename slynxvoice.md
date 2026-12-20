@@ -1,122 +1,112 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxvoice.txt in the slynx repository: change it there -->
 
-# slynxvoice: a voice tried on any text
+# slynxvoice: text to speech with cloned voices
 
-slynxvoice says any text you write with a voice, through the voice server slynxsys runs (AI → Voice:
-S2 Pro, started when needed). Start it from the menu (slynx group), from slynxsys → AI → Voice
-(Open slynxvoice), or with `slynxvoice`. `slynxvoice <folder>` opens a voice (AIcoveSX → a persona
-→ Voice → Edit… does that), `slynxvoice <sound file>` takes the file as Other clip…,
-`slynxvoice name.voice.zip` imports it. It works on its own; AIcoveSX's voices are simply there
-when you have any, and whatever you change for a persona's voice here, AIcoveSX follows at once.
+Speaks any text with a voice cloned from a short clip, through the voice server set up in slynxsys
+(llama-server, for example with S2 Pro). The server starts when needed. A voice consists of a clip of 5 to
+30 seconds, the words spoken in it, settings for each model. It isn't tied to a model, no training is
+needed.
 
-- **Voice**: your own voices first, then your personas' (from AIcoveSX), or any sound file (Other
-  clip…: its first 30 s), or ● Record (30 s at most). ▶ plays the clip. **Save** (under the table)
-  saves the words and the table into the voice that's open, wherever it lives (a persona's or your
-  own); on a clip that isn't a voice yet it's Save as…. **Save as…** makes the clip, its words and
-  the table a new voice. **For** says whose: one of your
-  own (for anything: narrating a video, a persona later through AIcoveSX → a persona → + New → From
-  slynxvoice…) or a persona's. Opened from a persona's voice it starts on that persona, and the name
-  is its next free one (Buddy_1 …). It asks whose voice it is; 5 s of clip at least. Your own voices live in ~/.local/share/slynx/voices,
-  a folder each (clip.wav and voice.txt, the same as a persona's).
-- **Voice ▾** (next to Save as…): **Rename…** (its name and whose voice it is; a persona
-  that speaks with it follows), **Delete…** (into the trash), **Export…**, **Import…**.
-- **Export…** packs a saved voice into one file, `name.voice.zip` (a zip): its clip, its words and
-  its settings for every model, for passing on or keeping (only with "my own or a made-up voice"
-  ticked). millerSX shows it with a voice's icon, and a double click imports it into slynxvoice.
-  **Import…** takes such a file, any zip with a voice in it, or the voice out of an AIcoveSX persona's zip, as one of your own voices: only the
-  clip (5 to 30 s, 5 MB at most, made anew) and its voice.txt are taken, and it has to say whose
-  voice it is.
-- **Words**: what's said in the clip. The voice clones closer with them. Listen fills them in
-  through slynxsys's speech server.
-- **The table** (right), every row with what it does beside it. Its heading names the model the
-  voice server runs (slynxsys → AI → Voice): the table is that model's. A voice keeps one set per
-  model, so switching models loses nothing.
-  - **Seed**: the dice. The same number gives the same take again; empty is a new one each time.
-    Keep this seed (at the bottom) holds the last take's.
-  - **How** the voice puts a text together: **carry on** (the one it starts with: in pieces, each
-    hearing the piece before, so it sounds of a piece and stays level), **all at once** (cut only
-    where it gets long), **in pieces** (also where the volume turns). It's the voice's own, kept
-    with it; AIcoveSX speaks the same way.
-  - **The model**: temperature (how daring, up to 3), top-p and top-k (how many likely sounds it
-    may pick from), repetition and its window (how hard it avoids sounds it just made, over how
-    many: 16 is about 0.75 s), fine detail (sampled: the voice's colour varies, as in Fish Audio's
-    own code; safest: always the likeliest, flatter), and the max length of a piece (3000 is about
-    2 minutes). Empty is the model's own (S2 Pro in llama.cpp: 0.8, 0.8, 30, 1.1 over 16). S2 Pro
-    in llama.cpp as it comes uses only its own; a llama.cpp that takes them from the request is
-    needed for these. A model that doesn't take them has them greyed out.
-  - **The sound afterwards**, made by slynxvoice for every voice server: speed (0.5 to 2, the voice
-    stays the same), loudness (each piece kept at that many LUFS, so the voice doesn't fade away;
-    empty is -16, speech level; a piece that starts with a whisper, `[low voice]`, `[volume down]` …
-    8 quieter, one with `[shouting]`, `[loud]` … 4 louder, and a sentence that turns the volume
-    starts a new piece; 0 leaves the sound as the model made it), the gap between pieces, the
-    piece (a long text is cut at a sentence's end after that many characters, which keeps the
-    voice from drifting), and denoise (off, light, strong: hiss and hum taken out of the finished
-    sound; strong can make the voice sound thin. Off is the default. A clean clip is the better
-    cure: clean, about 15 s, and its exact words written down).
-  - Each row has a slider and a box; empty is the model's own. **Reset** empties them all, **Fish
-    defaults** sets Fish Audio's own (0.7, 0.7, 30, repetition off, window 10). **Save** writes
-    the words and the whole table into the voice that's open, as that model's settings
-    (its voice.txt: a `[s2-pro]` … section each; the others stay). AIcoveSX speaks
-    with them: the same settings, sent the same way, for the model its voice server runs.
-- The text goes to the model as How says; a `[pause 2s]` is always silence made by slynxvoice.
-- **The text**: yours, as long as you like. **Tags…** (under it) opens the Tags window, a window of
-  its own to put wherever you like (next to it, on another screen; it opens again where it was):
-  Moods, Speaking, Sounds and Pauses, each folding, with its families (Anger, Sadness, Pace, Laughs
-  …) and every tag as a small button; a click puts its tag where the cursor is:
-  `[furious]`, `[speaking through tears]`, `[whisper]`, `[inhale]`, `[short pause]`, or your own
-  words with Add (`[tired, a bit amused]`). S2 Pro knows the 34 its makers name (all in the window)
-  and takes any description besides. A tag colours what follows it, up to the next one; two at once
-  at most. Tags go anywhere, in the middle of a sentence too.
-  `[pause 2s]` is that much silence (0.1 to 10 s), made by slynxvoice itself.
-  Tags belong to the model: S2 Pro takes them anywhere in the sentence; a model that takes none
-  gets the text without them (it would say "laughing" out loud), and the Tags window greys them
-  out. Pauses work with every model.
-- **Generate** says it, and it plays straight away. **Save sound…** keeps it as an MP3 (or a WAV).
-  The text and what you chose are still there next time.
+## Start
 
-### Voices: what goes where, why llama.cpp, and the patch
+- slynxnav: slynx group
+- *slynxsys, AI, Voice*: Open slynxvoice
+- AIcoveSX: in the AI persona's window under Voice
 
-**What a voice is.** A voice model is the engine: a big file (S2 Pro …) that has learned to
-turn text into speech. A voice is what you give it: a clip of 5 to 30 s and the words said in it.
-The model listens to the clip and speaks like it, no training needed (cloning). So a voice isn't
-tied to one model: models come and go, your voices stay. Next to its clip a voice keeps its
-settings, one set per model.
+| Command |  |
+| --- | --- |
+| `slynxvoice` | the last state of the window |
+| `slynxvoice folder` | open this voice |
+| `slynxvoice file` | use this sound file as the clip |
+| `slynxvoice name.voice.zip` | import this voice |
+| `slynxvoice --for folder` | Save as… is preset to the AI persona with this folder |
 
-**What goes where.**
-- slynxsys → AI → Voice: the voice server and its models (download S2 Pro there).
-- slynxvoice: making voices and tuning them. Your own voices, and your personas'.
-- AIcoveSX: personas speaking with their voice, with exactly the settings you saved in slynxvoice.
 
-**To start, the way we use it ourselves:**
-1. slynxsys → AI → Voice: Download S2 Pro (read Fish Audio's licence first: personal,
-   non-commercial use). llama-server is found by itself, or choose it there.
-2. slynxvoice: ● Record or Other clip… (5 to 30 s of one voice, clear, no music), Listen fills in
-   its words, Generate, tune the table, **Save as…**
-3. AIcoveSX → a persona → Voice: + New → From slynxvoice…, pick it, Save. (Or the other way
-   round: + New → In slynxvoice…, and Save as… there is for that persona already.)
+## Create a voice
 
-More when you want it: other voice models in AI → Voice (each its own line, its own settings in
-every voice), every knob in the table, Export… and Import… to pass a voice on.
+1. ● Record or Other clip…: one speaker, clear, no music, about 15 seconds. At most 30 seconds are used.
+2. Words: the exact words of the clip. Listen fills them in through the
+*speech server*.
+3. Generate, change the settings until it fits.
+4. Save as…: For selects the user or an AI persona, Source states whose voice it is.
 
-**Why llama.cpp.** One program for every model: the chat and the voice run on the same
-llama-server, no Python, on AMD, NVIDIA or only the processor. A new model is a new file, not a new
-program. Its voice support is new, though, and will change: some knobs aren't there yet, some
-models can't do everything their makers' own code can.
+Save writes words & settings into the open voice. AIcoveSX uses exactly these settings. Voice ▾ contains
+Rename…, Delete… (to the trash), Export…, Import….
 
-**The patch.** llama.cpp as it comes runs S2 Pro with fixed settings: the table's model knobs do
-nothing, and the fine detail of the voice is always the safest, which sounds flat. slynx brings a
-patch for that, in two parts: `common.patch` (the server takes the knobs from the request, for any
-model) and `s2-pro.patch` (S2 Pro uses them, and its fine detail is sampled as in Fish Audio's own
-code). They're in /usr/local/share/slynx/llama/ (or /usr/share/slynx/llama/ from a package). In
-llama.cpp's folder:
+## Export, import
 
-    git apply /usr/local/share/slynx/llama/common.patch
-    git apply /usr/local/share/slynx/llama/s2-pro.patch
+Export… writes clip, words, settings to one file, name.voice.zip. It has to be confirmed that the voice is
+the user's own or made up. Import… takes such a file or the voice from an exported AI persona: 5 to 30
+seconds, 5 MB at most, only with a source. A double click in millerSX imports it too.
 
-then build llama.cpp as its own guide says (docs/build.md, with the flags for your graphics card),
-and choose that llama-server in slynxsys → AI → Voice if it isn't the one found. Without the patch
-everything still works, with the model's own settings. `git apply --check` first says whether it
-fits: llama.cpp changes every day, and when it moves on so far that the patch no longer applies,
-a newer slynx brings a new one. Each patch says at its top which llama.cpp it was made for.
+## Text
 
-All programs: [Programs](Programs)
+Tags in square brackets control the delivery: \[whisper\], \[furious\], \[inhale\]. Tags… lists them by group, a
+click inserts one at the cursor, Add inserts a free description such as \[tired, a bit amused\]. A tag applies
+until the next one.
+
+\[pause 2s\] inserts silence, 0.1 to 10 seconds. It works with every model, the other tags only with S2 Pro.
+For other models they are removed from the text.
+
+Save sound… saves the result as MP3 or WAV.
+
+## Settings
+
+Saved in the voice, separately for each model. Empty: the model's own value.
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Seed** | same seed, same settings: same result; empty: random | empty |
+| **How** | carry on: each piece continues the one before; all at once: cut only by length; in pieces: also cut where the volume changes | carry on |
+| **Temperature** | 0.1 to 3, higher: more varied | 0.8 |
+| **Top-p** | 0.1 to 1, lower: safer | 0.8 |
+| **Top-k** | 1 to 100 choices per token | 30 |
+| **Repetition** | 1 to 2, penalty for repeated sounds, 1: off | 1.1 |
+| **Window** | 1 to 64 tokens for Repetition, 16 is about 0.75 s | 16 |
+| **Max length** | 500 to 6000 tokens per piece, 3000 is about 2 minutes | 3000 |
+| **Fine detail** | sampled: varied; safest: flat | sampled |
+
+
+Output, applied by slynxvoice, works with every model:
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Speed** | 0.5 to 2, the pitch stays | 1.0 |
+| **Loudness** | -30 to -10 LUFS, 0: off | -16 |
+| **Gap** | 0 to 2 seconds between pieces | auto |
+| **Piece** | 100 to 1500 characters, cut at the end of a sentence | 600 |
+| **Denoise** | off, light, strong; strong can sound thin | off |
+
+
+Quiet pieces (\[whisper\]) are 8 LUFS below Loudness, loud ones (\[shouting\]) 4 above.
+
+Reset empties the table. Fish defaults sets the values of Fish Audio: Temperature 0.7, Top-p 0.7, Top-k 30,
+Repetition off, Window 10.
+
+## The llama.cpp patch
+
+llama.cpp runs S2 Pro with fixed values: the settings from Temperature to Window & Fine detail have no
+effect. slynx includes two patches for that. In the folder of llama.cpp:
+
+| Command |  |
+| --- | --- |
+| `git apply --check file` | test whether a patch fits |
+| `git apply /usr/local/share/slynx/llama/common.patch` | settings from the request, for all models |
+| `git apply /usr/local/share/slynx/llama/s2-pro.patch` | S2 Pro uses them |
+
+
+Installed from a package they are in /usr/share/slynx/llama. Then build llama.cpp, select this llama-server
+under *AI, Voice*. Each patch names the llama.cpp version it was made for; this one is selected with
+git checkout 6790357d before the patches.
+
+## Licence
+
+S2 Pro is for personal, non-commercial use, see the licence of Fish Audio.
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.local/share/slynx/voices/name/` | the user's voices: clip.wav, voice.txt |
+| `~/AIcoveSX/personas/name/voices/` | those of an AI persona |
+| `~/.cache/slynx/slynxvoice/` | the last text, the last selection |

@@ -1,18 +1,48 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxview.txt in the slynx repository: change it there -->
 
 # slynxview: pictures
 
-Opens a picture fitted to the window, never bigger than it is: JPEG, PNG, WebP, SVG, and with
-ffmpeg also AVIF, HEIC, TIFF and GIF (its first frame).
+Picture viewer, also for PDF pages. A picture is fitted to the window, never enlarged beyond its own
+size.
 
-- PDFs too: their pages as pictures, drawn by pdftoppm (from poppler) in a process of its own,
-  so nothing in a PDF runs; zoomed in, a page is drawn anew, sharper.
-- ← and → (Space, Backspace), or the ‹ › at the sides, go to the next and the one before in the
-  same folder (a PDF: its pages first).
-- The wheel or + and − zoom around the mouse, 1 shows it as big as it is, 0 fits it again; drag
-  to move a big one around.
-- F full screen, R and L turn it, a right click has Open with, Show in millerSX and the rest.
+## Start
 
-`slynxview picture` or `slynxview folder` opens there.
+| Command |  |
+| --- | --- |
+| `slynxview picture` | open it; the other pictures of the folder are one key away |
+| `slynxview folder` | open its first picture |
+| `slynxview file.pdf` | open its first page |
 
-All programs: [Programs](Programs)
+
+## Keys
+
+| Key |  |
+| --- | --- |
+| **→, Space, PgDn** | next picture or PDF page |
+| **←, Backspace, PgUp** | previous picture or PDF page |
+| **Home, End** | first, last |
+| **+, -** | zoom |
+| **1** | original size |
+| **0** | fit to the window |
+| **R, L** | turn right, left; only on screen, the file stays as it is |
+| **F, F11** | full screen, Esc leaves it |
+| **Ctrl+W, Ctrl+Q** | close |
+
+
+## Mouse
+
+| Key |  |
+| --- | --- |
+| **Wheel** | zoom at the pointer |
+| **Drag** | move an enlarged picture |
+| **‹ › at the sides** | previous, next |
+| **Right click** | Open with, Turn right, Turn left, Full screen, Show in millerSX |
+
+
+## Formats
+
+Built in: PNG, JPEG, WebP, SVG. With ffmpeg: AVIF, HEIC, TIFF, GIF (first frame), BMP, ICO, JPEG XL,
+TGA, PCX, PPM, PGM, PBM, DDS, EXR, HDR, QOI. With pdftoppm (poppler): PDF.
+
+Pictures larger than 8192 pixels are read at 8192. PDF pages are drawn by pdftoppm in a separate
+process, scripts in a PDF never run. An enlarged page is drawn again at the higher resolution.

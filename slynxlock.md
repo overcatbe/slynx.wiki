@@ -1,21 +1,53 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxlock.txt in the slynx repository: change it there -->
 
-# slynxlock: the locked screen
+# slynxlock: the lock screen
 
-Super+L, Ctrl+Alt+L, Lock screen in the menu, or by itself: when you leave the machine alone (as
-set in slynxsys → System → Power), when the lid closes, and before the machine
-sleeps (Lock the screen before every sleep, on as it comes). It shows your desktop's picture with a line to write your password on, in a colour
-that stands out from what's behind it, and says so when Caps Lock is on. The eye at the end of the
-line shows what you typed (hidden again after every try and with Esc). The keyboard button beside it
-opens an on-screen keyboard at the bottom, for a machine with no keys at hand (a tablet, a
-convertible folded back): its keys type straight into the line, in the layout in use, and nothing
-outside the locked screen sees them. Under the line, the keyboard
-layout in use: its menu is the one in slynxsys → Input, yours first, a layout with variants opening
-them beside it. One picked there is only for the password: unlocked, your layout is back as it was,
-and your settings are never touched. When the system has fortune
-(bsd-games, fortune-mod), one waits under the line, a new one every time. In slynxsys →
-Programs → slynxlock you pick its collections, only fortunes with
-certain words ("Twain, Wilde"), the MOTD (/etc/motd) instead, or nothing. Your password opens it
-again.
+Locks the screen until the user's password is entered. The desktop picture stays visible. A fingerprint
+works too, if PAM is set up for it (fprintd).
 
-All programs: [Programs](Programs)
+## Lock
+
+| Key |  |
+| --- | --- |
+| **Super+L, Ctrl+Alt+L** | lock the screen |
+
+
+Also in slynxnav & the session dialog. [slynx-power](slynx-power) locks when idle, when the lid is
+closed, before sleep, as set under *Power*.
+
+## On the lock screen
+
+- the eye shows the typed password, Esc clears it
+- the keyboard button opens an on-screen keyboard, in the active layout
+- the layout menu applies until unlocking, the settings stay as they are
+- Caps Lock is shown
+- if PAM asks for more after the password, such as a phone code, the question is shown
+
+Below: a fortune (bsd-games, fortune-mod), /etc/motd or nothing.
+
+## Security
+
+Nothing can be pasted into the password line, copied or marked out of it.
+
+Without the password nothing is possible by default. Sleep, Restart, Shut down can be allowed on the lock
+screen. Restart & Shut down ask first; unsaved work is lost. Log out isn't offered: if slynx was started on
+the console, it would lead to a logged-in console.
+
+## Settings
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **A text under the line** | on, off | on |
+| **From** | A fortune, The MOTD | A fortune |
+| **Only with the words** | fortunes with these words, comma separated | none |
+| **Sleep from the locked screen** | on, off | off |
+| **Restart and shut down from the locked screen** | on, off | off |
+
+
+The fortune collections are listed on the page. None selected: those fortune uses by default.
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/lock` | settings |

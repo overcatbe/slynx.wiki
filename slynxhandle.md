@@ -1,11 +1,29 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxhandle.txt in the slynx repository: change it there -->
 
-# slynxhandle: for touch screens
+# slynxhandle: the handle for touch screens
 
-In touch mode (slynxsys → Appearance → Touch) a round handle,
-the size of a fingertip, sits in a bottom corner over every window. A tap opens slynxcontrol (the
-Super key a tablet hasn't got); a long press shows slynxbar, which a finger can't call up from the
-screen's edge; a swipe up shows or hides the on-screen keyboard (slynxkbd),
-when it's switched on. Touch mode off: it's gone.
+Round button in a bottom corner, above all windows. slynx-wm starts it when Touch mode is on.
 
-All programs: [Programs](Programs)
+| Key |  |
+| --- | --- |
+| **Tap** | open slynxcontrol |
+| **Long press, right click** | show slynxbar |
+| **Swipe up** | show or hide [slynxkbd](slynxkbd), when that is switched on |
+
+
+It disappears while slynxbar is shown. While slynxkbd is open, it sits above the keyboard.
+
+## Settings
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Touch mode** | on, off | off |
+| **Long-press** | 200 to 2000 ms | 500 ms |
+| **Handle** | bottom right, bottom left | bottom right |
+
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/touch` | settings |

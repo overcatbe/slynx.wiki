@@ -1,23 +1,66 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxnav.txt in the slynx repository: change it there -->
 
 # slynxnav: the menu
 
-The classic Blackbox/Fluxbox menu, but you can finally edit it with a UI.
+Root menu in the style of Blackbox & Fluxbox, edited in slynxsys. A right click on the empty desktop opens
+it at the pointer.
 
-A right click on the empty desktop opens it, at the mouse: slynxsys at the top, your programs in
-your categories (slynx's own programs together under slynx, first), then two flyouts: Tools (Run, a
-terminal here, Create folder / file) and Session (Lock, Suspend, Hibernate (only when the machine can:
-swap and resume set up), Log out, Restart and Shut down; the last three ask first). Show all and Nav
-settings… are at the very bottom.
+## The menu
 
-What it shows and in which order is set in slynxsys → Programs → slynxnav: tick or drag programs
-into your menu, sort it by dragging, right click there for categories. Show all, in the menu,
-shows every program for a moment. Icons in the menu (off as it comes): each program with its icon,
-each category with slynx's own. Under a line there: Tools and Session. Drag a row out of one and it
-stands on its own in the menu, above them; drag it back in and it's in the flyout again. They can't
-be removed.
+- slynxsys
+- the user's programs & categories
+- Tools: Run…, Open terminal here, Create folder…, Create file… (on the desktop)
+- Session: Lock screen, Suspend, Hibernate, Log out, Restart, Shut down
+- Show all: every installed program, until the menu closes
+- Nav settings…
 
-A menu longer than three quarters of the screen scrolls: the wheel, the mouse resting on the arrow
-at its top or bottom, or the keys (↑ ↓, Home, End, Page Up, Page Down). The same in every slynx menu.
+Log out, Restart, Shut down ask first. Actions the machine doesn't support are left out.
 
-All programs: [Programs](Programs)
+## Edit the menu
+
+On the left all installed programs, on the right the menu as it will be. Apply saves it.
+
+- tick a program or drag it over: it is added to the menu
+- drag inside the menu: change the order, move into a category
+- right click: New category, Rename, Icon…, Remove from menu; the programs stay installed
+- drag a row out of Tools or Session: it gets its own place in the menu. These rows can't be removed
+- ★ marks programs installed since the last visit
+
+## Keys
+
+| Key |  |
+| --- | --- |
+| **↑, ↓** | move |
+| **→ , ←** | open, close a submenu |
+| **Home, End, PgUp, PgDn** | jump |
+| **Enter, Space** | choose |
+| **Esc** | close |
+
+
+A menu longer than three quarters of the screen scrolls with the wheel, the arrows at its ends or the keys.
+
+## Commands
+
+For own keys:
+
+| Command |  |
+| --- | --- |
+| `slynxnav --run` | run a command; In a terminal is optional |
+| `slynxnav --session` | the session dialog |
+| `slynxnav --lock` | lock the screen |
+| `slynxnav --files` | open the file manager |
+
+
+## Settings
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Icons in the menu** | on, off | off |
+
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/nav.conf` | the menu |
+| `~/.config/slynx/nav` | settings |

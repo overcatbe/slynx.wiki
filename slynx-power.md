@@ -1,20 +1,56 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynx-power.txt in the slynx repository: change it there -->
 
-# slynx-power: battery, screen and sleep
+# slynx-power: energy, screen, sleep
 
-Works in the background, without a window; the session starts it. It does what
-slynxsys → System → Power says, plugged in and on battery each its own:
+Background service, started with the session. Sleep, restart, shut down go through logind (elogind on
+Slackware), without the root password.
 
-- Left alone: the screensaver (slynxsaver), dims the screen, turns it off, locks, then sleeps. Not while a game runs full screen
-  or a program asks to keep the screen on (a video playing).
-- The charger: a note when it's plugged in or out, a warning when the battery runs low, and sleep
-  at the very end.
-- The lid and the power key: as you set them; the power key can also ask.
-- At login: the screen's brightness, if you set one (Screen → At login), and Bluetooth off, if you ticked
-  that (System → Network → Bluetooth → Off at login).
-- Before every sleep the screen locks first (Lock the screen before every sleep, on as it comes).
+## Idle
 
-Suspend, Hibernate, Restart and Shut down go through logind (elogind on Slackware, systemd-logind
-elsewhere): no root password for the person in front of the screen.
+Screensaver, dim, screen off, lock, sleep: each after its own time, separate for mains & battery. Not while
+the active window is fullscreen or a program inhibits it, such as a video player
+(org.freedesktop.ScreenSaver).
 
-All programs: [Programs](Programs)
+If another program holds the keyboard when it is time to lock, such as an open menu, slynx-power tries again until
+the screen is locked. This applies to the lid & sleep too: if it couldn't lock before, it does so after waking up.
+
+## Notifications
+
+- charger plugged in or out
+- battery low, sleep at the very end
+- a disk is nearly full, set under *Disks*
+
+## At login
+
+Sets the brightness & switches Bluetooth off, if set: At login below, Off at login under
+*Bluetooth*.
+
+## Settings
+
+On a machine without a battery there is one set of times, the one for Plugged in.
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Charge up to** | 60 to 100 %, if the hardware supports it | as it is |
+| **Brightness** | of the screen |  |
+| **At login** | 5 to 100 % | as it is |
+| **Screensaver after** | 1 minute to 3 hours | never |
+| **Dim the screen after** | 1 minute to 3 hours | plugged in: never, battery: 3 minutes |
+| **Screen off after** | 1 minute to 3 hours | plugged in: 1 hour, battery: 5 minutes |
+| **Lock after** | 1 minute to 3 hours | plugged in: 1 hour, battery: 5 minutes |
+| **Sleep after** | 1 minute to 3 hours | plugged in: never, battery: 15 minutes |
+| **Closing the lid** | sleep; lock, screen off; nothing | sleep |
+| **Dimmed to** | 10 to 70 % | 30 % |
+| **Power button** | ask what to do, sleep, shut down | ask what to do |
+| **Battery low: a warning at** | 5 to 25 % | 10 % |
+| **Sleep at** | never, 2 to 10 % | 5 % |
+| **Lock before sleep** | on, off | on |
+
+
+If acpid handles the power button, the page shows how to change that.
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/power` | settings |

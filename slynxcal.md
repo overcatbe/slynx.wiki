@@ -1,34 +1,92 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxcal.txt in the slynx repository: change it there -->
 
-# slynxcal: your calendar
+# slynxcal: the calendar
 
-slynxcal (in the menu, or the button under the clock's months) shows a whole year: your lists on
-the left, the twelve months in the middle, the day you picked on the right.
+Calendar with any number of lists, each a standard .ics file. Two views: the year, the month beside the
+clock of slynxbar. slynxcal never connects to the internet. There are no reminders, nothing runs while it
+is closed.
 
-- **Lists**: as many as you like (Birthdays, Friends, Work …), each in a colour. A click shows or
-  hides one; a right click: Open… (the list's window: every date in it, a search, Add…, Edit…,
-  Delete), Rename…, Colour… (Use or Enter takes it), Export… (an .ics file), Delete… (into the Trash).
-  Holidays on top, when they're switched on (see the clock above). **New list…**, **Import .ics…**:
-  a calendar file (from Thunderbird, a phone, a website) becomes a list of its own; opening an
-  .ics file with slynxcal offers the same.
-- **The months**: today in the accent, days with dates in their list's colour (a dot for each
-  further list), holidays with a dot. ‹ › , the wheel or Page Up/Down: a year; the arrows: a day or
-  a week; Home: today. The mouse on a day shows what's on it.
-- **A date**: Add… (or Enter, or a double click on a day): a title, its list, the day, all day or
-  from–to, a last day (a trip over several days: or drag across the days in the year, or click
-  the first and Shift+click the last, and both are filled in), how it repeats (every day, week, month or year),
-  "count the years" for birthdays and anniversaries ("Anna (36)"), a note. Edit… or a double click
-  changes it; Delete asks, for a repeating date, whether this day only or all of it. Ctrl+Enter
-  saves.
+## Start
 
-Each list is a standard .ics file in ~/.local/share/slynx/calendar/, so other calendar programs
-read it too; dates imported keep what slynxcal doesn't use (alarms, their time zones). Repeats
-from a file that slynxcal can't show fully (such as "the last weekday of the month") show once
-and stay as they were. slynxcal never goes online and doesn't remind you of anything: nothing
-of it runs while it's closed.
+| Command |  |
+| --- | --- |
+| `slynxcal` | the year |
+| `slynxcal file.ics` | import the file as a new list |
 
-**Birthdays (contacts)** is the birthdays and anniversaries from slynxmail's contact book, a list
-slynxcal only shows ("Anna (36)"): Open…, Colour… and Export… work, and you change them in
-slynxmail → Contacts. It's there when the contact book's key is in the keyring.
 
-All programs: [Programs](Programs)
+A click on slynxbar's clock opens the month; its button opens the year.
+
+## Year
+
+Lists on the left, twelve months in the middle, the selected day on the right. A click on a list shows or
+hides it. A right click: Open…, Rename…, Colour…, Export…, Delete… (to the trash). Open… shows all its
+entries with a search.
+
+| Key |  |
+| --- | --- |
+| **←, →** | previous, next day |
+| **↑, ↓** | previous, next week |
+| **PgUp, PgDn, wheel** | previous, next year |
+| **Home** | today |
+| **Enter, Insert, double click** | new entry |
+| **Drag, Shift+click** | entry over several days |
+| **Delete** | delete the selected entry |
+| **Esc** | close |
+
+
+## Month
+
+| Key |  |
+| --- | --- |
+| **←, →, PgUp, PgDn, wheel** | previous, next month |
+| **Home** | today |
+| **Esc** | close |
+
+
+## Entries
+
+Title, list, day, time or All day, last day, Repeats (day, week, month, year), Show age for birthdays, a
+note. Ctrl+Enter saves. Deleting a repeating entry asks: this day or all of it. Closing a changed entry, also with
+Esc, or the main window asks: Cancel, Close without saving, Save.
+
+A series deleted or moved to another list takes its changed dates along.
+
+## Import, export
+
+Details slynxcal doesn't use, such as alarms or time zones, are kept in the file. Repeat rules it can't
+show, such as the last weekday of the month, are shown once, the rule is kept.
+
+If another program, such as a sync program, changed a list while slynxcal is open, nothing is written over:
+slynxcal says so, reads the list anew, the change has to be made again.
+
+Birthdays (contacts) shows the birthdays & anniversaries from slynxmail's contacts. They are edited there.
+The list appears only when the key of the contacts is in the keyring.
+
+## Holidays
+
+Off by default. Fetch now downloads the public holidays of last year, this year, next year from Nager.Date
+(date.nager.at), free for non-commercial use. Only country & year are sent. Nothing is downloaded without
+this click.
+
+## Settings
+
+In slynxbar's Clock widget.
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Shows** | Time, Date and time, With seconds | Date and time |
+| **12 hours** | on, off | off |
+| **The week begins on** | From the locale, Monday, Sunday | From the locale |
+| **Months** | One, Two, Three | One |
+| **Button opens** | slynxcal's year, The default for calendars, None | slynxcal's year |
+| **Show public holidays** | on, off | off |
+| **Country** | two letters, e.g. GR | from the locale |
+
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.local/share/slynx/calendar/` | the lists, one .ics each |
+| `~/.config/slynx/cal` | settings |
+| `~/.cache/slynx/holidays/` | the holidays |

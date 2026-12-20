@@ -1,64 +1,169 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/millersx.txt in the slynx repository: change it there -->
 
 # millerSX: the file manager
 
-Your files in Miller columns: every folder from `/` down to where you are sits in its own column,
-and what you pick is shown on the right: a picture fitted to the pane, page 1 of a PDF, a frame
-of a video, a music file's cover, the start of a text file, what's in an archive, and the details
-(size, date, permissions, owner); a double click on a picture opens it. A folder shows its
-pictures as a gallery, or, if you like, as a list with size, type, date, permissions and owner:
-the bar on top of a folder's preview switches all folders between Gallery and Details (so does
-slynxsys → Programs → millerSX → Folders show); a click on a header sorts the folder. Right click →
-Sort "…" gives a folder its own order. A text file's start and an archive's list can be read and
-copied: drag over the lines, then Ctrl+C (or a middle click in another program); nothing can be
-typed there.
+File manager with Miller columns: every folder from / to the current one has its own column, the selected
+item is previewed on the right. Columns follow changes on the disk.
 
-Along the top: Up, Home, `/` (Computer: your disks, USB sticks and shares, with mount and safe
-remove), Bookmarks, the location (type a path, Enter goes there; what's on disk shows under it as you type, Tab fills in as a shell does), Search and the menu (new window,
-settings, search, open as root, hidden files).
+## Start
 
-- Bookmarks are the same ones millerX, Thunar and the file dialogs show. The menu bookmarks the
-  folder you're in (Ctrl+D) or removes it, and opens the trash.
-- The trash opens in a window of its own (close it and you are where you were), with everything in
-  the trash from every disk, by name, deleted, original place or size: Put back (Enter) returns it
-  where it was, Delete for good (Delete) and Empty trash ask first.
-- The trash also has a button of its own in the toolbar: a click opens it, a right click empties it.
-  Its icon is a cat, asleep while the trash is empty and being sick when it's full. slynxsys →
-  Programs → millerSX → Trash takes the button or the bookmark line away, or shows a bin instead.
-- Drag a column's right edge to make it wider or narrower; a double click on the edge puts it back.
+| Command |  |
+| --- | --- |
+| `millersx` | the home folder |
+| `millersx folder` | this folder |
+| `millersx file` | its folder, the file selected |
+| `millersx --trash` | the trash |
+| `millersx --choose file, folder, any` | choose an item for a script, the path goes to stdout |
+| `millersx --choose save name` | choose where to save, asks before a file is replaced |
 
-- Arrows move through the columns, Enter opens (a file with its program), typing jumps to a name.
-- Nothing runs without asking: a program says it is one (whatever its name), a launcher shows the
-  command it would run, a script asks whether to run it or read it.
-- Copy and paste work with other file managers too (Thunar, millerX, file dialogs). A picked
-  folder receives what you paste; Ctrl+Shift+V (Paste as link) puts links there instead. Drag and drop too: Ctrl copies, Shift moves, both link, Alt or
-  dragging with the right button asks.
-- Delete puts things in the trash (the same trash other file managers use), Shift+Delete deletes
-  for good after asking. When something is already there, you choose: Skip, Keep both, Replace or
-  Merge. Copying and moving run in the background.
-- The right-click menu: Open with (your programs for it, Other application…, Check file type),
-  Set default, archives (Extract here, Extract to…, Compress…), Compare two (the older one first;
-  in our own window Swap sides and Save as .diff…), Checksums, Copy path, Open terminal here,
-  Properties (Alt+Enter, permissions too) and Open as root.
-- Compress… opens a window: the name and kind (zip, tar.gz, tar.xz, tar.zst, 7z), where it is
-  saved (Choose… picks another folder), how hard it packs (None, Fast, Normal, Best) and, for zip,
-  a password (at least 12 characters, typed twice; AES-256 or ZipCrypto). No password: a normal zip.
-- Extracting an encrypted zip asks for its password first; a wrong one asks again. Encrypted 7z or
-  rar archives open in 7-Zip or another archive program (Open with…).
-- Properties shows the permissions as a number (755) you can type: Enter or closing the window
-  applies it, to several items at once too. The ticks follow it.
-- Properties of a folder: Everything inside… sets one number for all the files in it and one for
-  all the folders, as deep as it goes. Links are not followed, other disks mounted inside are left
-  alone, and what couldn't be changed is listed at the end.
-- Columns follow changes on the disk by themselves.
-- Search (Ctrl+F) finds names containing what you type, in the folder you're in and every folder
-  below it. Pick a find to see it on the right, Enter opens it in the columns, Escape goes back.
-- More columns than fit: the older ones move off to the left. The bar under the columns,
-  Shift+wheel or tilting the wheel scroll them smoothly; picking something shows the newest again.
-- As root (Open as root) no pictures, videos, PDFs or archives are read for the preview: only
-  their details.
 
-Its settings: slynxsys → Programs → millerSX (also Ctrl+,).
-`millersx folder` opens there.
+## Keys
 
-All programs: [Programs](Programs)
+| Key |  |
+| --- | --- |
+| **←, →** | previous column, into the folder |
+| **↑, ↓, PgUp, PgDn, Home, End** | move in the column; Shift selects several |
+| **Backspace, Alt+↑** | one level up |
+| **Enter, double click** | open |
+| **Typing** | jump to a name |
+| **Ctrl+A, Esc** | select all, none |
+| **Ctrl+C, Ctrl+X, Ctrl+V** | copy, cut, paste |
+| **Ctrl+Shift+V** | paste as link |
+| **Delete** | move to the trash |
+| **Shift+Delete** | delete permanently |
+| **F2** | rename |
+| **Ctrl+Shift+N** | new folder |
+| **Ctrl+F** | search, Esc: back |
+| **Ctrl+L** | enter a path or an address |
+| **Ctrl+D** | bookmark the folder |
+| **Ctrl+H** | hidden files |
+| **Alt+Enter** | Properties |
+| **Menu key, Shift+F10** | context menu |
+| **Alt+Home, Alt+/** | home folder, Computer |
+| **F5** | reload |
+| **F9** | fold the columns before the current one |
+| **Ctrl+N** | new window |
+| **Ctrl+,** | settings |
+| **Ctrl+W, Ctrl+Q** | close |
+
+
+## Mouse
+
+| Key |  |
+| --- | --- |
+| **Middle click on a folder** | new window |
+| **Shift+wheel, tilt the wheel** | scroll the columns sideways |
+| **Drag the edge of a column** | change its width; a double click resets it |
+| **Drag files** | Ctrl copies, Shift moves, both link, Alt or the right button asks |
+
+
+## Toolbar
+
+Up, home folder, / (Computer), bookmarks, path, search, menu, trash. Bookmarks are shared with millerX,
+Thunar, the GTK file dialogs.
+
+Computer lists disks, USB sticks, network shares with free space. A click mounts, Safe to remove unmounts &
+switches off. Connect to server… or an address in the path field (sftp://, smb://, rsh://) opens a network
+folder through [slynx-mount](slynx-mount).
+
+## Preview
+
+- pictures, the first page of a PDF, a video frame, a music cover
+- the start of a text file, the content of an archive; both can be selected & copied
+- folders as Gallery or Details; a click on a column header sorts
+- size, date, permissions, owner, type
+
+As root no pictures, videos, PDFs, archives are read.
+
+## Open
+
+Set default sets the program for a file type, on a folder the one for folders, in \~/.config/mimeapps.list, valid for
+all desktops & other programs.
+
+Programs, scripts, launchers never start without a question, unless they belong to the system or were trusted before.
+A trusted file that has changed is asked about again (SHA-256).
+
+Show in folder in browsers opens millerSX, in every desktop, if it is chosen for folders: right click on a folder,
+Set default, or *slynxsys, Programs, Defaults, Folders*.
+With another choice slynx doesn't answer, the file managers of the system do.
+While nothing is chosen, millerSX opens only in a slynx session.
+
+A choice made in slynx counts at once, one made elsewhere (another desktop, xdg-mime) from the next login to slynx on.
+
+## Copy, move, delete
+
+If something exists already: Replace or Merge, Skip, Keep both. Two items of the same name in one paste: the
+second becomes "name (2)". Jobs run in the background, the progress is shown at the bottom.
+
+Save as in the programs of slynx goes through millerSX. If the file exists, it asks: Cancel, Replace. Enter
+alone is Cancel.
+
+The trash follows the freedesktop.org standard & includes the trash of other disks. Put
+back returns an item to its place.
+
+## Archives
+
+Extract here, Extract to…, Compress… without external programs. Formats to create: zip, tar.gz, tar.xz,
+tar.zst, 7z. Existing files are never overwritten, nothing is extracted outside the folder.
+
+A zip can be encrypted, AES-256 or ZipCrypto, password from 12 characters. File names & sizes stay readable.
+Encrypted zip files can be extracted, encrypted 7z or rar files can't.
+
+## Context menu
+
+- Compare: two text files in [slynxedit](slynxedit) or the program set under
+  *Defaults*; folders in meld, kdiff3, kompare, diffuse, else as a diff
+- Checksums…: MD5, SHA-1, SHA-256; compares with a pasted checksum
+- Disk usage: the folder as a pie chart in slynxsys
+- Set as wallpaper…, Write to USB stick…, Send to a device…, when they fit
+- Sort: an order for this folder only
+- Open as root…: a window with root rights, after the root password
+- Git: Status, Log, Diff, Add, Commit…, Revert…, if switched on
+
+## Properties
+
+Permissions as ticks or as a number (755), for several items at once. Everything inside… sets one number for
+all files, one for all folders below. Links aren't followed, other mounted disks are left out.
+
+## Settings
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Hidden files at start** | on, off | off |
+| **Folders above files** | on, off | on |
+| **Column width** | 120 to 600 px | 230 |
+| **Preview at least** | 150 to 900 px | 280 |
+| **Clicks and drags** | Classic: right click selects; Unleashed: right click & drag don't; Auto: Classic in touch mode, else Unleashed | Auto |
+| **Restart prompt after updates** | on, off | on |
+| **Folders show** | Gallery, Details | Gallery |
+| **Folder sizes** | Always, Not on network disks, Never | Not on network disks |
+| **Thumbnails** | Always, Not on network disks, Never | Not on network disks |
+| **Size** | Tiny 64, Small 100, Medium 200, Large 400 | Medium |
+| **A name under each thumbnail** | on, off | on |
+| **ffmpeg, pdftoppm, Blender** | helpers for previews | on |
+| **Tidy the cache once a day** | removes old thumbnails | on |
+| **Largest** | 50 to 100 000 MB | 1024 |
+| **Unused for** | 7 to 3650 days | 180 |
+| **Recognise files** | By name, By content too | By name |
+| **Ask before running programs** | on, off | on |
+| **Trust system programs** | owned by root | on |
+| **pkexec (Open as root)** | on, off | on |
+| **Git in the context menu** | on, off | off |
+| **Git colours** | new: green, changed: red; not as root | off |
+| **Automount** | USB sticks, not encrypted ones | off |
+| **A trash button in the toolbar** | click opens, right click empties | on |
+| **The trash in the bookmarks** | on, off | on |
+| **Icon** | A cat (asleep: empty, sick: full), A bin | A cat |
+
+
+Trusted programs, folders with their own order, network places are listed on the page too.
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/miller` | settings |
+| `~/.config/slynx/miller-sorting.conf` | folders with their own order |
+| `~/.config/slynx/miller-trusted` | trusted programs |
+| `~/.config/gtk-3.0/bookmarks` | bookmarks |
+| `~/.cache/thumbnails/` | thumbnails, shared with other file managers |

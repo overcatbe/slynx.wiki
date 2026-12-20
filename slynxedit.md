@@ -1,45 +1,120 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxedit.txt in the slynx repository: change it there -->
 
 # slynxedit: the editor
 
-For code and text. On the left: the folder you work in, which you choose in the field above it
-(it's remembered). Files open as tabs; a • on a tab means it isn't saved. Reload, at the right
-of the tabs, is there for a file changed on the disk while yours isn't saved. The edge between the folder and the files is a grip: drag it to make the folder wider or
-narrower; dragged nearly shut, the folder hides. A double click on it, or Ctrl+B, hides or shows it.
+Editor for code & text: tabs, a folder tree, syntax colours, side by side comparison. Up to 24 files in one
+window.
 
-On top: **File** (New, Open a folder or a file, Reopen last time, Recent files, Save, Save as, Close) and **Text**
-(comment on or off, count lines and words, column view, and the file's Colours, Encoding and Line
-endings). A file keeps how it was: UTF-8 or Latin-1, Linux (LF) or Windows (CRLF) line endings;
-Text → Encoding or Line endings (or a right click on its tab) changes it for the next Save.
-The line at the bottom counts the words, the selection's while there is one: 2 seconds after you
-stop typing, at once for a selection or another file. In column view it splits too: each file's
-line under it.
+## Start
 
-One window: a file opened while slynxedit is open goes in there as a tab. A tab's right click puts
-it in its **own window** or into **column view**; or drag it: along the tabs to another place, onto
-the editor's left or right half (column view), onto another slynxedit window, or onto the
-desktop (a window of its own). What isn't saved goes along. File → New window opens a second one.
-In column view, each column has its own tabs; a tab dragged into the other row goes into that
-column. **Compare** (at the right of the tabs, only then) marks the lines that differ: in the file
-you're in as new, in the other one (what it's compared against) as old, as they are in the editor,
-saved or not; the line at the bottom says against which. While the marks are on, the two scroll
-together, the lines both have level (where one side has lines the other hasn't, the other waits).
-Compare again, or one column again, and the marks go. File → Quit (Ctrl+Q) closes the window, as
-its × does. A window whose last tab was moved away closes.
+| Command |  |
+| --- | --- |
+| `slynxedit` | a new document |
+| `slynxedit folder` | the folder as a tree on the left |
+| `slynxedit file …` | open files; if slynxedit is open already, as tabs there |
+| `slynxedit --new-window` | a window of its own |
+| `slynxedit --compare file file` | compare two files |
 
-- Colours by language: C, shell, Python, PHP, JavaScript, CSS, HTML, Lua, Markdown, JSON,
-  config files, Diff, Perl, YAML, SQL, Rust, Go and BBCode (forum posts: tags, the quotes quiet). The
-  colours come from your theme. A right click on a file's tab → Colours chooses them by hand (BBCode
-  in a .txt …), while it's open.
-- A file another program changes on the disk (an AI, a script, git) is reloaded by itself. If you
-  changed it too and haven't saved, slynxedit doesn't overwrite your work: it tells you, and
-  Reload takes the disk's version.
-- **Suggestions as you type** (off at first; slynxsys → Programs → slynxedit), as in slynxterm:
-  typing at a line's end, from two letters on, the rest of a word shows quiet after the cursor,
-  from this file (the nearest one first), your other open files, then the language's own words
-  (`uns` → unsigned in C). → takes it; any other key and it's gone.
-- It never closes an unsaved file without asking.
 
-`slynxedit folder` opens that folder, `slynxedit file …` opens files.
+## Keys
 
-All programs: [Programs](Programs)
+| Key |  |
+| --- | --- |
+| **Ctrl+N, Ctrl+O** | new file, open a file |
+| **Ctrl+S, Ctrl+Shift+S** | save, save as |
+| **Ctrl+R** | reload from the disk |
+| **Ctrl+W, middle click on the tab** | close the file |
+| **Ctrl+Q** | close the window |
+| **Ctrl+Tab, Ctrl+Shift+Tab** | next, previous file |
+| **Ctrl+F** | find: Enter next, Shift+Enter previous, Esc closes |
+| **Ctrl+H** | find & replace |
+| **Ctrl+Shift+F** | search the folder |
+| **Ctrl+G** | go to a line |
+| **Ctrl+B** | show or hide the folder |
+| **Ctrl+\\** | column view |
+| **F4** | terminal below the file |
+| **F10** | wrap long lines |
+| **Ctrl+plus, Ctrl+minus, Ctrl+0** | zoom, reset |
+| **Ctrl+,** | settings |
+
+
+In the text:
+
+| Key |  |
+| --- | --- |
+| **Ctrl+Z** | undo |
+| **Ctrl+Y, Ctrl+Shift+Z** | redo |
+| **Ctrl+/, Ctrl+#** | comment on or off |
+| **Ctrl+D** | duplicate the lines |
+| **Alt+↑, Alt+↓** | move the lines |
+| **Tab, Shift+Tab** | indent, unindent |
+| **Home** | first character, again: start of the line |
+| **Ctrl+Home, Ctrl+End** | start, end of the file |
+| **Ctrl+←, Ctrl+→** | previous, next word |
+| **Double click, triple click** | select a word, the line |
+
+
+## Files
+
+A • marks unsaved changes; closing asks. A file changed on the disk by another program is reloaded. If it
+has unsaved changes here, nothing is overwritten: Reload takes the version from the disk, Save keeps the one
+in the editor.
+
+Encoding (UTF-8, Latin-1) & line endings (LF, CRLF) stay as they are in the file. Text, Encoding or Line
+endings changes them with the next save.
+
+A right click in the tree: New file…, New folder…, Rename…, Move to trash, Copy path, Show in millerSX, Open
+terminal here.
+
+## Tabs, column view
+
+Column view shows two files side by side, each column has its own tabs. A tab can be dragged: within the row,
+to the other column, to another slynxedit window, to the desktop for a window of its own. Unsaved changes
+are kept.
+
+## Compare
+
+In column view Compare marks the differences between the two files, as they are in the editor. Both scroll
+together.
+
+| Key |  |
+| --- | --- |
+| **F7, F8** | previous, next change |
+| **Alt+←, Alt+→** | copy the change to the left, to the right |
+
+
+Ctrl+Z undoes it, nothing is written before saving. Text, Differences as a .diff shows them like diff -u.
+
+For a .new file on Slackware: select both files in millerSX, right click, Compare. The installed file is on
+the left. For /etc open the folder as root first.
+
+## Languages
+
+C, Shell, Python, PHP, JavaScript, CSS, HTML, Lua, Markdown, JSON, conf & ini, Diff, Perl, YAML, SQL, Rust,
+Go, BBCode. The language is recognised by the file name; a right click on the tab, Colours selects another
+one. The colours come from the theme, or from the terminal theme if set in [slynxterm](slynxterm).
+
+## Suggestions
+
+Off by default. After two letters at the end of a line, the rest of a word appears dim: from this file, from
+the other open files, from the language. → inserts it.
+
+## Settings
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Opens with** | A new document, Last session | A new document |
+| **Width** | 1 to 16 spaces for a tab | 4 |
+| **Tab types spaces** | on, off | on |
+| **Show spaces and tabs** | on, off | off |
+| **Trim line ends on save** | not in Markdown files | on |
+| **Wrap long lines** | on, off | on |
+| **Suggestions as you type** | on, off | off |
+
+
+## Files on the disk
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/edit` | settings |
+| `~/.local/state/slynx/edit` | the last session |

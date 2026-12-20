@@ -1,17 +1,44 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxcontrol.txt in the slynx repository: change it there -->
 
 # slynxcontrol: everything on the Super key
 
-Tap Super (the Windows key; a keyboard without one: give it another key in slynxsys → System → Keys),
-or the round handle in touch mode, and it takes the whole screen over
-a darkened desktop: your computer's name, under it your pinned programs (big enough for fingers),
-**All apps** (every program, A to Z, page by page) and **Settings**; under them every open window
-as a live picture, whichever workspace it is on (a small W2 says where, when you have more than
-one; minimised windows wait here too; past 16 windows the last card says how many more there are:
-the bar or Alt+Tab reach them). On the right the date and time, battery, volume, network,
-the tray and the last three messages. Super again, Esc, a tap on empty space or choosing something
-closes it.
+Full-screen overview of programs, windows, system. Opened with Super, another key set under
+*Keys*, or a tap on [slynxhandle](slynxhandle).
 
-Which programs are pinned to it: slynxsys → Programs → slynxcontrol.
+## What it shows
 
-All programs: [Programs](Programs)
+- Pinned: programs selected in slynxsys
+- All apps: every program, page by page
+- Settings: opens slynxsys
+- Windows: a live picture of each window on all workspaces, W2 is the workspace number. Minimised windows
+  are included. At most 16, the last card counts the rest
+- System: date, time, CPU, memory, disk, heat, GPU, battery, volume, network, tray
+- Messages: the last three notifications
+- Clipboard: the last five copied texts, if the history of [slynxclip](slynxclip) is on
+
+A click on volume, network or the CPU & memory display opens its page in slynxsys.
+
+## Keys
+
+| Key |  |
+| --- | --- |
+| **Tab** | move |
+| **Enter, Space** | choose |
+| **PgUp, PgDn** | pages of All apps |
+| **Super, Esc, click on empty space** | close |
+
+
+## Tray
+
+| Key |  |
+| --- | --- |
+| **Click** | open the program |
+| **Middle click** | the program's second action |
+| **Right click, Menu key** | the menu of the icon |
+
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/control.conf` | the pinned programs |

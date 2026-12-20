@@ -1,15 +1,31 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxnote.txt in the slynx repository: change it there -->
 
 # slynxnote: notifications
 
-Shows what programs announce, top right, newest on top, with their buttons; a critical one (the
-battery, an error) stays until you click it. You don't start it: the session does.
+Background service, started with the session: the freedesktop.org notification service
+(org.freedesktop.Notifications). Also keeps the tray.
 
-- A click on a bubble opens what it's about; its × (top right) or a right click closes it without
-  opening anything.
-- The last 50 are kept, and slynxcontrol shows the recent ones.
-- It keeps the tray too: the icons programs put there, the old kind as well (Wine, Proton), shown
-  in slynxcontrol.
-- Switching the keyboard layout shows a short note with the one now in use.
+## Notifications
 
-All programs: [Programs](Programs)
+Shown top right, newest on top, six at most; a seventh replaces the oldest. They disappear after 6
+seconds or the time set by the program. Critical ones stay until closed.
+
+| Key |  |
+| --- | --- |
+| **Click** | close, with the program's default action if it has one |
+| **×, right click, middle click** | close without an action |
+
+
+The last 50 are kept, slynxcontrol shows the recent ones. Switching the keyboard layout shows the new
+layout as a notification.
+
+## Tray
+
+StatusNotifierItem is supported, as well as the old XEmbed icons (Wine, Proton, older X11 programs). The
+icons appear in slynxcontrol and in slynxbar's tray.
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.cache/slynx/notifications` | the last 50 notifications |

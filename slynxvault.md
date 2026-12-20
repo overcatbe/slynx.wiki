@@ -1,24 +1,48 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxvault.txt in the slynx repository: change it there -->
 
-# slynxvault: your passwords
+# slynxvault: the user's passwords
 
-Your own logins (websites, servers, mail) in one file that only your master password opens:
-Argon2id and AES-256-GCM, the names sealed too, so without the password the file says nothing,
-not even which accounts there are. It's a page of slynxsys: Programs →
-slynxvault (the menu's slynxvault opens it there). The first
-time it makes the vault: a master password of at least 12 characters, typed twice (Generate offers
-one; write it down: nobody can get it back, slynx neither).
+Password manager in slynxsys. All entries are in one encrypted file, opened with a master password. Secrets
+of programs are kept in [slynx-keyring](slynx-keyring).
 
-Open, it shows every password in a list, found as you type. Each row's icons: show (a window by
-the row; the password under dots until you switch Hide off), copy the password (gone from the
-clipboard again after 45 seconds), copy the user, edit, delete. New… makes one with a strong
-password ready. Import… brings passwords in, right on the page: from pass (~/.password-store; GnuPG
-asks for its passphrase once, the store stays as it is), from the keyring (a copy; programs keep
-theirs, and their binary keys stay out), from Chromium, from a CSV export (Chromium, Firefox,
-Bitwarden) or from a slynxvault export; you tick what comes in, what the vault has already isn't
-ticked. In the Settings fold: when it locks itself (5 minutes without use as it comes; it also
-locks when you leave the page), how long a copied password stays, Export… (every password into a
-file under its own password: Import reads it back, here or on another machine) and Change master
-password…. Programs' own secrets (Chromium's key, Wi-Fi) stay in the keyring; the vault is yours.
+## Create
 
-All programs: [Programs](Programs)
+The master password needs at least 12 characters; Generate suggests one. It can't be recovered, not even by
+slynx.
+
+## Use
+
+New… creates an entry: type, name, password, user, address, notes. Generate creates a password. The search
+finds name, user, address. Each row has icons: Show, Copy password, Copy user, Edit, Delete.
+
+The vault locks itself after a time without use, when the page is left, when slynxsys is closed. Typing counts as use. An
+entry that is being edited then is kept as "name (unsaved)", the original stays as it was.
+
+## Import, export
+
+Import… reads pass, the keyring, Chromium, CSV files (Chromium, Firefox, Bitwarden), an export of slynxvault.
+The entries to import can be selected. The source isn't changed.
+
+Export… writes all entries to a file encrypted with its own password. Import… reads it on any machine with
+slynx.
+
+## Security
+
+AES-256-GCM, the key is derived from the master password with Argon2id (256 MiB). Names are encrypted too.
+
+## Settings
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Unused, locks after** | 1 to 240 minutes | 5 |
+| **Clear clipboard after** | 5 to 600 seconds | 45 |
+
+
+Change master password… is there too, while the vault is open.
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.local/share/slynx/vault/vault` | the encrypted passwords |
+| `~/.config/slynx/vault` | settings |

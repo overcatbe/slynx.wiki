@@ -1,9 +1,140 @@
-<!-- made by tools/wiki-sync from docs/changes.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from docs/changes.md in the slynx repository: change it there -->
 
 # Changes
 
 The downloads, with the full lists, are on the
 [releases page](https://github.com/overcatbe/slynx/releases).
+
+## 0.4.9
+
+### New
+
+- **The Handbook**: every program, setting and key, written anew. slynxsys → Documentation, with a search; also on
+  slynx.org and in the wiki. Scotty knows it too.
+- **slynxart: pictures with your own AI**, without a chat. Prompt, model, shape, seed, steps, CFG, face fix, up to six
+  LoRAs. Click an earlier picture, and everything it was made with is back. Needs sd-server (slynxsys → AI →
+  Pictures).
+- **Looks**: save what you found in slynxart, for yourself or for a persona. AIcoveSX paints with it.
+- **AIcoveSX: the persona paints.** It answers, writes the image prompt itself and decides whether it's in the picture.
+  Looks like describes it in words, only for its pictures.
+- **AIcoveSX: modes.** Several prompts for one persona, one at a time, chosen per chat.
+- **AIcoveSX: every answer keeps its own chat.** Answer again keeps the one before: ◀ 2/3 ▶. Answers can be deleted.
+- **AIcoveSX: Mail.** A persona may read slynxmail's newest mails, only to read. Off by default.
+- **Your other desktop keeps its own look.** A slynx session takes its colours and fonts out again at logout.
+- **Change icon…** in a window's menu: one of slynx's icons for that program.
+- millerSX: Set default works on folders too, and browsers' "Show in folder" follows it.
+- Windows on the desktop (conky): no button on the bar, always under the others, when they ask for it (random_guy).
+- AI → Pictures: Qwen-Image 2.1 Turbo, 8 steps.
+- Selected text has a colour of its own in browsers and GTK programs.
+
+### Changed
+
+- **Nothing is lost without a question**: windows with something unsaved ask before they close. Save as asks before it
+  replaces a file.
+- **AI on other machines**: a server somebody else is using is left alone. One you started stops by itself when your
+  computer is gone.
+- After reading your files, a persona asks before it opens an address it made up.
+- The slynx keyring is never switched on by itself.
+- AIcoveSX: the top is tidied up, a click on a picture opens it whole. What personas read besides their prompt is in
+  `~/AIcoveSX/persona-settings.txt`.
+- slynxsys in another desktop says which settings only work in slynx.
+- slynxcal: leave the end empty for a date without one.
+- slynxedit: names and values in JSON have two colours, matching brackets stand out.
+- One person at a time: slynx has no Switch user, and the AI is made for one person per computer.
+
+### Fixed
+
+- **AIcoveSX: memories reach the persona.** About me, World and Style and rules were saved, but never sent.
+- **slynxlock**: nothing can be pasted into or copied out of the password line. If a program holds the keyboard, locking
+  is tried again until it works.
+- **millerSX**: Cancel while moving never takes the only copy.
+- **Firewall, SSH, updates**: a change that doesn't work never replaces what works.
+- KDE's own colours, fonts and icon theme come back after a slynx session.
+- AIcoveSX painted with whichever picture model was running, not the one chosen.
+- A chat model could stop its picture server in the middle of a picture (SCerovec).
+- slynxcal: changing, moving or deleting one date of a series keeps the rest right.
+- slynxterm: scrolled back, the cursor stays in sight and keeps its shape (SCerovec).
+- slynx-wm: a game switched from fullscreen to a window gets its frame.
+- Tray: clicks reach the old-style icons of GTK 3 programs, changed pictures show at once (random_guy).
+- SVG icons: a gradient with a single colour came out wrong, or crashed the program.
+- slynxmail: the contact book's password is asked only once.
+
+## 0.4.3.1
+
+- Shorter texts, labels and tooltips in every program; the details are in the Handbook, slynxsys.
+- millerSX: a right click on a folder → Disk usage. Until it's counted, the page shows that folder's name, not
+  the whole disk.
+
+## 0.4.3
+
+### New
+
+- **The model downloads have a list** (thanks, SCerovec): slynxsys → AI → Chat, above the models, only
+  while there are any. Each download with how far it is, what it does and when it started; pause it,
+  resume it, or cancel it (asked first, the unfinished file goes with it), or all of them at once. Done
+  ones stay a day, or until you take them off the list. A download that gave up says why.
+  Once it's all there, each file is checked against the checksum Hugging Face gives for it (SHA-256); a
+  damaged one never gets among your models.
+- A connection that drops, or gives nothing for a minute, is tried again by itself.
+- **What's on your disks, as a cake**: slynxsys → System → Disks. Home, models, games, programs and the
+  rest, each in a colour of your theme. Click one: it sticks out, and what's in it lies around it, named
+  under the mouse; a list beside it says how big and when last used (a Steam game: last played). Another
+  click goes into that folder, the middle goes back. It counts only while you look, and deletes nothing.
+- **slynxedit's Compare takes changes over** (random_guy's idea). ↑ ↓ (F7, F8) go from change to change, ← →
+  (Alt+← Alt+→) copy the one you're at to that side; Ctrl+Z undoes it, nothing is written until you
+  save. What you type is compared again by itself. Text → Swap the two sides, Text → Differences as a .diff.
+- **millerSX: two text files marked → Compare** opens them side by side like that, in a window of their
+  own: for ntp.conf and ntp.conf.new, yours is on the left. Rather kompare, meld or another? slynxsys →
+  Programs → Defaults → Compare files (it was a field under millerSX before; what you had there stays).
+  Folders open as before. In a terminal: `slynxedit --compare FILE FILE`.
+- **What's in here?** in millerSX: a right click on a folder opens its cake.
+- **slynxsys, from SCerovec's list**: Keys has an × beside each Set…, no key for it any more (your own: the
+  whole row). Sound follows along while it's open: what plays, volumes, headphones, a restarted sound
+  server. Startup → At login has Edit beside Remove. Tools has Remove in the list, asked first.
+- **Sleep, Restart and Shut down on the locked screen**, if you want them there (SCerovec): slynxsys →
+  Programs → slynxlock → Security, two switches, both off as they come. Sleep at once; the other two ask
+  first. Never Log out: slynx started on the console would leave it there, logged in.
+- **A warning when a disk gets nearly full** (90 % as it comes; 80, 95 or never on the same page), once
+  for each disk.
+
+### Fixed
+
+- A download that died (a reboot, no connection) counted as still going, forever. It shows as stopped
+  now, and goes on where it was with Resume.
+- The same file downloaded twice at once could end up broken. The second one is refused.
+- Many models' eyes have the same file name (mmproj-F16.gguf), so the second one overwrote the first.
+  Find models puts the model's name in front now: Qwen3.5-9B-mmproj-F16.gguf.
+- millerSX: files marked in a folder's Details list or gallery, and the list was gone (one file's content
+  instead) as soon as anything changed on the disk; with several marked in a column, the same. What you look
+  at stays now.
+- Find models had its results in a fixed height, however big the window. They grow with it now, next to the
+  files as they open; so do the lists in slynxsys's other windows, and Monitor's processes.
+- About slynx explained the build number with an example, "0.1.7-12-g82b773f", easily taken for your own. It
+  says how many changes after which version yours is now, if it isn't a release.
+- In a millerSX opened as root, some programs (slynxedit) didn't start, without a word: root's search path has
+  no /usr/local/bin. They're started from where they are found now, in every slynx program.
+- A click into a list that was only partly on the page scrolled the page first and then landed on
+  another row. The page stays still now, in every slynx program.
+
+## 0.4.2
+
+### New
+
+- **You see what you drag.** While files are carried, a small picture goes along beside the pointer:
+  a picture's thumbnail or the file's icon, its name, and +2, +3 … when more go along. In every slynx
+  program that drags files.
+- **millerSX shows where a drop will land**, framed in your theme's accent: the folder under the
+  mouse, or, over anything else in a column, the whole column, because that's the folder it goes
+  into. The trash column as a whole; nothing in Computer, or on a folder that's being dragged itself.
+- **A question stays with its program.** A window a program waits on (Delete?, Overwrite?, a
+  password …) stays above that program, also when you click the program; the keys go to the question,
+  so Enter and Escape answer it at once. A question without a window of its own stays over everything
+  until it's answered. For every program, not only slynx's.
+
+### Fixed
+
+- slynx's own questions slipped behind their window now and then: they said whose they are only after
+  they showed. They say it first now, and the window manager also listens when a program says it late.
 
 ## 0.4.1
 
@@ -105,7 +236,7 @@ The downloads, with the full lists, are on the
 
 - **German, Greek and Spanish are complete**: 4258 texts each. Machines, Tasks, the saved passwords and a persona's
   knowledge had never been translated.
-- **New guides**: [AI: getting started](https://github.com/overcatbe/slynx/blob/main/docs/aicovesx.md) and [Voices](https://github.com/overcatbe/slynx/blob/main/docs/voices.md). The FAQ is shorter and answers more,
+- **New guides**: [AI: getting started](https://github.com/overcatbe/slynx/blob/main/handbook/ai.txt) and [Voices](https://github.com/overcatbe/slynx/blob/main/handbook/slynxvoice.txt). The FAQ is shorter and answers more,
   and the README says how to install on Slackware, Debian, Arch, Manjaro and Fedora from repo.slynx.org.
 - **The guides gone through:** what had changed put right, slynxsvg and more keys added. **Scotty** no longer
   asks for a fleet.md that didn't come with him.

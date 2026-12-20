@@ -1,13 +1,24 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynx-btsend.txt in the slynx repository: change it there -->
 
-# slynx-btsend: files to a phone over Bluetooth
+# slynx-btsend: files over Bluetooth
 
-A file (or several) to a paired phone or any other paired device: OBEX Object Push, through obexd,
-which comes with bluez. In millerSX: right click → **Send to a device…**; on the bar: Bluetooth →
-Send a file …. Pick the device (a connected phone comes first), Send: the phone asks whether to take
-it, a bar shows how far it is, Cancel stops it. Sent: a notification says so. A no stays in the
-window with its reason (the phone said no, it didn't answer, obexd isn't there). Blocked in
-Startup → On demand? Then allow org.bluez.obex there; the window's
-On demand… button opens it.
+Sends files to a paired device through OBEX Object Push. Requires obexd, part of BlueZ.
 
-All programs: [Programs](Programs)
+## Start
+
+- millerSX: right click on the files, Send to a device…
+- slynxbar: Bluetooth, Send a file …
+
+| Command |  |
+| --- | --- |
+| slynx-btsend \[file …\] | up to 64 files; without a file, Choose… opens millerSX |
+
+
+## Sending
+
+Only paired devices are listed, connected ones first. Pairing is done under
+*Bluetooth*. The device has to accept the transfer. Cancel stops it.
+When everything is sent, the window closes with a notification. After an error it stays open with the
+reason.
+
+If obexd is blocked under Startup, On demand… opens that page: allow org.bluez.obex there.

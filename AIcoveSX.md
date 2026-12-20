@@ -1,88 +1,179 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/aicovesx.txt in the slynx repository: change it there -->
 
-# AIcoveSX: AI on your own machine
+# AIcoveSX: chat with local AI models
 
-Chat with your own AI models, on your own computer: nothing goes to a cloud. The models are set up
-in slynxsys → AI, AIcoveSX starts and stops them; nothing starts by itself, except
-the jobs you give a persona. Which ones it takes when a persona doesn't say:
-slynxsys → AI → Defaults; what nobody uses stops after a while.
+Chat program for AI personas that run on local models: with web search, pictures, voice, files, jobs, longer texts.
+There is no account & no cloud. The models & servers are set up under [AI](slynxsys-ai), the first steps are in
+[Getting started with AI](Getting-started-with-AI). Runs on any X11 desktop.
 
-- **Personas** on the left, each with its own character, settings and chats, the chat on the
-  right, the answer word by word as the model writes it. Mark words with the mouse (a double click:
-  one word) and copy them with Ctrl+C or a right click → Copy: as you see them. The Copy icon under
-  an answer gives all of it, with its Markdown.
-- **Web/links, Pictures, Voice** under the field: yes or no for each message.
-  Web/links on: a link in your message is opened and read first, and the persona searches and opens pages
-  itself, as it needs them (localhost and your own network too); grey lines say where it went. Pictures
-  on: the answer gets a picture (the persona describes it, AIcoveSX paints it; when the chosen image
-  server can't be reached, one on this machine paints it, and a line under the answer says so, or
-  that there's none). Voice on: the answer is read aloud, after its picture. Off: none of it. An
-  answer you stop gets neither (its speaker button still reads it).
-- **Voice**: answers read out loud, in the persona's voice. Through Fish Audio S2 Pro
-  (slynxsys → AI → Voice downloads it; moods and sounds in brackets, such as
-  [laughing] or [whisper]). S2 Pro is Fish Audio's, under their
-  research licence: personal, non-commercial use only. Built with Fish Audio.
-- **Everything of a persona is in its folder** (~/AIcoveSX/personas/<persona>): its prompt,
-  memories, picture, knowledge, jobs, chats, **its LoRAs** (loras/) and **its voices** (voices/).
-  **Every chat has a folder of its own** (chats/<when it began>): its words in chat.json (every
-  message, its title and settings, its Story so far: every summary of the older messages, the
-  newest in use), the pictures it made and the ones you sent along (pictures/), what was read aloud
-  (audio/; what each sound was made from is in chat.json with its answer: the voice, the seed, its
-  settings, and for each piece what went to the voice server and its reference, so a good take can
-  be made again). Deleting a chat puts
-  the whole folder into the trash; trashed, exported or copied, all of it goes along. Chats from
-  before chat.json (a chat.txt) aren't opened any more. What a persona used from the shared ~/loras and
-  ~/AIcoveSX/voices before is copied into its folder once; those places stay as they were.
-- **Story so far**, each chat's own, folded at the top of the chat: when a chat grows long, its
-  oldest messages are summed up and the persona gets the summary instead of them; right-click a
-  message → Add to this chat's story puts its words in by hand. Open it to read it, edit or drop
-  it; ◀ older · newer ▶ show the ones before (kept in the chat, not in use). What holds in every
-  chat goes into the persona's memories instead (About me, World, Style and rules).
-- **Pictures** (in a persona's window): its LoRA and trigger word, **Add LoRA…** (a .safetensors
-  copied into its folder), **Remove** (into the trash), Pictures with: its own image server (a LoRA
-  works with one picture model only), else as in Defaults. On another machine, its LoRA is copied
-  there before the first picture, once.
-- **Voice** (in a persona's window): the voice it speaks with, one of its own (a persona can have
-  several). **Edit…** opens it in slynxvoice: its clip, words and settings, Rename…, Delete….
-  **+ New**: In slynxvoice… (make one there; Save as… is for this persona already), From
-  slynxvoice… or From another persona… (a voice's folder, its clip.wav and voice.txt, never the clip
-  alone, copied in at once as Buddy_1, Buddy_2 …, its settings with it). Voice from (else as in
-  Defaults), and Sound tags: [laughing] … in its answers are for the voice only, not shown in the
-  chat (there only for a voice model that takes tags).
-- **Voice cues** (a persona's window → Voice cues…): one short how-to for every persona whose voice is Fish Audio
-  S2 Pro with Sound tags on: which cues in square brackets it may use ([laughing], [whisper],
-  [calm, a bit slower] …) and how sparingly. Change it there for all of them at once; slynx's own
-  wording comes back with one click. The Sound tags switch is there only when the persona's voice is
-  S2 Pro.
-  An answer that has its sound made gets ▶ under it, next to the speaker: it plays that sound again,
-  never makes a new one. Right-click → Show its sound (millerSX, the file picked) or Copy its sound's
-  path. A take that went wrong (S2 Pro rolls the dice): right-click the answer, Say it again: new
-  dice, a new seed. The first take: the voice's own seed if it keeps one, else new dice; an edited
-  answer keeps the seed its sound had, so only your change makes the difference. Each answer
-  remembers its sound's seed in the chat (chat.json).
-- **An answer's window** (✎ under it, or right-click → Voice text…), with four tabs:
-  **Answer** (its words, to change and Save), **Thinking** (what it thought first, the same),
-  **Voice** (what the voice gets, its cues and a mood in front if you give one; the seed of its last
-  take with 🎲 for another throw, empty for new dice; Speak makes the new take, kept as the answer's;
-  Save sound… copies it where you choose, your Music folder first; under it what went to the voice
-  server for each piece), **Picture** (the description that went to the image model, the Picture
-  window to change it and paint again, Save picture… into your Pictures folder; none yet: Paint one
-  has the persona describe one for this answer and paints it). Your own messages' ✎ only edits them.
-  While its voice is made, the persona's portrait has a green ring and the line under the title says
-  which part; it's heard in one go once all of it is made, so there are no gaps. Stop all stops it too. The ring's colours come from the theme (ok, dim,
-  theme-color2, theme-color3), else green, grey, orange and purple.
-- **Knowledge**: a persona's own material (texts, PDF, EPUB) in its folder.
-- **Writing**: longer texts and stories, chapter by chapter, with a memory of what happened in
-  each; exported as Markdown, text, HTML, EPUB or Word.
-- **Jobs**: tasks a persona does on its own (daily, weekly, hourly or once), with a note when one is
-  done. Each run is a chat: talk on in it, and the task's rules (how short, what form) were for its
-  first answer only.
-- **Export… and Import…** under + New: a persona as one zip, to pass on. You tick what goes along
-  (its picture, its memories, its LoRA as the file or only a link, knowledge, jobs, its voice); what's
-  private or big starts unticked. An imported persona arrives with no rights (no files, no machines),
-  its jobs paused, a LoRA by link only downloaded when you say so and checked against its checksum.
-  Its voice goes only with a second tick (your own or a made-up voice, and you're responsible for
-  it): its clip as a plain WAV (5 to 30 s, 5 MB at most) with the words said in it, which any voice
-  server can clone from. On import it's checked again and lands in its voices, its LoRA in its loras.
+## The window
 
-All programs: [Programs](Programs)
+- Menu bar: Personas (show or hide the list), Writing, All jobs, Settings, Stop all; on the right Never write
+- AI persona, row 1: name, title of the chat, folder of the chat
+- Row 2: Edit, New chat, Delete, Chats, Jobs, Knowledge
+- Row 3: model, Start or Stop, what is running, context, Summarise. A green dot marks the selected model if it is
+  running
+- At the bottom: a log of what happens, with all errors
+
+In a narrow window the rows wrap, then only the icons remain. Nothing starts by itself except jobs.
+
+## Keys
+
+| Key |  |
+| --- | --- |
+| **Enter** | send |
+| **Shift+Enter** | new line |
+| **Esc** | stop the answer |
+| **Ctrl+C** | copy the selected text |
+| **Ctrl+V** | paste, also a picture |
+| **Ctrl+Q** | close |
+
+
+## Switches below the field
+
+They apply to each message sent while they are on.
+
+- Web/links: opens links in the message first. The AI persona searches & opens pages itself; grey lines show which.
+  Without a link a model that can't call tools gets one search with the message. Off: no connection
+- Pictures: the AI persona writes the prompt & calls make_picture once for an answer. Requires a model that can call
+  tools
+- Voice: the answer is read aloud
+- Thinking: the model thinks first, shown folded above the answer
+- Length, Style, Mode: for this chat
+
+The picture button attaches a picture, for models with eyes. The microphone records while it is held, the
+text appears in the field.
+
+## Answers
+
+Below an answer: copy, edit, delete, answer again, 👍, 👎, star (keeps it in best-of.txt), read aloud, play its sound.
+
+Answer again keeps the previous answer with everything written below it. ◀ 2/3 ▶ switches between them. The AI persona
+knows only the version shown.
+
+Delete on an answer removes only the version shown, with everything written below it; it asks first if there is
+something. An answer without other versions, or one of two in a row, is removed alone, what follows stays.
+
+Delete on a message of the user removes the other versions of its answer too, it always asks then. Neither can be
+undone. Only a chat with a Story so far goes to the trash when its last message is deleted.
+
+A chat model on another machine that is writing an answer for somebody else isn't stopped. If the next model is on this
+computer or on a third machine, only the connection is closed, the answer there goes on. If it is on the same machine,
+AIcoveSX shows "… is busy with another answer.", the message stays in the field to be sent later.
+
+Edit opens a window with Answer, Thinking, Voice (text, seed, speak again, save), Picture (description, paint, save).
+While it is open, switching, answer again & delete are blocked in this chat.
+
+Pictures are shown with 300 px on the longer side, a click opens them in [slynxview](slynxview). The icon in the
+corner opens the prompt, shape, seed to paint the picture again. If another picture model is busy, AIcoveSX asks again
+every 10 seconds, up to 5 minutes.
+
+## Long chats
+
+When a chat fills the context, the oldest messages are summarised. The AI persona gets the summary instead of them, the
+chat stays complete on the screen. Story so far at the top shows it, to edit or drop; every version of a chat has its
+own. Summarise does it at once, Add to this chat's story in the context menu of a message adds its text.
+
+## AI personas
+
++ New creates one, a click on Edit opens its window:
+
+- Name and picture
+- Prompt: who it is, how it talks. Modes: additional prompts, one at a time, selected in the chat
+- Memory: About me, World, Style and rules, one entry per line, valid in all chats
+- Pictures: Looks like describes its appearance; slynxart settings selects a look from [slynxart](slynxart), otherwise
+  its LoRA with a trigger word
+- Voice: one of its voices, made in [slynxvoice](slynxvoice). Sound tags lets it use tags such as \[laughing\], Voice
+  cues… sets which, for all AI personas with S2 Pro
+- Model: the preferred ones. Chat settings: temperature & others, for all models or a single one, they take precedence over
+  the model's settings
+- Files, Mail, Machines: its rights, see below
+- Ratings: for each model
+
+Included are Buddy, Balthazar the Unsupervised, Scotty. Scotty knows this Handbook, always the installed version:
+the line handbook: yes at the top of persona.txt gives it to any AI persona. Knowledge holds files it works from:
+text, Markdown, PDF, EPUB, Word, HTML. Small files are sent completely, large ones are searched.
+
+persona-settings.txt contains the sentences all AI personas get in addition to their prompt. Never write contains single
+words no AI persona may use.
+
+## Rights
+
+An AI persona has no access to files, machines or mails until the user allows it.
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Files** | no access; read; read, and write after a question each time | no access |
+| **Mail** | No access, Newest 100, Newest 200 | No access |
+| **Machines** | this machine, hosts from \~/.ssh/config | none |
+| **May** | Look only; Look, and commands after your yes: each one is confirmed | Look only |
+
+
+File access… sets the folders for all AI personas. Always blocked are keys, password stores, the folders of browsers, mail
+programs, chat programs, the logins of rclone, the data of [slynx-keyring](slynx-keyring) &
+[slynxvault](slynxvault), also if a link leads there. Never read takes more folders, or patterns for names such as \*.sql.
+System files allows reading /etc, /var/log, /usr & others; they are never written. The AIcoveSX folder is never written
+either, except the AI persona's own knowledge & notes.
+
+The question before a write or a command shows all of it & starts on No. Commands never run as root. Other machines are
+reached with a key of its own, created with Make its key.
+
+Once an AI persona has read files or a machine in a chat, it asks before it opens an address it made up itself: the
+address could carry the text to the internet. Addresses from the user, from searches & pages open without a question. A
+job doesn't open such an address.
+
+Mail gives read access to the newest mails of all mailboxes in [slynxmail](slynxmail), without Sent, Drafts, Junk,
+Trash. It works in chats & in jobs, slynxmail doesn't have to be open. Mails can't be sent, changed or deleted, they stay
+unread. Links are passed on only as the name of the site. Web/links is off for this AI persona: a mail could otherwise
+make it send something to the internet.
+
+## Jobs
+
+Tasks run by cron: daily, weekly, hourly, every few minutes or hours, once. Each run is a chat, a notification appears when
+it is done. If no model is running, the job starts one; a running one is used as it is.
+
+## Writing
+
+Longer texts as projects with chapters. Talk discusses the open chapter with an AI persona, its changes are proposed in the
+text: Take, No, Edit…, Take all, No to all. Memory keeps notes on each chapter, the cast, the threads; what the user edits is
+locked. Keep versions saves every change with git.
+
+Import… reads pasted text, HTML, PDF, Markdown. Export… writes Markdown, plain text, HTML, EPUB, Word. Copy for AO3 copies a
+chapter as HTML.
+
+If a chapter can't be saved, it stays open. Closing the window asks then: Stay here, Close anyway. Closing AIcoveSX
+saves the chapter too & asks about a changed AI persona or job. The windows for a message, a summary, the model settings,
+File access & Never write ask too, if something isn't saved.
+
+| Key |  |
+| --- | --- |
+| **Ctrl+S** | save; otherwise within a minute |
+
+
+## Export, import an AI persona
+
+Export… writes one zip with a selection of picture, memories, modes, LoRA, knowledge, jobs, voice. Chats & rights are never
+included. An imported AI persona has no rights, its jobs are paused. A LoRA given as a link is downloaded only on request &
+checked with SHA-256. A zip that contains links to other files or folders isn't imported.
+
+## Commands
+
+| Command |  |
+| --- | --- |
+| `aicovesx` | open the window |
+| `aicovesx --open persona/chat` | open a chat |
+| `aicovesx --job persona/job` | run a job now |
+| `aicovesx --cron-sync` | write the jobs to the crontab again |
+
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/AIcoveSX/personas/name/` | everything of an AI persona: persona.txt, memory, modes, knowledge, looks, loras, voices, jobs |
+| `~/AIcoveSX/personas/name/chats/` | one folder per chat: chat.json, pictures, audio |
+| `~/AIcoveSX/writing/` | the projects of Writing |
+| `~/AIcoveSX/persona-settings.txt` | sentences for all AI personas |
+| `~/AIcoveSX/access.txt` | File access |
+| `~/AIcoveSX/never.txt` | Never write |
+| `~/.local/state/aicovesx/` | logs of file & machine access, previous versions of changed files |

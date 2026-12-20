@@ -1,49 +1,65 @@
-<!-- made by tools/wiki-sync from docs/README.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/ in the slynx repository: change it there -->
 
 **[Home](Home)**
 
-**Programs**
-
-- [slynxsys](slynxsys)
-- [slynx-wm](slynx-wm)
-- [slynxbar](slynxbar)
-- [slynxnav](slynxnav)
-- [slynxcontrol](slynxcontrol)
-- [millerSX](millerSX)
-- [slynxterm](slynxterm)
-- [slynxedit](slynxedit)
-- [slynxmail](slynxmail)
-- [slynxcal](slynxcal)
-- [slynxview](slynxview)
-- [slynxsvg](slynxsvg)
-- [slynxshot](slynxshot)
-- [slynxmedia](slynxmedia)
-- [slynxdisk](slynxdisk)
-- [slynxclip](slynxclip)
-- [slynxlock](slynxlock)
-- [slynxsaver](slynxsaver)
-- [slynxnote](slynxnote)
-- [slynxtraffic](slynxtraffic)
-- [slynx-keyring](slynx-keyring)
-- [slynxvault](slynxvault)
-- [slynx-power](slynx-power)
-- [slynx-mount](slynx-mount)
-- [slynx-btsend](slynx-btsend)
-- [slynxhandle](slynxhandle)
-- [slynxkbd](slynxkbd)
-- [slynxvoice](slynxvoice)
-- [AIcoveSX](AIcoveSX)
-
-**Guides**
+**First steps**
 
 - [Getting started](Getting-started)
-- [AI: getting started](AIcoveSX-guide)
-- [Voices](Voices)
-- [Tiling](Tiling)
-- [Keys](Keys)
-- [Themes](Themes)
-- [Language & locale](Language-and-locale)
+- [Getting started with AI](Getting-started-with-AI)
+- [Files](Files)
 - [Security](Security)
-- [Where slynx writes](Where-slynx-writes)
 - [FAQ](FAQ)
-- [Changes](Changes)
+- [Credits](Credits)
+
+**Programs**
+
+- [AIcoveSX](AIcoveSX)
+- [millerSX](millerSX)
+- [slynx-btsend](slynx-btsend)
+- [slynx-keyring](slynx-keyring)
+- [slynx-mount](slynx-mount)
+- [slynx-power](slynx-power)
+- [slynx-wm](slynx-wm)
+- [slynxart](slynxart)
+- [slynxbar](slynxbar)
+- [slynxcal](slynxcal)
+- [slynxclip](slynxclip)
+- [slynxcontrol](slynxcontrol)
+- [slynxdisk](slynxdisk)
+- [slynxedit](slynxedit)
+- [slynxhandle](slynxhandle)
+- [slynxkbd](slynxkbd)
+- [slynxlock](slynxlock)
+- [slynxmail](slynxmail)
+- [slynxmedia](slynxmedia)
+- [slynxnav](slynxnav)
+- [slynxnote](slynxnote)
+- [slynxsaver](slynxsaver)
+- [slynxshot](slynxshot)
+- [slynxsvg](slynxsvg)
+- [slynxterm](slynxterm)
+- [slynxtraffic](slynxtraffic)
+- [slynxvault](slynxvault)
+- [slynxview](slynxview)
+- [slynxvoice](slynxvoice)
+
+**Settings**
+
+- [slynxsys](slynxsys)
+- [slynxsys, Appearance](slynxsys-appearance)
+- [slynxsys, System](slynxsys-system)
+- [slynxsys, AI](slynxsys-ai)
+- [slynxsys, Security](slynxsys-security)
+- [slynxsys, Tools & Server](slynxsys-server)
+
+**Themes**
+
+- [Themes](Themes)
+- [The theme file](Theme-file)
+- [Icons](Icons)
+- [Design](Design)
+
+**More**
+
+- [All keys](Keys)
+- [What's new](Changes)

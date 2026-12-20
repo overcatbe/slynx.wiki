@@ -1,18 +1,34 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxkbd.txt in the slynx repository: change it there -->
 
-# slynxkbd: a keyboard on the screen
+# slynxkbd: the on-screen keyboard
 
-For a touch screen, or a key that's broken. Off until you switch it on in
-slynxsys → Programs → slynxkbd, with its size. Then slynxbar's
-keyboard button (add it in Widgets), a swipe up from the touch handle, or its own ⌄ key show and
-hide it.
+Keyboard at the bottom of the main monitor, above a bar there. Off by default. It never takes the focus:
+keys go to the active window through XTest, in the active keyboard layout. The keys show what they type.
 
-It sits along the bottom of the main monitor, above a bar there, in the theme's colours, and windows
-make room for it. It never takes the focus: a key goes to the window you type in, as from the real
-keyboard, in the layout you use (us, Greek, your own), and the keys show what they type. Shift, Ctrl,
-Alt, AltGr and ◆ (Super) are sticky: tap once for the next key, twice to keep it down, once more to
-let go. A key held down repeats.
+## Show, hide
 
-Not there: suggested words, swiping words, and the lock screen (it keeps keyboard and mouse to itself).
+- slynxbar's keyboard button, added under *Widgets*
+- a swipe up from [slynxhandle](slynxhandle)
+- the ⌄ key hides it
+- slynxkbd as a command, shows or hides it
 
-All programs: [Programs](Programs)
+## Keys
+
+Shift, Ctrl, Alt, AltGr, ◆ (Super) are sticky: one tap holds the key for the next one, a second tap
+locks it, a third releases it. A key held down repeats.
+
+No word suggestions, no swipe typing. The [lock screen](slynxlock) has its own keyboard.
+
+## Settings
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **On-screen keyboard** | on, off | off |
+| **Size** | Small, Medium, Large | Medium |
+
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/osk` | settings |

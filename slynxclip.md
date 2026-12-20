@@ -1,14 +1,34 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxclip.txt in the slynx repository: change it there -->
 
-# slynxclip: what you copied stays
+# slynxclip: the clipboard
 
-Works in the background, without a window. Copy something and close the program you copied
-from: in other desktops it's gone, here slynxclip keeps it, texts, pictures and files alike.
-Passwords never stay: what a password manager marks as one goes with its program.
+Background service, started with the session. Under X11 the clipboard content belongs to the program it
+was copied from, it is lost when that program closes. slynxclip keeps a copy: text, PNG pictures, file
+lists.
 
-If you want, it remembers the last copied texts, in memory only: switch it on in
-slynxsys → slynxbar → Widgets → Clipboard. slynxcontrol then shows them,
-a click copies one again. "Keep them after a restart" (off at first) also writes them to
-`~/.local/state/slynx/clip-history`, readable only by you; switched off, that file goes at once.
+Content marked as a password by a password manager (x-kde-passwordManagerHint, set by KeePassXC or
+slynxvault) is never kept.
 
-All programs: [Programs](Programs)
+## History
+
+Off by default. When on, the last copied texts are shown in slynxcontrol; a click copies one again. Texts
+over 256 KB are left out. The history is in memory only, unless Persistent is on. Switched off, the
+history & its file are deleted at once.
+
+## Settings
+
+In slynxbar's Clipboard widget.
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Remember copied texts** | the history | off |
+| **Keep** | 5 to 100 texts | 20 |
+| **Persistent** | keep the history after a restart | off |
+
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/clip` | settings |
+| `~/.local/state/slynx/clip-history` | the persistent history, readable only by the user |

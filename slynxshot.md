@@ -1,29 +1,64 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxshot.txt in the slynx repository: change it there -->
 
-# slynxshot: pictures of the screen
+# slynxshot: screenshots
 
-The snip key (Super+Shift+S, on many laptops Fn+F6) and the Print key take a picture at once: a
-region, a window or the whole screen, as set in slynxsys → Programs → slynxshot. For a region the
-screen stands still: drag a frame, click a window for just it, Enter for all of it, Esc for
-nothing. Started on its own (slynxshot from the menu), it asks first: the whole screen, the active
-window or a region, the pointer in it or not, and a delay. A region with a delay is chosen first;
-the wait comes after it, so a menu or a tooltip you open in it meanwhile is in the picture.
+Screenshot of the screen, the active window or a region, with simple editing before it is saved.
 
-Then a small window with the picture and its tools, to edit it before it goes anywhere:
+## Start
 
-- **Crop**: drag the part to keep.
-- **Pen**: draw on it. **Marker**: a see-through frame over what matters.
-- **Blur**: a frame made unreadable. **Box**: a solid one, the surest way to hide personal data
-  (blurred text can sometimes be guessed back).
-- Six colours, and **Undo** (Ctrl+Z).
+| Command |  |
+| --- | --- |
+| `slynxshot` | a window asks for area, pointer, delay |
+| `slynxshot --screen, --window, --region` | this area at once, for own keys |
+| `slynxshot --snip, --print` | what is set for the snip key, the Print key |
 
-Then Save (to your Pictures folder; Save as… picks another place and name with millerSX), Copy, or
-Open with another program. In slynxsys the window
-can be left out: then it's saved, copied, or both, straight away.
 
-It saves PNG, JPG or WebP: the list beside the name (a name ending in .jpg or .webp says it too),
-and the last one used stays. JPG's quality is set in slynxsys (90 as it comes); WebP is lossless.
-The clipboard always gets PNG. For one window: the region mode and a click on it, or Active window
-with a delay (time to bring the window you want to the front).
+| Key |  |
+| --- | --- |
+| **Super+Shift+S** | snip key, on many laptops Fn+F6; a region by default |
+| **Print** | the entire screen by default |
 
-All programs: [Programs](Programs)
+
+A region with a delay is selected first. The delay comes after it, time to open a menu inside the region.
+
+## Select a region
+
+| Key |  |
+| --- | --- |
+| **Drag** | the region |
+| **Click on a window** | this window |
+| **Enter, Space** | the entire screen |
+| **Esc** | cancel |
+
+
+## Edit
+
+Tools: Crop, Pen, Marker (transparent frame), Blur, Box (solid frame). Six colours. Ctrl+Z undoes up to 30
+steps. For personal data Box is the safe choice, blurred text can sometimes be reconstructed.
+
+Then: Save, Save as…, Copy to the clipboard or Open with. An existing file isn't overwritten, the new
+one gets a number. Only Save as… can replace one, after a question.
+
+## Formats
+
+PNG, lossless WebP, JPG. The last one used is kept. The clipboard always gets PNG.
+
+## Settings
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Snip key** | Entire screen, Active window, Select a region | Select a region |
+| **Print key** | the same | Entire screen |
+| **After a key** | Show it, Save + copy, Save, Copy | Show it |
+| **Area** | preselected in the window | Entire screen |
+| **Include pointer** | also applies to the keys | off |
+| **Delay** | 0 to 60 seconds, not for the keys | 0 |
+| **Folder** | where screenshots are saved | Pictures |
+| **JPG quality** | 50 to 100 | 90 |
+
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/shot` | settings |

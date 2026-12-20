@@ -1,16 +1,32 @@
-<!-- made by tools/wiki-sync from data/doc/programs.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynx-mount.txt in the slynx repository: change it there -->
 
-# slynx-mount: network places as folders
+# slynx-mount: network folders
 
-Type an address in millerSX's address field and slynx-mount makes it a folder that every program
-can open, as if it were on your disk:
+Mounts a network address as a folder that every program can open. Usually started by millerSX: enter the
+address in the address field.
 
-- `sftp://user@host/path`: through sshfs, so your ssh keys, agent and `~/.ssh/config` work as they
-  are. No root needed. A new server's fingerprint is shown to you, never accepted silently.
-- `smb://server/share`: Windows and NAS shares, mounted through slynx's root helper (polkit asks).
-- `rsh://user@host/path`: the same as sftp, unencrypted, for machines in your own network.
+## Addresses
 
-A password can be kept in the keyring, never in a file and never on a command line; one that
-turned out wrong is forgotten again.
+- sftp://user@host:port/path: through sshfs, with the user's ssh keys, agent, \~/.ssh/config
+- smb://user@host:port/share/path: Windows or NAS shares, through the cifs driver of the kernel
+- rsh://user@host/path: sftp over rsh, unencrypted, only for trusted networks
 
-All programs: [Programs](Programs)
+The fingerprint of a new server is shown & has to be accepted. A changed one is refused.
+
+Passwords can be saved in the keyring, never in a file. A wrong saved password is deleted.
+
+## Commands
+
+| Command |  |
+| --- | --- |
+| `slynx-mount address` | mount it, print the folder |
+| `slynx-mount --list` | all mounted folders with their addresses |
+| `slynx-mount --unmount folder` | unmount; the address works too |
+| `slynx-mount --clean` | remove dead connections & empty folders |
+
+
+## Files
+
+| File |  |
+| --- | --- |
+| `$XDG_RUNTIME_DIR/slynx/net/` | the mounted folders |

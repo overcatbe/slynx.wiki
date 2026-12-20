@@ -1,54 +1,84 @@
-<!-- made by tools/wiki-sync from data/doc/start.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/start.txt in the slynx repository: change it there -->
 
-# Getting started
+# Getting started: the first steps
 
-slynx is a desktop for X11: a window manager, a menu, a terminal, an editor and one settings
-program, all in one look. It stays out of your way: no icons on the desktop, a bar that
-hides, nothing running that you didn't ask for.
+slynx is a desktop for X11: window manager, menu, bar, terminal, file manager, editor, mail & one program for all
+settings, in one look.
 
-## Starting slynx
+## Start slynx
 
-Log in on the console and type `slynx`. It starts X with the slynx session. To leave, choose
-**Log out** in the menu.
+| Command |  |
+| --- | --- |
+| `slynx` | on the console: start X with slynx |
+| `startx` | the same, after choosing slynx in xwmconfig |
 
-To make slynx what `startx` starts, choose it in `xwmconfig`. With a login manager (SDDM,
-LightDM), pick **slynx** in its list of sessions.
+
+In a login manager such as SDDM or LightDM slynx is in the list of sessions. Log out is in the menu under
+Session. The first login opens a terminal; what starts later is set under
+*Startup*.
+
+One person at a time: slynx has no Switch user. The AI servers are made for one person per computer. To change the
+user, log out or restart.
 
 ## The desktop
 
-The desktop is empty on purpose. Two things open everything:
+The desktop is empty, without icons.
 
-- **Super** (the Windows key), tapped alone: **slynxcontrol** takes the whole screen. Your pinned
-  programs, **All apps**, every open window as a live picture, the clock, battery, sound, network,
-  the latest notifications and the tray. Super again, Esc or a click on empty space closes it.
-- **A right click on the empty desktop**: the **menu**. Your programs by category, then two
-  flyouts: **Tools** (Run, a terminal here, Create folder / file) and **Session** (Lock, Suspend,
-  Log out, Restart, Shut down).
+| Key |  |
+| --- | --- |
+| **Super** | [slynxcontrol](slynxcontrol): programs, windows, system |
+| **Right click on the desktop** | [slynxnav](slynxnav): the menu |
+| **Pointer at the bottom edge** | [slynxbar](slynxbar): the bar, hidden by default |
+| **Ctrl+Alt+T** | terminal |
+| **Super+E** | file manager |
 
-**slynxbar** waits hidden at the bottom edge: move the mouse there. Keep it in sight, add more (up
-to four, one at each edge) or switch it off in slynxsys → Programs → slynxbar. A click on its clock shows the month.
 
 ## Windows
 
-- Drag the **title bar** to move a window.
-- Drag just **outside its edge** to resize it.
-- **Alt** + left drag anywhere in a window moves it, **Alt** + right drag resizes it.
-- **Double-click** the title, or **□**, to maximise; **–** minimises (it waits in slynxcontrol);
-  **×** or **Alt+F4** closes.
-- **Alt+Tab** goes to the window before; held, it shows all of this workspace's windows with a
-  preview each.
-- **Two monitors or more**: one workspace spans them all. A window maximises, goes fullscreen,
-  takes a half (Super+← / →) and snaps on the monitor it's on; a new one opens on the monitor under
-  the mouse. A tiling template counts on every monitor. slynxbar sits on the main monitor (xrandr's
-  primary); unplug one, and its windows come over.
+Drag the title bar to move a window, drag just outside its edge to resize it. Buttons on the right: pin, minimise,
+maximise, close. All keys & workspaces are described under [slynx-wm](slynx-wm).
+
+With several monitors a workspace spans all of them. A window is maximised on its own monitor, a new one opens on the
+monitor with the pointer. slynxbar is on the main monitor.
 
 ## Settings
 
-Every setting is in one place: **slynxsys**. Programs have no settings menus of their own:
-set things once there, then just use the system. Its search finds pages by what you'd call them
-("wifi", "battery", "font").
+All settings are in [slynxsys](slynxsys). Its search also finds related words such as wifi, battery, font.
 
-## Notifications
+## Use only the programs
 
-Messages from programs appear top right and go after a few seconds; important ones stay until
-you click them. The recent ones are in slynxcontrol.
+slynx is installed as a whole, but it doesn't have to be the desktop. All programs run on any X11 desktop, such as
+Xfce or KDE Plasma on X11, & appear in its menu. The desktop in use stays as it is: its colours, fonts, keys, keyring,
+chosen default programs aren't changed. slynx keeps its settings in its own folders. Bar, notifications, power
+management & keyring of slynx start only in a slynx session.
+
+The installation itself adds only:
+
+- the programs in the menu & under Open with
+- slynx as a session in the login manager
+- services for firewall, traffic guard, charge limit, all switched off
+- on Debian three optional lines in the PAM configuration, without effect until the keyring is activated
+
+Show in folder in browsers opens millerSX only if it is chosen for folders, see [millerSX](millerSX).
+
+Some settings, such as keys or workspaces, work only in a slynx session; [slynxsys](slynxsys) lists them. Every file
+outside slynx's own folders is listed under [Files](Files).
+
+## Keys in every text field
+
+| Key |  |
+| --- | --- |
+| **Shift + arrow keys, Home, End** | select |
+| **Ctrl+A** | select all |
+| **Ctrl+C, Ctrl+X, Ctrl+V** | copy, cut, paste |
+| **Ctrl+←, Ctrl+→** | previous, next word |
+| **Middle click** | paste the selected text |
+
+
+Tab moves between the elements of a window, Space or Enter activates them.
+
+## If something goes wrong
+
+| File |  |
+| --- | --- |
+| `~/.local/state/slynx/session.log` | log of the session, the previous one is session.log.old |

@@ -1,183 +1,84 @@
-<!-- made by tools/wiki-sync from data/doc/slynxsys.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/slynxsys.txt in the slynx repository: change it there -->
 
-# slynxsys
+# slynxsys: all settings
 
-One window for the whole machine: every setting slynx has, in one place, set once. The sidebar
-has the areas, an area with several pages shows them as tabs or as a second column. The search
-on top finds a page by its name, its area, its tabs and words that go with it (dpi, port, ssh …). Pages that save have Apply and Revert at the
-bottom; what only root may change asks for the root password when you do it, never before.
-A name in colour here is a link: a click opens that page.
+One window for all settings of slynx & of the machine. The programs have no settings windows of their own.
 
-## Appearance: how everything looks
+## The window
 
-- Themes: your saved themes, and making one of your own.
-- Edit: a theme worked out from one colour (its harmony), or every
-  colour your own; the desktop, the windows, the icons, soft shadows and fading windows (both off
-  unless you switch them on).
-- Fonts: the fonts for everything, also for GTK and Qt programs.
-- Screen: the screens and their sizes, the way to slynxbar's
-  settings, windows snapping to half the screen when let go at an edge (off unless you switch it on),
-  and games in full screen drawing straight to the screen (on as it comes).
-- Workspaces: how many, and a tiling template for each that
-  wants one: its shape, where the lines are, a program for each zone. "Alt+Tab: windows of all
-  workspaces" (off by default) puts the other workspaces' windows in Alt+Tab too; "Scroll on the
-  desktop changes workspace" (off by default) lets the wheel on the bare desktop go to the one before
-  or after (a full tiling template leaves no bare desktop: there the bar's numbers and Ctrl+Alt+1 … 8).
-- Touch: touch mode (bigger rows and buttons for fingers), the
-  long-press and the handle in a bottom corner.
-- Language & locale: the locale (how dates, numbers, paper,
-  units, money, phone numbers and addresses look, in every program of the session) and the
-  language slynx speaks: the locale's if slynx has it, else English, or one you pick (Greece and
-  English go together; the dates then in either). More languages… fetches the fun ones (English,
-  but funny) from GitHub, Import… takes a .po or .mo someone gave you; both checked, then yours.
+Areas on the left, the pages of an area as tabs or as a second column. The search finds pages by name, area
+or related words such as dpi, port, ssh. Changes are kept with Apply, Revert returns to the saved state. Changes
+that aren't applied are dropped when the page is left. Pages without Apply save at once.
 
-Changes show at once in every slynx program.
+Windows with fields, such as a connection, a tool, a tunnel or a password, ask when they are closed with changes
+that aren't saved: Keep editing, Close without saving. Cancel closes without asking.
 
-## Programs: slynx's own programs
+slynxsys runs as the user. Actions that need root are done by slynx-roothelper after the root password, one
+at a time.
 
-- Defaults: which program opens what (text, the web, mail, folders,
-  pictures, videos, music, PDF). Each list has the programs that say they open it; Other… at its end
-  opens the whole menu, for any program (Slackware's Thunderbird doesn't say it does mail). The
-  terminal too: the one every slynx program opens (the keys, the menu, Terminal here); not chosen:
-  slynxterm.
-- slynxnav: the menu as it will look. Tick or drag programs into it, sort it
-  by dragging, right click for categories (Icon… gives one its own icon from slynx's set); a star marks
-  programs installed since you last looked.
-- slynxcontrol: the programs pinned to the Super key, in your order.
-- slynxbar: up to four bars: which edge, how thick, hidden or always there,
-  what's on each and in which order. **Widgets**: the clock, the music, the clipboard's history and the rest.
-- slynxterm: Looks: the terminal's font, its colours (terminal themes, apart
-  from the desktop theme: the ones that come with slynx, yours, your own from a harmony, a live
-  preview), the cursor and the title. Features: an own start command instead of your shell (bash -l,
-  tmux, ssh …; a program slynx asks for still starts that one; if it fails, the window stays and says
-  why), the key it opens with (changed in System → Keys), suggestions as you type (bash: the rest of
-  a command, quiet after the cursor, from what you typed in that window, your bash history, then
-  slynx's list; → takes it, it's never run), scrollback, the mouse and the bell.
-- millerSX: the file manager: hidden files, the columns, the
-  gallery, its helpers and the thumbnail cache.
-- slynxedit: the Tab key, spaces, wrapping long lines.
-- slynxmail: how often it looks for mail, who it tells you about, the browser for
-  HTML mails, the Trash (a cat or a bin, emptied by itself if you like), your tags.
-- slynxmedia: the projects folder, 30 or 60 frames a second, the preview at
-  start, the replay buffer.
-- slynxshot: what the snip and Print keys take, and where it goes.
-- slynxclip: what you copied stays when its program closes; a
-  history of copied texts, if you want one.
-- slynxlock: what waits under the password line: a fortune, the MOTD or nothing.
-- slynxsaver: what the screensaver shows, its colours, and Test now.
-- slynxkbd: the on-screen keyboard, on or off, and its size.
-- slynxvault: your passwords. A new user makes the vault here
-  (its master password); then the list, Import… (pass, the keyring, Chromium, a CSV), Export…,
-  and when it locks itself.
+## The areas
 
-## System: the machine
+- [Appearance](slynxsys-appearance): themes, fonts, screens, workspaces, touch, language
+- Programs: default programs & the settings of each program, described in its own text
+- [System](slynxsys-system): input, keys, sound, network, power, hardware, disks, processes, startup
+- [Tools, Server](slynxsys-server): own tools, web servers, WireGuard, remote machines
+- [AI](slynxsys-ai): models, pictures, voice, speech recognition, search, other machines
+- [Security](slynxsys-security): ports, SSH, browsers, firewall, updates, keyring
+- Documentation: this Handbook, the icons, About slynx with the version for bug reports
 
-- Input: keyboard layouts and how to switch them, your own layouts, the mouse
-  and the touchpad.
-- Keys: the keys for everything, yours to change; a key that is already taken
-  asks first.
-- Sound: where sound plays and is heard, how loud, every program playing or
-  recording, and how each sound card is used.
-- Network: Wi-Fi, your saved connections (VPNs too) and the devices; and
-  Bluetooth: devices, pairing, blocking, being visible, and the
-  Bluetooth sign on the bar; Off at login switches it off each time you log in.
-- Power: the battery, the screen's brightness (now and at each login), and what happens when you leave
-  the computer alone, close the lid or press the power button. A desktop (no battery) gets one set
-  of times under "When it's left alone" and no battery warnings; without a lid nothing about
-  closing it. A wireless mouse's or keyboard's battery doesn't count as the computer's.
-- Frame rate limit: slynxcap, the small Xorg module the limit in Appearance →
-  Screen needs (fewer frames, a cooler graphics chip). Xorg only loads a module built against itself
-  (21.1, 26 and XLibre each their own), so slynx brings its source: the page says whether it's there
-  for the Xorg that runs, how to build it (make, make install) and switches it on. Highly
-  experimental: build it and use it at your own risk.
-- Hardware: processor, memory, graphics (and who holds its memory), disks.
-- Sensors: every temperature and fan, with the chip's own limits.
-- Monitor: the last minute of CPU, memory, network, the hottest temperature and each
-  graphics card that says how busy it is (AMD, NVIDIA), and
-  every running process (busiest first): ■ asks one to stop, ⊘ stops it at once. slynxcontrol's meters
-  open it.
-- Task manager (Ctrl+Shift+Escape): what is running, to find and end: End asks it, Kill stops
-  it at once, or all of one program together.
-- Startup: what starts at login, what programs may wake
-  on demand, and the system's services at boot.
+## Default programs
 
-## Tools: what you run here
+*Programs, Defaults* sets which program opens a kind of file. The choice is
+valid for all desktops. Other… lists every installed program.
 
-Tools: local sites, servers and the AI helpers you run on this machine: start, stop,
-their logs. **New tool…** makes one and **Edit** changes one: its commands, its folder and address,
-its category (a tab), and up to five actions of its own; **Try** runs a command before you save it.
-They're files in ~/.config/slynx/tools.
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Text and code** | any program | slynxedit |
+| **Web browser** | any program | not set by slynx |
+| **Mail** | any program | slynxmail |
+| **Calendar** | any program | slynxcal |
+| **Folders** | any program | millerSX |
+| **Terminal** | any terminal | slynxterm |
+| **Compare files** | any program | slynxedit |
+| **Pictures, PDF** | any program | slynxview |
+| **Videos, Music** | any program | not set by slynx |
+| **Documents, Spreadsheets, Presentations** | any program | the installed office suite |
 
-## AI: the models and their helpers
 
-- Defaults: which model, image server, voice, speech to text and web search
-  AIcoveSX uses when a persona doesn't say (Auto: the one that runs, else the first; another
-  machine's too), and when what nobody uses stops: the model and every helper. A helper that's busy
-  (a picture that takes long) counts as used. **Models on this machine**: Auto (the chat model, the
-  picture server and the voice stay loaded together while they fit in the GPU's memory; when one
-  doesn't, what isn't needed steps aside, the helpers first, the chat model last, and the chat model
-  comes back after the picture or the voice), Always together, or One at a time. Recommended for
-  the machine (Auto where its GPU's memory can be read: AMD, NVIDIA with nvidia-smi, or none and the
-  computer's memory; else One at a time). What each server takes is measured when it starts and
-  shown there. A server marked to always take turns with the chat model (its window, Programs)
-  does so whatever this says.
-- Chat: the language models on this machine: start them, their settings, delete
-  what you don't need; Find models downloads new ones from Hugging Face.
-- Machines: your other computers (every Host in ~/.ssh/config) whose models
-  and helpers slynx may use, over ssh.
-- Pictures, Voice, Listen,
-  Search: the image servers, the voice, speech to text (whisper) and the web search
-  the AIs use. Voice also downloads Fish Audio S2 Pro (5.9 GB, personal use only) and runs it with
-  llama-server: found by itself once it's there (Chat's llama-server and models folder, unless you
-  set others). It stops when unused for a minute (5, 10, or as in Defaults); whether it and the chat
-  model stay loaded together is Defaults' Models on this machine. Listen finds whisper.cpp's whisper-server and its models by itself (or where you set
-  them) and lists one Whisper per model: ▶ starts it, one at a time. You speak: any language (it
-  hears which), or always one; an English-only model (.en) always listens to English. Pictures finds
-  stable-diffusion.cpp's sd-server and the picture models (Z-Image, Qwen-Image, FLUX.2, each with its
-  VAE and text encoder) in the image models folder and in the images folders of plugged-in drives,
-  and lists each with ▶, one at a time. Starting one stops whatever else of its kind runs here.
-  Every server and model has its folder button: it opens where its model file is (a tool of
-  yours: its folder), in your program for folders.
-  Search finds a SearXNG of your own (its folder, its Python environment, its settings.yml) and
-  starts it; json has to be switched on in its settings.yml, and the page says when it isn't.
+## In other desktops
 
-## Security: what can reach this machine
+slynxsys runs on any X11 desktop. Some settings are read only by parts that start with a slynx session; their pages say
+so there.
 
-- Open ports: what listens here, and who can reach it.
-- SSH: your keys, and who may log in here. **Create new…** makes a key with
-  every choice ssh-keygen has (type, size, passphrase, format, a security key's options);
-  **Change passphrase…** changes the passphrase of the key you picked. Passphrases never go on a
-  command line. **The agent**: ssh-agent started with your session (off at first), and keys added to
-  it the first time ssh uses them.
-- Browsers: every extension in your browsers (Chromium, Chrome, Brave, Vivaldi,
-  Firefox, LibreWolf, Waterfox, Thunderbird): who put it there, what it may do, block it for good
-  (Chromium, Chrome, Brave, Firefox: where the others read their policies isn't documented).
-- Firewall: what may come in from the network.
-- Traffic: who connects where (slynxtraffic), and whether the traffic
-  guard starts at boot (off unless you switch it on).
-- Updates: on Slackware what slackpkg (and slackpkg+) would update: new
-  packages first, then the blacklisted (⤓ downloads one into Downloads, checked against slackpkg's
-  checksums; "Download all blacklisted" all of them), security fixes (⚠), your SlackBuilds whose
-  version or build differs from sbopkg's active repository or sbotools' tree, whichever is installed
-  (the line on top says which, and when it was synced; › updates one in a terminal with sbopkg -i or
-  sboupgrade), the rest. Refresh fetches slackpkg's list; syncing the SlackBuilds stays yours
-  (sbopkg -r, sbocheck). Without slackpkg's list the SlackBuilds still show. Edit opens slackpkg's mirrors, blacklist and greylist (slackpkg+), slackpkgplus.conf,
-  sbopkg.conf and its blacklist, sbotools.conf: only the files that are there. Elsewhere the system's own
-  updater.
-- Passwords & keyring: the keyring, where programs keep their own secrets, and every saved password, the keyring's and the programs' (Name · Where, to sort): Switch it off… or Delete it…
-  (from the next login; it asks first and says who keeps programs' secrets then). Saved passwords…: the
-  programs' own (Chromium, Chrome, Brave, Vivaldi, Opera, Edge; Firefox, LibreWolf, Waterfox,
-  Thunderbird; the keyring) in a window, read only: sort, find, show, copy, Export… into Documents.
+Only in slynx:
 
-## Server: what this machine serves and reaches
+- Keys, Workspaces, Startup (At login, On demand), Frame rate limit
+- Appearance: the desktop background, title bars, shadows & fading windows, edge snapping, full screen, the GTK theme, the
+  colours & fonts for GTK & Qt programs, the handle for touch screens
+- Language & locale: the locale for other programs. The language of slynx itself is valid everywhere
+- Power: everything about idle, lid, power button, low battery, the brightness at login
+- Bluetooth: Off at login. Disks: the warning when a disk is full. SSH: Start ssh-agent at login
+- the Print & snip keys of slynxshot
 
-- Web: your wwwdev sites, Apache or nginx: start, stop, their sites and files.
-- WireGuard: tunnels to your other machines.
-- Remote machines: the machines you work with, whether they answer, a terminal
-  to each.
+Only until logout: keyboard, mouse, touchpad, screens.
 
-## Documentation: these pages
+To be started by the user: slynxbar, slynxsaver, slynxkbd.
 
-How slynx works, every key, every program, this page, the themes, and every icon slynx brings.
-**About slynx**: which slynx this is (version, build, when and on what system it was built), with
-**Copy** for a bug report; `slynxsys --version` says the same. The version is at the sidebar's foot too.
+Everything else works in every desktop.
+
+## Commands
+
+| Command |  |
+| --- | --- |
+| `slynxsys` | open the window |
+| `slynxsys --page security/ssh` | open a page, also with a tab |
+| `slynxsys --list` | list all pages |
+| `slynxsys --version` | version, build, system |
+
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/` | all settings of slynx, plain text |
+| `~/.config/mimeapps.list` | default programs |

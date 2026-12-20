@@ -1,0 +1,88 @@
+<!-- made by tools/handbook from handbook/slynxart.txt in the slynx repository: change it there -->
+
+# slynxart: pictures with a local AI model
+
+Generates pictures from a text with the picture server set up in slynxsys: sd-server from
+stable-diffusion.cpp. The server starts when needed. Model, style, LoRAs can be saved as a look, for the
+user or for an AI persona of [AIcoveSX](AIcoveSX).
+
+## Start
+
+- slynxnav: slynx group
+- *slynxsys, AI, Pictures*: Open slynxart
+- AIcoveSX: in the AI persona's window under Pictures
+
+| Command |  |
+| --- | --- |
+| `slynxart` | the last state of the window |
+| `slynxart look.txt` | open this look |
+| `slynxart --for folder` | Save as… is preset to the AI persona with this folder |
+
+
+## Generate
+
+Paint generates one picture, the status line counts the steps. Stop cancels it, the model stays loaded.
+Again repeats the shown picture with a new seed.
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Prompt** | what the picture shows |  |
+| **Model** | a picture model on this machine or another one | as in Defaults |
+| **Shape** | Wide 1344 × 768, Square 1024 × 1024, Portrait 832 × 1216, Landscape 1216 × 832 | Wide |
+| **Seed** | same seed, same settings: same picture; empty: random | empty |
+| **Steps** | more steps: slower, finer; Turbo models need about 8 | the model's own |
+| **CFG** | how strictly the prompt is followed; Turbo models 1, others 4 to 7 | the model's own |
+| **Style** | added to every prompt | empty |
+| **Looks like** | the AI persona's appearance, shown only for its looks | from AIcoveSX |
+| **Face fix** | finds small faces, repaints them in more detail | on |
+
+
+Keep this seed takes over the seed of the shown picture: small changes to the prompt then change the
+picture only a little.
+
+Face fix needs the face detector on the server. slynxsys sets it up for Z-Image when
+adetailer/face_yolov8n.safetensors is in the folder of the image models.
+
+## LoRAs
+
+A LoRA is a small file that adds a face or a style to a model. Add LoRA… takes .safetensors files, up to
+six.
+
+- Face, Style: in AIcoveSX a face is used only when the AI persona is in the picture, a style always
+- Trigger word: placed before the prompt
+- Strength: 1.00 as trained
+
+A LoRA works only with the model family it was trained for. Doesn't fit this model appears after
+generating, not for a server on another machine.
+
+## Looks
+
+A look contains model, shape, steps, CFG, style, Face fix, LoRAs. Prompt & seed aren't part of it. Save as…
+creates one, for the user or an AI persona. Save overwrites the open one. Rename… & Delete… are under
+Look ▾.
+
+In AIcoveSX a look is selected in the AI persona's window under Pictures. Looks aren't included when an AI
+persona is exported.
+
+## Pictures
+
+The earlier pictures are shown below the current one, newest first.
+
+| Key |  |
+| --- | --- |
+| **Click** | restore the picture with all its settings |
+| **←, →, Home, End, wheel** | move through the pictures |
+| **Right click** | Save picture…, Delete (to the trash) |
+| **Click on the large picture** | open it in slynxview |
+
+
+The picture file doesn't contain the prompt, the .txt beside it does.
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.local/share/slynx/slynxart/pictures/` | pictures, each with its settings as .txt |
+| `~/.local/share/slynx/looks/, loras/` | the user's looks & LoRAs |
+| `~/AIcoveSX/personas/name/looks/, loras/` | those of an AI persona |
+| `~/.cache/slynx/slynxart/` | the last state of the window |

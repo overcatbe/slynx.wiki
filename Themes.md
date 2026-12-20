@@ -1,97 +1,71 @@
-<!-- made by tools/wiki-sync from data/doc/themes.md in the slynx repository: change it there -->
+<!-- made by tools/handbook from handbook/themes.txt in the slynx repository: change it there -->
 
-# Themes
+# Themes: colours, desktop, icons
 
-Everything slynx draws comes from one theme: colours, fonts, sizes, corners, spacing. Change it
-in slynxsys → Appearance, and every slynx program follows at once. Programs that aren't
-slynx's (GTK and Qt programs, browsers) get the fonts and as much of the look as they allow.
+A theme sets the colours, the desktop, shapes & icons of all slynx programs. Changes are visible at once. GTK &
+Qt programs get the colours too, when they start. Fonts aren't part of a theme, they are described under
+[Appearance](slynxsys-appearance).
 
-## Choosing and making themes
+## Choose
 
-Appearance has seven tabs: **Themes**, **Edit**, **Fonts**, **Screen**, **Workspaces**, **Touch** and
-**Language & locale**.
+Included: mars (dark, the default), slynx, TheOriginalSlynx, sunny (light), Cobalt Dawn (light). Use activates a
+theme, Edit changes it, Export… writes it to a file with its picture, Import… reads one, Delete removes one of the
+user's own.
 
-- Themes lists your themes and the ones that come with slynx. **Use** switches to
-  one, **Edit** opens it on the Edit tab, **Delete** removes one of yours (click it twice).
-  slynx comes with **mars** (dark: the one you start with), **sunny** and
-  **Cobalt Dawn** (light), **slynx** and **TheOriginalSlynx** (green on deep plum: the colours slynx
-  was made in). A theme you save is in the list straight away.
-- Edit shows at the top which theme you're editing. **Save** keeps your changes.
-  To make a new theme instead, type a name under **or create new** (or let the die think of one) and
-  then Save. **↺** beside the name brings the theme back as it was last saved.
-- Fonts: the fonts, and how text is drawn. They're yours, not the theme's:
-  they live in a file of their own, so switching or importing themes never changes your fonts.
-- Screen: the screens and their sizes, the way to slynxbar's
-  settings, windows snapping to half the screen, how fullscreen games are shown, the frame rate limit.
-- Workspaces: how many, and a tiling template for each that wants one.
-- Touch: bigger rows and buttons for fingers, the long-press, and the handle in
-  a bottom corner.
-- Language & locale: how dates and numbers look, and which language slynx speaks.
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **slynx's colours in other desktops too** | off: GTK & Qt settings are restored at logout | off |
 
-## One colour, worked out
 
-A theme starts from **Tone** (Dark or Light) and **Your colour**. The **Harmony** picks two more
-colours from yours on the wheel: Mono, Analogous, Complementary, Split, Triadic or Tetradic. Your
-colour is the accent (what's chosen, the main button), colour 2 the keyboard focus.
+## Edit
 
-- The wheel is a disc: round for the hue, towards the middle paler (white in the middle). Drag a
-  dot anywhere on it; dragging colour 2 or 3 makes it yours. The bar beside it makes the dot you last
-  touched (the one with a ring) brighter or darker.
-- **↺** beside Your colour works everything out from it again.
-- **Desktop**: one colour (A), a gradient from one colour to another (A → B), or there and back
-  (A → B → A, the second colour held through the middle), at any **Angle** (0 up, 90 to the right,
-  180 down).
-- **Picture**: a wallpaper over it. **Choose…** opens millerSX to pick one, or right-click a picture
-  in millerSX → **Set as wallpaper**. **Strength** below 100 % lets the colour or gradient show
-  through, **✕** takes the picture away again. Pictures on a server can't be used: copy them to this machine first.
-  With two monitors or more, **A picture per monitor** gives each its own (Choose… per monitor, or
-  The theme's). That's this computer's, saved at once, not part of the theme; off, every monitor
-  shows the theme's picture again.
-- **Windows → Tint**: grey windows, or a hint of colour 1, 2 or 3.
+A theme is calculated from one colour. Save keeps the changes, a name under or create new creates a new theme, ↺
+restores the saved state.
 
-## The colours
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Tone** | Dark, Light | of the theme |
+| **Your colour** | the accent | of the theme |
+| **Harmony** | Mono, Analogous, Complementary, Split, Triadic, Tetradic: determines colour 2 & 3 | of the theme |
+| **Tint** | None (grey), Colour 1, 2, 3: a hint of colour in the greys | of the theme |
 
-The harmony works out every colour, so they're folded away. Open **Colours** (under Windows) to set
-one yourself:
 
-| Colour | Where |
-|---|---|
-| Background | the windows |
-| Dark background | sidebars, the editor |
-| Fields, lines | text fields, buttons, borders and the lines between rows |
-| Text, Quieter text | words, and quieter words |
-| Danger | warnings, things that delete |
-| Fine | good news, strings in code |
+On the colour wheel each colour can be dragged. Colours sets single ones by hand: Background, Dark background,
+Fields & lines, Text, Quieter text, Danger, Fine, Selected text. They stay when the harmony changes; ↺ calculates
+them again, as does a change of the tone.
 
-A colour you set here is yours: changing Your colour, the harmony, the wheel or the tint leaves it
-as it is, and the text and the accent are made to stand out from your background. **↺** beside
-Colours works them all out again; switching between Dark and Light starts them over too.
+## Desktop
 
-Below them: **Corners**, **Borders**, **Padding** and **Spacing** in px, the **GTK theme** that GTK
-programs get, and the **Icons**: slynx's own, slynx's with another theme as a backup, or one of your own.
-Their **Colours**: the two they're drawn in, one into the other (the same twice: one colour). They
-follow the theme (made to stand out from the background) until you set them; **↺** gives the
-theme's back. The desktop's colours have a **↺** of their own too.
+One colour, a gradient (A → B) or there & back (A → B → A) at any angle. A picture can lie over it:
 
-Under them: **3D look**, **Soft shadows under windows** and **Windows fade in and out**, the last two off
-unless a theme switches them on.
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Picture** | PNG, JPEG, WebP, SVG on this machine | none |
+| **Strength** | 0 to 100 %, lower values let the colour through | 100 % |
+| **In the theme's colours** | the picture as a shape in the colours of the theme | off |
+| **Per monitor** | a picture for each monitor, not part of the theme | off |
 
-GTK and Qt programs can't colour slynx's icons themselves (they'd be black): **Render slynx icons for
-GTK**, beside the GTK theme, gives them a copy with the colours written in (about 4 MB, in
-~/.local/share/icons/slynx-colors), made again whenever the theme is saved; off, the copy goes.
-Qt and KDE programs also get the theme's colours as a colour scheme, slynx.colors: Krita and other
-programs with a theme menu of their own list it as "slynx". Programs take colours and icons when they
-start: close them and open them again. Firefox, Thunderbird and Electron programs paint themselves
-and only take light or dark.
 
-## Fonts
+## Windows, icons
 
-**Normal** for everything and **Headings** for headings. Small text takes the normal font, a bit
-smaller. The terminal's font is on slynxsys → Programs → slynxterm. Any installed font works;
-pt sizes grow with the scale, px sizes stay exact, so bitmap fonts like Terminus stay sharp.
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Corners, Borders, Padding, Spacing** | in px | 3, 1, 12, 8 |
+| **3D look** | 0 to 40 % | of the theme |
+| **Soft shadows under windows** | on, off | of the theme |
+| **Windows fade in and out** | on, off | of the theme |
+| **GTK theme** | the shapes of GTK programs | Adwaita |
+| **Render slynx icons for GTK** | a coloured copy of the icons, about 4 MB | off |
+| **Icons in title bars** | on, off | on |
+| **Icons** | slynx only; slynx with backup; Custom | of the theme |
 
-On the right, how text is drawn: smooth edges (antialiasing), hinting, and the subpixel order (None
-draws grey edges, the others colour them for your screen's pixel layout).
 
-**Title bars**: Normal, Bigger or Biggest. The windows' title bars grow, and their text, buttons and
-little icon with them, for eyes that like it bigger. Like the fonts, it's the same in every theme.
+Firefox, Thunderbird, Electron programs only follow light or dark. The file format is described under
+[The theme file](Theme-file).
+
+## Files
+
+| File |  |
+| --- | --- |
+| `~/.config/slynx/theme` | the theme in use |
+| `~/.config/slynx/themes/` | the user's themes |
