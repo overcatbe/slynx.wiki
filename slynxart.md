@@ -34,14 +34,14 @@ Again repeats the shown picture with a new seed.
 | **CFG** | how strictly the prompt is followed; Turbo models 1, others 4 to 7 | the model's own |
 | **Style** | added to every prompt | empty |
 | **Looks like** | the AI persona's appearance, shown only for its looks | from AIcoveSX |
-| **Face fix** | finds small faces, repaints them in more detail | on |
+| **Faces** | small faces painted again, in more detail: Off, Gentle, Normal, Strong. Strong can change the expression | Normal |
 
 
 Keep this seed takes over the seed of the shown picture: small changes to the prompt then change the
 picture only a little.
 
-Face fix needs the face detector on the server. slynxsys sets it up for Z-Image when
-adetailer/face_yolov8n.safetensors is in the folder of the image models.
+Faces needs the face detector beside the image models: adetailer/face_yolov8n.safetensors. Z-Image &
+Qwen-Image use it; FLUX.2 paints without.
 
 ## LoRAs
 
@@ -57,7 +57,7 @@ generating, not for a server on another machine.
 
 ## Looks
 
-A look contains model, shape, steps, CFG, style, Face fix, LoRAs. Prompt & seed aren't part of it. Save as…
+A look contains model, shape, steps, CFG, style, Faces, LoRAs. Prompt & seed aren't part of it. Save as…
 creates one, for the user or an AI persona. Save overwrites the open one. Rename… & Delete… are under
 Look ▾.
 

@@ -23,7 +23,8 @@ their own settings. They belong to the user, not to the theme. pt sizes grow wit
 ## Screen
 
 The screens as a picture: click selects one, dragging changes its position. After Apply the change has to be
-confirmed with Keep it, otherwise it is undone after 15 seconds. It is restored at every login.
+confirmed with Keep these settings, otherwise it is undone after 15 seconds. Until then Apply waits; leaving the page
+undoes it at once. It is restored at every login.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
@@ -31,7 +32,7 @@ confirmed with Keep it, otherwise it is undone after 15 seconds. It is restored 
 | **Main screen** | shows slynxbar | the one X reports |
 | **Mode** | resolution & refresh rate | the current one |
 | **Rotation** | Normal, Left, Upside down, Right | Normal |
-| **Scale** | Auto (from Xft.dpi, 96 is 1×), 1×, 1.5×, 2× | Auto |
+| **Scale** | Auto (from Xft.dpi, 96 is 1×), 1×, 1.25×, √2×, 1.5×, 1.75×, 2× | Auto |
 
 
 Edge snapping, full screen, the frame rate limit: see [slynx-wm](slynx-wm).

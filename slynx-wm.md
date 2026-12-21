@@ -60,6 +60,11 @@ Fixed:
 | **Media keys** | volume, mute, microphone, touchpad, brightness |
 
 
+## Screens
+
+Screens arranged anew (another one left of or above the main one): every window moves with its own screen, stays
+where it was on it.
+
 ## Window menu
 
 Minimise, Maximise, Fullscreen, Move, Resize, To workspace, Always on top, On every workspace, Add to a

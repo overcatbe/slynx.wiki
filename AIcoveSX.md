@@ -65,7 +65,7 @@ Edit opens a window with Answer, Thinking, Voice (text, seed, speak again, save)
 While it is open, switching, answer again & delete are blocked in this chat.
 
 Pictures are shown with 300 px on the longer side, a click opens them in [slynxview](slynxview). The icon in the
-corner opens the prompt, shape, seed to paint the picture again. If another picture model is busy, AIcoveSX asks again
+corner opens the prompt, shape, seed, Faces to paint the picture again. If another picture model is busy, AIcoveSX asks again
 every 10 seconds, up to 5 minutes.
 
 ## Long chats
@@ -138,6 +138,21 @@ Longer texts as projects with chapters. Talk discusses the open chapter with an 
 text: Take, No, Edit…, Take all, No to all. Memory keeps notes on each chapter, the cast, the threads; what the user edits is
 locked. Keep versions saves every change with git.
 
+Review puts notes on the open chapter: a dotted line in the text, a list at the right. They never change the text. Check
+works without a model: phrases from the Slop list…, many gestures close together, long dialogue, repeated words, sentences
+that start alike, "It wasn't X. It was Y." from three on. Review lets the AI persona chosen in Talk read the chapter, or
+only the selected part, with the story memory & write notes: the passage, the kind, why, sometimes a suggestion. "gives it
+away" means a character shows too early what they would hide; it works best with the cast in Memory. A chapter too long
+for the model is read in parts. Without notes, the reason is in Talk.
+
+Try it puts a suggestion into the text as a change to take or decline. Ask… takes the note to Talk. Dismiss means it isn't
+a problem, Check won't bring it back. If a passage changes too much, its note is outdated. The notes are gone when the
+window is closed.
+
+Cast… opens beside the Writing window, always for the chapter open there; a tick is saved at once. It sets who is in
+the chapter: the AI persona gets only their entries of the cast. Without a pick it's whoever is named
+in the chapter.
+
 Import… reads pasted text, HTML, PDF, Markdown. Export… writes Markdown, plain text, HTML, EPUB, Word. Copy for AO3 copies a
 chapter as HTML.
 
@@ -173,6 +188,7 @@ checked with SHA-256. A zip that contains links to other files or folders isn't 
 | `~/AIcoveSX/personas/name/` | everything of an AI persona: persona.txt, memory, modes, knowledge, looks, loras, voices, jobs |
 | `~/AIcoveSX/personas/name/chats/` | one folder per chat: chat.json, pictures, audio |
 | `~/AIcoveSX/writing/` | the projects of Writing |
+| `~/AIcoveSX/writing/slop.txt` | the phrases Check looks for, one per line, \* for any word |
 | `~/AIcoveSX/persona-settings.txt` | sentences for all AI personas |
 | `~/AIcoveSX/access.txt` | File access |
 | `~/AIcoveSX/never.txt` | Never write |

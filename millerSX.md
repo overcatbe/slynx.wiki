@@ -151,12 +151,15 @@ all files, one for all folders below. Links aren't followed, other mounted disks
 | **Git in the context menu** | on, off | off |
 | **Git colours** | new: green, changed: red; not as root | off |
 | **Automount** | USB sticks, not encrypted ones | off |
+| **Actions** | commands of yours: name, for files (\*.dae, \*.obj), command (%f the files, %p their folder), in a terminal or not | none |
 | **A trash button in the toolbar** | click opens, right click empties | on |
 | **The trash in the bookmarks** | on, off | on |
 | **Icon** | A cat (asleep: empty, sick: full), A bin | A cat |
 
 
 Trusted programs, folders with their own order, network places are listed on the page too.
+
+Actions appear at the bottom of the right-click menu, under a line, for the files they fit. A command without %f or %p gets the files at the end.
 
 ## Files
 
@@ -165,5 +168,6 @@ Trusted programs, folders with their own order, network places are listed on the
 | `~/.config/slynx/miller` | settings |
 | `~/.config/slynx/miller-sorting.conf` | folders with their own order |
 | `~/.config/slynx/miller-trusted` | trusted programs |
+| `~/.config/slynx/actions/` | your actions, one small text file each |
 | `~/.config/gtk-3.0/bookmarks` | bookmarks |
 | `~/.cache/thumbnails/` | thumbnails, shared with other file managers |

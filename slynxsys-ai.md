@@ -6,6 +6,10 @@ Sets up the servers used by [AIcoveSX](AIcoveSX), [slynxart](slynxart),
 [slynxvoice](slynxvoice). Everything runs locally or on the user's other machines. The servers have to be
 installed: llama.cpp, stable-diffusion.cpp, whisper.cpp, SearXNG.
 
+Under llama-server, sd-server & whisper-server: the version found against the one this slynx was tested with (the
+versions in [Getting started with AI](Getting-started-with-AI)), built for Vulkan, CUDA or the processor only. Red: too old for this
+slynx, or built without a graphics card.
+
 ## Defaults
 
 Used when the AI persona doesn't specify anything else. Auto takes the running server, else the first one.
@@ -87,6 +91,26 @@ Web search with a local SearXNG. The format json has to be enabled in its settin
 | --- | --- | --- |
 | **SearXNG folder** | where it is installed | found automatically |
 | **settings.yml** | its configuration | found automatically |
+
+
+## Check
+
+A small job for each server of this machine, on a click: llama.cpp answers & calls a tool (the chat model that runs,
+else the one in Defaults), stable-diffusion.cpp paints a picture (its row icon opens it), whisper.cpp answers to a second
+of silence, Voice starts & answers (it doesn't speak), SearXNG finds something (one query goes out to the internet).
+Each row shows what the server is built for (Vulkan, CUDA, ROCm, CPU), its version, the model it was checked with, the
+result. Below: every model of this machine, each with its own check. Check servers checks the servers, Check models
+every model (that takes a while: each one is loaded); Stop ends it. The servers it started stop by themselves when
+unused.
+
+The model tabs (Chat, Pictures, Voice, Listen) have the same check as a row icon. A row that failed turns red & says why,
+e.g. doesn't call tools: AIcoveSX can't search, read files or paint with that model.
+
+| Command |  |
+| --- | --- |
+| `slynxsys --ai check` | the servers, in a terminal |
+| `slynxsys --ai check --models` | every model of this machine |
+| `slynxsys --ai check --all` | both |
 
 
 ## Machines

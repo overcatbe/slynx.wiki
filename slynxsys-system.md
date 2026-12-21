@@ -13,11 +13,15 @@ existing one.
 | --- | --- | --- |
 | **Repeat after** | delay of a held key, in ms | the one X uses |
 | **Repeat speed** | repeats per second | the one X uses |
+| **Num Lock at login** | Default, On, Off | Default |
+| **Caps Lock at login** | Default, On, Off | Default |
 | **Speed** | mouse & touchpad, -100 to 100 | 0 |
 | **On** | the touchpad | on |
 | **Tap to click** | on, off | on |
 | **Natural scrolling** | the content follows the fingers | off |
 
+
+A password field says "Caps Lock" at its right end while Caps Lock is on.
 
 ## Keys
 
