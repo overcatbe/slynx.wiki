@@ -103,6 +103,7 @@ Under *Appearance, Screen*:
 | Setting | What it can be | Default |
 | --- | --- | --- |
 | **Edge snapping** | a window dropped at the top edge is maximised, at the side it takes that half | off |
+| **Hide title bar when maximised** | Alt+F10, Super+↓ or Restore in the window's menu on slynxbar bring the window back | off |
 | **Bypass compositor in fullscreen** | on, off | on |
 | **Minimise on focus loss** | fullscreen windows | on |
 | **Limit frame rate** | needs slynxcap, an experimental Xorg module | off |

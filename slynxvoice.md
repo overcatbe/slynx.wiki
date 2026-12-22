@@ -76,11 +76,11 @@ llama.cpp runs S2 Pro with fixed values: the settings from Temperature to Window
 | Command |  |
 | --- | --- |
 | `git apply --check file` | test whether a patch fits |
-| `git apply /usr/local/share/slynx/llama/common.patch` | settings from the request, for all models |
-| `git apply /usr/local/share/slynx/llama/s2-pro.patch` | S2 Pro uses them |
+| `git apply /usr/share/slynx/llama/common.patch` | settings from the request, for all models |
+| `git apply /usr/share/slynx/llama/s2-pro.patch` | S2 Pro uses them |
 
 
-Installed from a package they are in /usr/share/slynx/llama. Then build llama.cpp, select this llama-server under *AI, Voice*. Each patch names the llama.cpp version it was made for: git checkout that version before the patches. The tested one is under *AI → Check*, Tested versions.
+Built from source they are in /usr/local/share/slynx/llama. Then build llama.cpp, select this llama-server under *AI, Voice*. Each patch names the llama.cpp version it was made for: git checkout that version before the patches. The tested one is under *AI → Check*, Tested versions.
 
 ## Licence
 
