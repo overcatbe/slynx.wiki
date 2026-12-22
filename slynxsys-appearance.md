@@ -31,6 +31,7 @@ A monitor plugged in later is set as it was kept here; an unknown one gets its o
 | **Mode** | resolution & refresh rate | the current one |
 | **Rotation** | Normal, Left, Upside down, Right | Normal |
 | **Scale** | Auto (from Xft.dpi, 96 is 1×), 1×, 1.25×, √2×, 1.5×, 1.75×, 2×; the screen's, not part of the theme | Auto |
+| **Colour temperature** | 2500 K (warm) to 6500 K (neutral), for all screens, by hand; also a widget of [slynxbar](slynxbar) | 6500 K |
 
 
 Edge snapping, full screen, the frame rate limit: see [slynx-wm](slynx-wm).
@@ -60,6 +61,8 @@ The locale sets the format of dates, numbers, paper, units, currency in all prog
 
 slynx comes in English, German, Greek, Spanish. More languages… downloads the fun languages from GitHub: Pirate, Pirate salty, Wizard, Wienerisch, LOLCAT, USS Enterprise. Import… takes a .po or .mo file. Both are checked with msgfmt before they are used.
 
+Time zone: the zone of the whole computer, such as Europe/Athens. The time there is shown below the field. Apply needs the root password. Open slynx programs change at once, others after a restart.
+
 ## Files
 
 | File |  |
@@ -67,6 +70,7 @@ slynx comes in English, German, Greek, Spanish. More languages… downloads the 
 | `~/.config/slynx/theme` | the theme in use |
 | `~/.config/slynx/screen` | the screens |
 | `~/.config/slynx/display` | the scale |
+| `~/.config/slynx/temperature` | the colour temperature |
 | `~/.config/slynx/touch` | touch |
 | `~/.config/slynx/language` | language & locale |
 | `~/.local/share/slynx/locale/` | added languages |

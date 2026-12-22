@@ -38,6 +38,7 @@ If the bar is full, launchers & windows that don't fit are behind ». Windows ge
 - Network: click opens *Network*, right click switches VPNs
 - Bluetooth: click lists the paired devices, right click the same as a menu, with Search for devices …
 - Sound: click opens the volume, also for each program & the microphone; wheel changes it by 5 %, middle click mutes
+- Colour temperature: the wheel makes the screen's colours cooler or warmer, click opens a slider, middle click switches between neutral & the last warm value
 - Clipboard: the copied texts, with the history of [slynxclip](slynxclip) on
 - Keyboard: the active layout, click selects another one
 - Lock keys: Caps Lock & Num Lock, lit when on (for keyboards without lights)
