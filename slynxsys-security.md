@@ -2,26 +2,20 @@
 
 # slynxsys, Security: ports, SSH, browsers, firewall, updates
 
-Traffic is described under [slynxtraffic](slynxtraffic), the keyring under
-[slynx-keyring](slynx-keyring).
+Traffic is described under [slynxtraffic](slynxtraffic), the keyring under [slynx-keyring](slynx-keyring).
 
 ## Open ports
 
-Every port a program listens on, with the networks it can be reached from. Name all shows the names of root's
-programs, after the root password.
+Every port a program listens on, with the networks it can be reached from. Name all shows the names of root's programs, after the root password.
 
 ## SSH
 
-- Your keys: copy the public key, Create new… with all options of ssh-keygen, Change passphrase…. Passphrases
-  never appear on a command line
+- Your keys: copy the public key, Create new… with all options of ssh-keygen, Change passphrase…. Passphrases never appear on a command line
 - May log in here: the keys in \~/.ssh/authorized_keys
-- Allow a new device: login by password for 10 minutes, to copy a key. The page shows the time left & says so if it
-  is still open afterwards
-- Phone code: a TOTP code in addition to the password, with rescue codes. Works with the usual authenticator
-  apps
+- Allow a new device: login by password for 10 minutes, to copy a key. The page shows the time left & says so if it is still open afterwards
+- Phone code: a TOTP code in addition to the password, with rescue codes. Works with the usual authenticator apps
 
-Keys only isn't accepted if sshd wouldn't take the user's key. The page says why: there is no key, or the file or a folder
-above it belongs to somebody else or can be written by others (chmod go-w).
+Keys only isn't accepted if sshd wouldn't take the user's key. The page says why: there is no key, or the file or a folder above it belongs to somebody else or can be written by others (chmod go-w).
 
 A resident key of a security key is restored on another computer with ssh-keygen -K.
 
@@ -36,16 +30,13 @@ A resident key of a security key is restored on another computer with ssh-keygen
 
 ## Browsers
 
-All extensions in Chromium, Chrome, Brave, Vivaldi, Firefox, LibreWolf, Waterfox, Thunderbird: who installed
-them, what they are allowed to do. Block switches one off permanently through the browser's policies, possible in
-Chromium, Chrome, Brave, Firefox.
+All extensions in Chromium, Chrome, Brave, Vivaldi, Firefox, LibreWolf, Waterfox, Thunderbird: who installed them, what they are allowed to do. Block switches one off permanently through the browser's policies, possible in Chromium, Chrome, Brave, Firefox.
 
 Saved passwords… under Passwords & keyring shows the passwords saved in browsers, read only.
 
 ## Firewall
 
-Off by default. When on, it blocks all incoming connections except the allowed ports. Outgoing connections
-keep working. Every listening program has a row.
+Off by default. When on, it blocks all incoming connections except the allowed ports. Outgoing connections keep working. Every listening program has a row.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
@@ -58,13 +49,9 @@ It uses nftables with a table of its own, slynx_fw, other rules aren't changed.
 
 ## Updates
 
-On Slackware the page shows what slackpkg would update: new packages, security fixes (⚠), blacklisted packages,
-SlackBuilds from sbopkg or sbotools. Refresh updates the list of slackpkg. ⤓ downloads a package, checked against
-the checksums. Packages are installed with slackpkg by root, not here; SlackBuilds can be updated in a
-terminal.
+On Slackware the page shows what slackpkg would update: new packages, security fixes (⚠), blacklisted packages, SlackBuilds from sbopkg or sbotools. Refresh updates the list of slackpkg. ⤓ downloads a package, checked against the checksums. Packages are installed with slackpkg by root, not here; SlackBuilds can be updated in a terminal.
 
-Edit opens the configuration files of slackpkg, slackpkg+, sbopkg, sbotools, if installed. On other systems the
-page opens their updater.
+Edit opens the configuration files of slackpkg, slackpkg+, sbopkg, sbotools, if installed. On other systems the page opens their updater.
 
 ## Files
 

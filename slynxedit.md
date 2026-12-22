@@ -2,8 +2,7 @@
 
 # slynxedit: the editor
 
-Editor for code & text: tabs, a folder tree, syntax colours, side by side comparison. Up to 24 files in one
-window.
+Editor for code & text: tabs, a folder tree, syntax colours, side by side comparison. Up to 24 files in one window.
 
 ## Start
 
@@ -56,26 +55,19 @@ In the text:
 
 ## Files
 
-A • marks unsaved changes; closing asks. A file changed on the disk by another program is reloaded. If it
-has unsaved changes here, nothing is overwritten: Reload takes the version from the disk, Save keeps the one
-in the editor.
+A • marks unsaved changes; closing asks. A file changed on the disk by another program is reloaded. If it has unsaved changes here, nothing is overwritten: Reload takes the version from the disk, Save keeps the one in the editor.
 
-Encoding (UTF-8, Latin-1) & line endings (LF, CRLF) stay as they are in the file. Text, Encoding or Line
-endings changes them with the next save.
+Encoding (UTF-8, Latin-1) & line endings (LF, CRLF) stay as they are in the file. Text, Encoding or Line endings changes them with the next save.
 
-A right click in the tree: New file…, New folder…, Rename…, Move to trash, Copy path, Show in millerSX, Open
-terminal here.
+A right click in the tree: New file…, New folder…, Rename…, Move to trash, Copy path, Show in millerSX, Open terminal here.
 
 ## Tabs, column view
 
-Column view shows two files side by side, each column has its own tabs. A tab can be dragged: within the row,
-to the other column, to another slynxedit window, to the desktop for a window of its own. Unsaved changes
-are kept.
+Column view shows two files side by side, each column has its own tabs. A tab can be dragged: within the row, to the other column, to another slynxedit window, to the desktop for a window of its own. Unsaved changes are kept.
 
 ## Compare
 
-In column view Compare marks the differences between the two files, as they are in the editor. Both scroll
-together.
+In column view Compare marks the differences between the two files, as they are in the editor. Both scroll together.
 
 | Key |  |
 | --- | --- |
@@ -85,19 +77,15 @@ together.
 
 Ctrl+Z undoes it, nothing is written before saving. Text, Differences as a .diff shows them like diff -u.
 
-For a .new file on Slackware: select both files in millerSX, right click, Compare. The installed file is on
-the left. For /etc open the folder as root first.
+For a .new file on Slackware: select both files in millerSX, right click, Compare. The installed file is on the left. For /etc open the folder as root first.
 
 ## Languages
 
-C, Shell, Python, PHP, JavaScript, CSS, HTML, Lua, Markdown, JSON, conf & ini, Diff, Perl, YAML, SQL, Rust,
-Go, BBCode. The language is recognised by the file name; a right click on the tab, Colours selects another
-one. The colours come from the theme, or from the terminal theme if set in [slynxterm](slynxterm).
+C, Shell, Python, PHP, JavaScript, CSS, HTML, Lua, Markdown, JSON, conf & ini, Diff, Perl, YAML, SQL, Rust, Go, BBCode. The language is recognised by the file name; a right click on the tab, Colours selects another one. The colours come from the theme, or from the terminal theme if set in [slynxterm](slynxterm).
 
 ## Suggestions
 
-Off by default. After two letters at the end of a line, the rest of a word appears dim: from this file, from
-the other open files, from the language. → inserts it.
+Off by default. After two letters at the end of a line, the rest of a word appears dim: from this file, from the other open files, from the language. → inserts it.
 
 ## Settings
 

@@ -17,20 +17,15 @@ Own services & scripts with start, stop, log. New tool… creates one, Edit chan
 
 ## Web
 
-*Server, Web* shows Apache, nginx & wwwdev, if installed: state, version, sites,
-configuration files. Start, Stop, Reload, Restart, On at boot need the root password. wwwdev runs local
-copies of PHP sites without root.
+*Server, Web* shows Apache, nginx & wwwdev, if installed: state, version, sites, configuration files. Start, Stop, Reload, Restart, On at boot need the root password. wwwdev runs local copies of PHP sites without root.
 
 ## WireGuard
 
-*Server, WireGuard* switches tunnels Up & Down, Details shows wg show. Find tunnels reads
-the names from /etc/wireguard, which only root can read. Create new generates the keys, writes the
-configuration, shows the public key for the other side.
+*Server, WireGuard* switches tunnels Up & Down, Details shows wg show. Find tunnels reads the names from /etc/wireguard, which only root can read. Create new generates the keys, writes the configuration, shows the public key for the other side.
 
 ## Remote machines
 
-*Server, Remote machines* lists the hosts in \~/.ssh/config, whether they answer a ping, with
-a button for SSH in a terminal. Some servers don't answer pings, SSH can still work. Create new adds a host.
+*Server, Remote machines* lists the hosts in \~/.ssh/config, whether they answer a ping, with a button for SSH in a terminal. Some servers don't answer pings, SSH can still work. Create new adds a host.
 
 ## Files
 

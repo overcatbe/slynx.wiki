@@ -2,9 +2,7 @@
 
 # slynxart: pictures with a local AI model
 
-Generates pictures from a text with the picture server set up in slynxsys: sd-server from
-stable-diffusion.cpp. The server starts when needed. Model, style, LoRAs can be saved as a look, for the
-user or for an AI persona of [AIcoveSX](AIcoveSX).
+Generates pictures from a text with the picture server set up in slynxsys: sd-server from stable-diffusion.cpp. The server starts when needed. Model, style, LoRAs can be saved as a look, for the user or for an AI persona of [AIcoveSX](AIcoveSX).
 
 ## Start
 
@@ -21,8 +19,7 @@ user or for an AI persona of [AIcoveSX](AIcoveSX).
 
 ## Generate
 
-Paint generates one picture, the status line counts the steps. Stop cancels it, the model stays loaded.
-Again repeats the shown picture with a new seed.
+Paint generates one picture, the status line counts the steps. Stop cancels it, the model stays loaded. Again repeats the shown picture with a new seed.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
@@ -37,32 +34,25 @@ Again repeats the shown picture with a new seed.
 | **Faces** | small faces painted again, in more detail: Off, Gentle, Normal, Strong. Strong can change the expression | Normal |
 
 
-Keep this seed takes over the seed of the shown picture: small changes to the prompt then change the
-picture only a little.
+Keep this seed takes over the seed of the shown picture: small changes to the prompt then change the picture only a little.
 
-Faces needs the face detector beside the image models: adetailer/face_yolov8n.safetensors. Z-Image &
-Qwen-Image use it; FLUX.2 paints without.
+Faces needs the face detector beside the image models: adetailer/face_yolov8n.safetensors. Z-Image & Qwen-Image use it; FLUX.2 paints without.
 
 ## LoRAs
 
-A LoRA is a small file that adds a face or a style to a model. Add LoRA… takes .safetensors files, up to
-six.
+A LoRA is a small file that adds a face or a style to a model. Add LoRA… takes .safetensors files, up to six.
 
 - Face, Style: in AIcoveSX a face is used only when the AI persona is in the picture, a style always
 - Trigger word: placed before the prompt
 - Strength: 1.00 as trained
 
-A LoRA works only with the model family it was trained for. Doesn't fit this model appears after
-generating, not for a server on another machine.
+A LoRA works only with the model family it was trained for. Doesn't fit this model appears after generating, not for a server on another machine.
 
 ## Looks
 
-A look contains model, shape, steps, CFG, style, Faces, LoRAs. Prompt & seed aren't part of it. Save as…
-creates one, for the user or an AI persona. Save overwrites the open one. Rename… & Delete… are under
-Look ▾.
+A look contains model, shape, steps, CFG, style, Faces, LoRAs. Prompt & seed aren't part of it. Save as… creates one, for the user or an AI persona. Save overwrites the open one. Rename… & Delete… are under Look ▾.
 
-In AIcoveSX a look is selected in the AI persona's window under Pictures. Looks aren't included when an AI
-persona is exported.
+In AIcoveSX a look is selected in the AI persona's window under Pictures. Looks aren't included when an AI persona is exported.
 
 ## Pictures
 

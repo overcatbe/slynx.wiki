@@ -16,9 +16,6 @@ Sends files to a paired device through OBEX Object Push. Requires obexd, part of
 
 ## Sending
 
-Only paired devices are listed, connected ones first. Pairing is done under
-*Bluetooth*. The device has to accept the transfer. Cancel stops it.
-When everything is sent, the window closes with a notification. After an error it stays open with the
-reason.
+Only paired devices are listed, connected ones first. Pairing is done under *Bluetooth*. The device has to accept the transfer. Cancel stops it. When everything is sent, the window closes with a notification. After an error it stays open with the reason.
 
 If obexd is blocked under Startup, On demand… opens that page: allow org.bluez.obex there.

@@ -18,13 +18,11 @@ Window manager with a built-in compositor: frames, title bars, workspaces, tilin
 | **Right click on the desktop** | [slynxnav](slynxnav) |
 
 
-Alt + drag can be switched off under *Keys*, for programs such as Blender that use it
-themselves.
+Alt + drag can be switched off under *Keys*, for programs such as Blender that use it themselves.
 
 ## Keys
 
-All but the last group can be changed under *Keys*, own keys with commands are added
-there too, up to 16.
+All but the last group can be changed under *Keys*, own keys with commands are added there too, up to 16.
 
 | Key |  |
 | --- | --- |
@@ -62,19 +60,15 @@ Fixed:
 
 ## Screens
 
-Screens arranged anew (another one left of or above the main one): every window moves with its own screen, stays
-where it was on it.
+Screens arranged anew (another one left of or above the main one): every window moves with its own screen, stays where it was on it.
 
 ## Window menu
 
-Minimise, Maximise, Fullscreen, Move, Resize, To workspace, Always on top, On every workspace, Add to a
-bar…, Change icon…, Close.
+Minimise, Maximise, Fullscreen, Move, Resize, To workspace, Always on top, On every workspace, Add to a bar…, Change icon…, Close.
 
 ## Workspaces, tiling
 
-One to eight workspaces. A workspace is free or has a template of zones: Halves, Top and bottom, Thirds,
-2×2. The lines between the zones are dragged in the picture. A program can be set for each zone, for a
-terminal a folder too. It starts in its zone at login.
+One to eight workspaces. A workspace is free or has a template of zones: Halves, Top and bottom, Thirds, 2×2. The lines between the zones are dragged in the picture. A program can be set for each zone, for a terminal a folder too. It starts in its zone at login.
 
 On a workspace with a template:
 
@@ -87,13 +81,11 @@ On a workspace with a template:
 
 Remove template … closes the windows of the workspace & deletes its setup.
 
-Programs that draw their own title bar, such as Firefox, have no frame. In Firefox Title Bar under
-Customize Toolbar… switches to the frame of slynx.
+Programs that draw their own title bar, such as Firefox, have no frame. In Firefox Title Bar under Customize Toolbar… switches to the frame of slynx.
 
 ## Full screen
 
-A window in full screen is drawn without the compositor: less latency, the frame rate of the program,
-variable refresh rate if the monitor supports it.
+A window in full screen is drawn without the compositor: less latency, the frame rate of the program, variable refresh rate if the monitor supports it.
 
 ## Settings
 

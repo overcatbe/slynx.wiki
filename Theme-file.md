@@ -2,8 +2,7 @@
 
 # The theme file: format & variables of a theme
 
-Plain text, one variable per line: name = value. \~/.config/slynx/theme is the theme in use. Without it slynx starts
-with mars.
+Plain text, one variable per line: name = value. \~/.config/slynx/theme is the theme in use. Without it slynx starts with mars.
 
 - variables that aren't set keep their default
 - $name is the value of another variable, the order doesn't matter: focus = $accent
@@ -11,8 +10,7 @@ with mars.
 - # at the start of a line or after a space begins a comment
 - unknown names are ignored
 
-Saved themes are in \~/.config/slynx/themes, exported ones end in .slynxtheme. slynxsys writes themes without comments &
-without unused own names. Colours are #rrggbb, #rgb or X11 names. Sizes are px at scale 1.
+Saved themes are in \~/.config/slynx/themes, exported ones end in .slynxtheme. slynxsys writes themes without comments & without unused own names. Colours are #rrggbb, #rgb or X11 names. Sizes are px at scale 1.
 
 ## Colours
 
@@ -73,7 +71,6 @@ without unused own names. Colours are #rrggbb, #rgb or X11 names. Sizes are px a
 | **pressed** | change when pressed, in % | 16 |
 | **shadows** | soft shadows | off |
 | **fades** | fading windows | off |
-| **scale** | auto (Xft.dpi / 96) or a factor | auto |
 
 
 ## Icons, GTK
@@ -100,8 +97,7 @@ without unused own names. Colours are #rrggbb, #rgb or X11 names. Sizes are px a
 
 ## Fonts
 
-Fonts belong to the user, not to the theme. They are in \~/.config/slynx/fonts, with the same syntax; font lines in a
-theme are ignored. Values are fontconfig names: size= in points grows with the scale, pixelsize= doesn't.
+Fonts belong to the user, not to the theme. They are in \~/.config/slynx/fonts, with the same syntax; font lines in a theme are ignored. Values are fontconfig names: size= in points grows with the scale, pixelsize= doesn't.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |

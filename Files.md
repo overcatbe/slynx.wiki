@@ -6,9 +6,7 @@ The files of each program are listed in its own text.
 
 ## During a slynx session
 
-Written at login & with every change of the theme, removed at logout. The previous content is restored, so other
-desktops look as before. After a crash /etc/xdg/autostart/slynx-leave.desktop does that when another desktop
-starts.
+Written at login & with every change of the theme, removed at logout. The previous content is restored, so other desktops look as before. After a crash /etc/xdg/autostart/slynx-leave.desktop does that when another desktop starts.
 
 | File |  |
 | --- | --- |
@@ -76,6 +74,4 @@ slynx-clean removes this. It has to run before the package is removed, once as t
 | `slynx-clean --do --own` | also slynx's own folders, after a question |
 
 
---own deletes all of the user's data in these folders: mailboxes, passwords, the keyring, calendars, contacts, the voices of
-slynxvoice, the looks, LoRAs & pictures of slynxart. Export them first. \~/AIcoveSX, \~/slynxmedia & \~/models are never
-touched.
+--own deletes all of the user's data in these folders: mailboxes, passwords, the keyring, calendars, contacts, the voices of slynxvoice, the looks, LoRAs & pictures of slynxart. Export them first. \~/AIcoveSX, \~/slynxmedia & \~/models are never touched.

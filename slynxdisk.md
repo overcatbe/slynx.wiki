@@ -15,7 +15,6 @@ Writes an ISO or .img to a USB stick or SD card byte for byte, then reads it bac
 
 ## Writing
 
-Only USB sticks & SD cards are listed, never a disk with the system or swap on it. Everything on the stick
-is erased, after a question. Writing needs the root password.
+Only USB sticks & SD cards are listed, never a disk with the system or swap on it. Everything on the stick is erased, after a question. Writing needs the root password.
 
 Cancel stops it; the stick is half written then.

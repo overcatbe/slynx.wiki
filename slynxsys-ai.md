@@ -2,13 +2,9 @@
 
 # slynxsys, AI: local AI models & servers
 
-Sets up the servers used by [AIcoveSX](AIcoveSX), [slynxart](slynxart),
-[slynxvoice](slynxvoice). Everything runs locally or on the user's other machines. The servers have to be
-installed: llama.cpp, stable-diffusion.cpp, whisper.cpp, SearXNG.
+Sets up the servers used by [AIcoveSX](AIcoveSX), [slynxart](slynxart), [slynxvoice](slynxvoice). Everything runs locally or on the user's other machines. The servers have to be installed: llama.cpp, stable-diffusion.cpp, whisper.cpp, SearXNG.
 
-Under llama-server, sd-server & whisper-server: the version found against the one this slynx was tested with (the
-versions in [Getting started with AI](Getting-started-with-AI)), built for Vulkan, CUDA or the processor only. Red: too old for this
-slynx, or built without a graphics card.
+Under llama-server, sd-server & whisper-server: the version found against the one this slynx was tested with (the versions in [Getting started with AI](Getting-started-with-AI)), built for Vulkan, CUDA or the processor only. Red: too old for this slynx, or built without a graphics card.
 
 ## Defaults
 
@@ -21,16 +17,13 @@ Used when the AI persona doesn't specify anything else. Auto takes the running s
 | **Models on this machine** | Auto: together when they fit; Always together; one at a time | recommended for the machine |
 
 
-Stop when idle applies to the chat model & all servers, on other machines too. The voice on this machine has
-its own setting. A server that is working counts as used.
+Stop when idle applies to the chat model & all servers, on other machines too. The voice on this machine has its own setting. A server that is working counts as used.
 
-With Auto, servers not needed are stopped when the GPU memory isn't sufficient, the chat model last. It is
-loaded again after the picture or the voice. The memory each server needs is measured when it starts.
+With Auto, servers not needed are stopped when the GPU memory isn't sufficient, the chat model last. It is loaded again after the picture or the voice. The memory each server needs is measured when it starts.
 
 ## Chat
 
-All GGUF models in the models folder & the usual places, with start, stop, settings. Find models… searches Hugging
-Face, downloads can be paused & resumed. Models of Ollama are listed too.
+All GGUF models in the models folder & the usual places, with start, stop, settings. Find models… searches Hugging Face, downloads can be paused & resumed. Models of Ollama are listed too.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
@@ -38,8 +31,7 @@ Face, downloads can be paused & resumed. Models of Ollama are listed too.
 | **llama-server** | the program | found automatically |
 
 
-Settings of a model: name, description, model file, eyes (the file for images), context, GPU layers, KV cache,
-flash attention, threads, batch, further options. An empty field leaves the value to llama-server.
+Settings of a model: name, description, model file, eyes (the file for images), context, GPU layers, KV cache, flash attention, threads, batch, further options. An empty field leaves the value to llama-server.
 
 - Temperature: higher is more varied
 - Min-p, Top-p, Top-k: limit the choice to the more likely words
@@ -62,8 +54,7 @@ Uses sd-server with Z-Image, Qwen-Image, FLUX.2. A model is listed only if its V
 
 ## Voice
 
-Uses llama-server with Fish Audio S2 Pro. Download fetches it (5.9 GB) after the licence is confirmed; it is free for
-research & non-commercial use only.
+Uses llama-server with Fish Audio S2 Pro. Download fetches it (5.9 GB) after the licence is confirmed; it is free for research & non-commercial use only.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
@@ -95,16 +86,17 @@ Web search with a local SearXNG. The format json has to be enabled in its settin
 
 ## Check
 
-A small job for each server of this machine, on a click: llama.cpp answers & calls a tool (the chat model that runs,
-else the one in Defaults), stable-diffusion.cpp paints a picture (its row icon opens it), whisper.cpp answers to a second
-of silence, Voice starts & answers (it doesn't speak), SearXNG finds something (one query goes out to the internet).
-Each row shows what the server is built for (Vulkan, CUDA, ROCm, CPU), its version, the model it was checked with, the
-result. Below: every model of this machine, each with its own check. Check servers checks the servers, Check models
-every model (that takes a while: each one is loaded); Stop ends it. The servers it started stop by themselves when
-unused.
+A small job for each server of this machine, on a click: llama.cpp answers & calls a tool (the chat model that runs, else the one in Defaults), stable-diffusion.cpp paints a picture (its row icon opens it), whisper.cpp answers to a second of silence, Voice starts & answers (it doesn't speak), SearXNG finds something (one query goes out to the internet). Each row shows what the server is built for (Vulkan, CUDA, ROCm, CPU), its version, the model it was checked with, the result. Below: every model of this machine, each with its own check. Check servers checks the servers, Check models every model (that takes a while: each one is loaded); Stop all ends it. The servers it started stop by themselves after the check.
 
-The model tabs (Chat, Pictures, Voice, Listen) have the same check as a row icon. A row that failed turns red & says why,
-e.g. doesn't call tools: AIcoveSX can't search, read files or paint with that model.
+- ✔ works, with the seconds
+- ! works partly, e.g. doesn't call tools: AIcoveSX can't search, read files or paint with that model
+- ↑ the server is too old: update
+- ✘ failed, with the reason: not enough graphics memory, a model file is missing, another program uses the port …; else the last error of its log
+- – nothing here to check
+
+Row icons: the check, the picture, the log of a failed check, the tested versions for a server too old. The model tabs (Chat, Pictures, Voice, Listen) have the same check as a row icon.
+
+Too old is a server from before the version this slynx was tested with, by the date of its source folder; without that folder the age is unknown. Tested versions shows them all, with addresses & the commands that build them.
 
 | Command |  |
 | --- | --- |
@@ -115,19 +107,13 @@ e.g. doesn't call tools: AIcoveSX can't search, read files or paint with that mo
 
 ## Machines
 
-Uses the models & servers of other computers over SSH, with a key or the agent, without a password prompt. All hosts from
-\~/.ssh/config are listed, Add a machine… creates one. This computer itself isn't listed for use.
+Uses the models & servers of other computers over SSH, with a key or the agent, without a password prompt. All hosts from \~/.ssh/config are listed, Add a machine… creates one. This computer itself isn't listed for use.
 
-For each machine the page shows the number of models & voice apps, the names of the servers for pictures, search,
-speech recognition. slynx has to be installed there, in the same version on both. Without slynx only servers that
-run there by themselves can be used, such as llama-server, LM Studio, Ollama, SearXNG; they are never started or
-stopped from here.
+For each machine the page shows the number of models & voice apps, the names of the servers for pictures, search, speech recognition. slynx has to be installed there, in the same version on both. Without slynx only servers that run there by themselves can be used, such as llama-server, LM Studio, Ollama, SearXNG; they are never started or stopped from here.
 
-A server started on another machine is stopped from here when it is idle. If this computer is gone, it stops by
-itself 3 minutes after the idle time, 13 minutes by default. If another computer uses it, it keeps running.
+A server started on another machine is stopped from here when it is idle. If this computer is gone, it stops by itself 3 minutes after the idle time, 13 minutes by default. If another computer uses it, it keeps running.
 
-Stop on another machine doesn't wait until the model has ended. Starting a model there right after it can take up to
-20 seconds. If the machine doesn't answer or the model can't be stopped, slynx says so; the connection is closed anyway.
+Stop on another machine doesn't wait until the model has ended. Starting a model there right after it can take up to 20 seconds. If the machine doesn't answer or the model can't be stopped, slynx says so; the connection is closed anyway.
 
 ## Files
 

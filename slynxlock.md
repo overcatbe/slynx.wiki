@@ -2,8 +2,7 @@
 
 # slynxlock: the lock screen
 
-Locks the screen until the user's password is entered. The desktop picture stays visible. A fingerprint
-works too, if PAM is set up for it (fprintd).
+Locks the screen until the user's password is entered. The desktop picture stays visible. A fingerprint works too, if PAM is set up for it (fprintd).
 
 ## Lock
 
@@ -12,8 +11,7 @@ works too, if PAM is set up for it (fprintd).
 | **Super+L, Ctrl+Alt+L** | lock the screen |
 
 
-Also in slynxnav & the session dialog. [slynx-power](slynx-power) locks when idle, when the lid is
-closed, before sleep, as set under *Power*.
+Also in slynxnav & the session dialog. [slynx-power](slynx-power) locks when idle, when the lid is closed, before sleep, as set under *Power*.
 
 ## On the lock screen
 
@@ -29,9 +27,7 @@ Below: a fortune (bsd-games, fortune-mod), /etc/motd or nothing.
 
 Nothing can be pasted into the password line, copied or marked out of it.
 
-Without the password nothing is possible by default. Sleep, Restart, Shut down can be allowed on the lock
-screen. Restart & Shut down ask first; unsaved work is lost. Log out isn't offered: if slynx was started on
-the console, it would lead to a logged-in console.
+Without the password nothing is possible by default. Sleep, Restart, Shut down can be allowed on the lock screen. Restart & Shut down ask first; unsaved work is lost. Log out isn't offered: if slynx was started on the console, it would lead to a logged-in console.
 
 ## Settings
 

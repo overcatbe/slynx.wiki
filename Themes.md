@@ -2,15 +2,11 @@
 
 # Themes: colours, desktop, icons
 
-A theme sets the colours, the desktop, shapes & icons of all slynx programs. Changes are visible at once. GTK &
-Qt programs get the colours too, when they start. Fonts aren't part of a theme, they are described under
-[Appearance](slynxsys-appearance).
+A theme sets the colours, the desktop, shapes & icons of all slynx programs. Changes are visible at once. GTK & Qt programs get the colours too, when they start. Fonts aren't part of a theme, they are described under [Appearance](slynxsys-appearance).
 
 ## Choose
 
-Included: mars (dark, the default), slynx, TheOriginalSlynx, sunny (light), Cobalt Dawn (light). Use activates a
-theme, Edit changes it, Export… writes it to a file with its picture, Import… reads one, Delete removes one of the
-user's own.
+Included: mars (dark, the default), slynx, TheOriginalSlynx, sunny (light), Cobalt Dawn (light). Use activates a theme, Edit changes it, Export… writes it to a file with its picture, Import… reads one, Delete removes one of the user's own.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
@@ -19,8 +15,7 @@ user's own.
 
 ## Edit
 
-A theme is calculated from one colour. Save keeps the changes, a name under or create new creates a new theme, ↺
-restores the saved state.
+A theme is calculated from one colour. Save keeps the changes, a name under or create new creates a new theme, ↺ restores the saved state.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
@@ -30,9 +25,7 @@ restores the saved state.
 | **Tint** | None (grey), Colour 1, 2, 3: a hint of colour in the greys | of the theme |
 
 
-On the colour wheel each colour can be dragged. Colours sets single ones by hand: Background, Dark background,
-Fields & lines, Text, Quieter text, Danger, Fine, Selected text. They stay when the harmony changes; ↺ calculates
-them again, as does a change of the tone.
+On the colour wheel each colour can be dragged. Colours sets single ones by hand: Background, Dark background, Fields & lines, Text, Quieter text, Danger, Fine, Selected text. They stay when the harmony changes; ↺ calculates them again, as does a change of the tone.
 
 ## Desktop
 
@@ -47,10 +40,7 @@ One colour, a gradient (A → B) or there & back (A → B → A) at any angle. A
 | **Per monitor** | each monitor all of the above its own: Wallpaper, its picture or folder, Change, Strength, In the theme's colours; the settings for all are gone then; not part of the theme | off |
 
 
-The colour or gradient is always there, the wallpaper only lies over it. A slideshow without pictures (no folder,
-an empty one, one on a server) shows none. The slideshow's folder, everything per monitor: this machine's,
-not the theme's: an exported theme doesn't take them along. Switched on the first time, each monitor starts as
-the settings for all are; switched off, then on again, each keeps its own.
+The colour or gradient is always there, the wallpaper only lies over it. A slideshow without pictures (no folder, an empty one, one on a server) shows none. The slideshow's folder, everything per monitor: this machine's, not the theme's: an exported theme doesn't take them along. Switched on the first time, each monitor starts as the settings for all are; switched off, then on again, each keeps its own.
 
 ## Windows, icons
 
@@ -66,8 +56,7 @@ the settings for all are; switched off, then on again, each keeps its own.
 | **Icons** | slynx only; slynx with backup; Custom | of the theme |
 
 
-Firefox, Thunderbird, Electron programs only follow light or dark. The file format is described under
-[The theme file](Theme-file).
+Firefox, Thunderbird, Electron programs only follow light or dark. The file format is described under [The theme file](Theme-file).
 
 ## Files
 

@@ -2,8 +2,7 @@
 
 # slynx-mount: network folders
 
-Mounts a network address as a folder that every program can open. Usually started by millerSX: enter the
-address in the address field.
+Mounts a network address as a folder that every program can open. Usually started by millerSX: enter the address in the address field.
 
 ## Addresses
 

@@ -2,8 +2,7 @@
 
 # slynxview: pictures
 
-Picture viewer, also for PDF pages. A picture is fitted to the window, never enlarged beyond its own
-size.
+Picture viewer, also for PDF pages. A picture is fitted to the window, never enlarged beyond its own size.
 
 ## Start
 
@@ -41,8 +40,6 @@ size.
 
 ## Formats
 
-Built in: PNG, JPEG, WebP, SVG. With ffmpeg: AVIF, HEIC, TIFF, GIF (first frame), BMP, ICO, JPEG XL,
-TGA, PCX, PPM, PGM, PBM, DDS, EXR, HDR, QOI. With pdftoppm (poppler): PDF.
+Built in: PNG, JPEG, WebP, SVG. With ffmpeg: AVIF, HEIC, TIFF, GIF (first frame), BMP, ICO, JPEG XL, TGA, PCX, PPM, PGM, PBM, DDS, EXR, HDR, QOI. With pdftoppm (poppler): PDF.
 
-Pictures larger than 8192 pixels are read at 8192. PDF pages are drawn by pdftoppm in a separate
-process, scripts in a PDF never run. An enlarged page is drawn again at the higher resolution.
+Pictures larger than 8192 pixels are read at 8192. PDF pages are drawn by pdftoppm in a separate process, scripts in a PDF never run. An enlarged page is drawn again at the higher resolution.
