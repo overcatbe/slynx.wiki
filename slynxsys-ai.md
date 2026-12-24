@@ -44,7 +44,7 @@ Settings of a model: name, description, model file, eyes (the file for images), 
 
 ## Pictures
 
-Uses sd-server with Z-Image, Qwen-Image, FLUX.2. A model is listed only if its VAE & text encoder are there too.
+Uses sd-server with Z-Image, Qwen-Image, FLUX.2 dev. A model is listed only if its VAE & text encoder are there too.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
