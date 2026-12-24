@@ -26,6 +26,9 @@ File manager with Miller columns: every folder from / to the current one has its
 | **Enter, double click** | open |
 | **Typing** | jump to a name |
 | **Ctrl+A, Esc** | select all, none |
+| **Space, Insert** | mark, one down; these marks stay while moving in the column. Commands act on what is marked, not on the current file |
+| **+, -** | mark, unmark by name: \*.jpg, or a part of the name |
+| **\*** | turn the marks round |
 | **Ctrl+C, Ctrl+X, Ctrl+V** | copy, cut, paste |
 | **Ctrl+Shift+V** | paste as link |
 | **Delete** | move to the trash |
@@ -115,8 +118,8 @@ Permissions as ticks or as a number (755), for several items at once. Everything
 | --- | --- | --- |
 | **Hidden files at start** | on, off | off |
 | **Folders above files** | on, off | on |
-| **Column width** | 120 to 600 px | 230 |
-| **Preview at least** | 150 to 900 px | 280 |
+| **Column width** | 90 to 450 pt | 173 |
+| **Preview at least** | 112 to 675 pt | 210 |
 | **Clicks and drags** | Classic: right click selects; Unleashed: right click & drag don't; Auto: Classic in touch mode, else Unleashed | Auto |
 | **Restart prompt after updates** | on, off | on |
 | **Folders show** | Gallery, Details | Gallery |

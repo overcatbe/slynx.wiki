@@ -30,6 +30,7 @@ Editor for code & text: tabs, a folder tree, syntax colours, side by side compar
 | **Ctrl+Shift+F** | search the folder |
 | **Ctrl+G** | go to a line |
 | **Ctrl+B** | show or hide the folder |
+| **↑, ↓, Enter** | in the folder: move, open |
 | **Ctrl+\\** | column view |
 | **F4** | terminal below the file |
 | **F10** | wrap long lines |

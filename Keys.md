@@ -76,6 +76,9 @@
 | **Enter, double click** | open |
 | **Typing** | jump to a name |
 | **Ctrl+A, Esc** | select all, none |
+| **Space, Insert** | mark, one down; these marks stay while moving in the column. Commands act on what is marked, not on the current file |
+| **+, -** | mark, unmark by name: \*.jpg, or a part of the name |
+| **\*** | turn the marks round |
 | **Ctrl+C, Ctrl+X, Ctrl+V** | copy, cut, paste |
 | **Ctrl+Shift+V** | paste as link |
 | **Delete** | move to the trash |
@@ -162,6 +165,7 @@
 | **Ctrl+Shift+F** | search the folder |
 | **Ctrl+G** | go to a line |
 | **Ctrl+B** | show or hide the folder |
+| **↑, ↓, Enter** | in the folder: move, open |
 | **Ctrl+\\** | column view |
 | **F4** | terminal below the file |
 | **F10** | wrap long lines |
@@ -280,6 +284,15 @@
 | **Ctrl+N, Ctrl+O** | new, open |
 | **Ctrl+S, Ctrl+Shift+S** | save, save as |
 | **Ctrl+W, Ctrl+Q** | close |
+
+## [slynxsys](slynxsys)
+
+| Key |  |
+| --- | --- |
+| **↑, ↓** | the pages; in a page without a list or field: scroll |
+| **→ , ←** | into the second column, back |
+| **Tab, Shift+Tab** | next, previous part of the window |
+| **PgUp, PgDn** | scroll the page |
 
 ## [slynxterm](slynxterm)
 

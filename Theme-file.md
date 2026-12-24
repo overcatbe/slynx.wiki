@@ -10,7 +10,7 @@ Plain text, one variable per line: name = value. \~/.config/slynx/theme is the t
 - # at the start of a line or after a space begins a comment
 - unknown names are ignored
 
-Saved themes are in \~/.config/slynx/themes, exported ones end in .slynxtheme. slynxsys writes themes without comments & without unused own names. Colours are #rrggbb, #rgb or X11 names. Sizes are px at scale 1.
+Saved themes are in \~/.config/slynx/themes, exported ones end in .slynxtheme. slynxsys writes themes without comments & without unused own names. Colours are #rrggbb, #rgb or X11 names. Gaps are in pt, lines & corners in px.
 
 ## Colours
 
@@ -64,8 +64,8 @@ Saved themes are in \~/.config/slynx/themes, exported ones end in .slynxtheme. s
 | --- | --- | --- |
 | **radius** | corners | 3 |
 | **border-width** | lines | 1 |
-| **padding** | space inside | 12 |
-| **spacing** | space between | 8 |
+| **padding** | space side by side, in pt for a normal font of 11 pt, it follows the font; a number alone is px | 6pt |
+| **spacing** | space one under the other, in pt | 4.5pt |
 | **bevel** | 3D look, 0 to 40 % | 0 |
 | **hover** | change under the pointer, in % | 8 |
 | **pressed** | change when pressed, in % | 16 |
@@ -97,15 +97,15 @@ Saved themes are in \~/.config/slynx/themes, exported ones end in .slynxtheme. s
 
 ## Fonts
 
-Fonts belong to the user, not to the theme. They are in \~/.config/slynx/fonts, with the same syntax; font lines in a theme are ignored. Values are fontconfig names: size= in points grows with the scale, pixelsize= doesn't.
+Fonts belong to the user, not to the theme. They are in \~/.config/slynx/fonts, with the same syntax; font lines in a theme are ignored. Values are fontconfig names: size= in points, pixelsize= in pixels at scale 1; both grow with the scale. The small font of labels is the normal one at 85 %.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
 | **font** | everything | sans-serif:size=11 |
 | **font-heading** | headings | sans-serif:size=14:weight=bold |
-| **font-small** | labels, auto: smaller than font | auto |
 | **font-mono** | terminal | monospace:size=11 |
 | **font-fallback** | missing characters | DejaVu Sans Mono |
+| **font-px-exact** | on: pixelsize= without the scale, for bitmap fonts | off |
 | **font-antialias** | on, off | on |
 | **font-hinting** | none, slight, medium, full | slight |
 | **font-subpixel** | none, rgb, bgr, vrgb, vbgr | none |

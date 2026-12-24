@@ -63,7 +63,8 @@ In slynxbar's Clock widget.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
-| **Shows** | Time, Date and time, With seconds | Date and time |
+| **Shows** | Time, Date and time; the date as the locale for dates writes it | Date and time |
+| **Seconds** | on, off | off |
 | **12 hours** | on, off | off |
 | **The week begins on** | From the locale, Monday, Sunday | From the locale |
 | **Months** | One, Two, Three | One |

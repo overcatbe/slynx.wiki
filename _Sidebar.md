@@ -13,6 +13,7 @@
 
 **Programs**
 
+- [AIchatSX](AIchatSX)
 - [AIcoveSX](AIcoveSX)
 - [millerSX](millerSX)
 - [slynx-btsend](slynx-btsend)

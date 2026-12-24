@@ -52,7 +52,7 @@ A chat model on another machine that is writing an answer for somebody else isn'
 
 Edit opens a window with Answer, Thinking, Voice (text, seed, speak again, save), Picture (description, paint, save). While it is open, switching, answer again & delete are blocked in this chat.
 
-Pictures are shown with 300 px on the longer side, a click opens them in [slynxview](slynxview). The icon in the corner opens the prompt, shape, seed, Faces to paint the picture again. If another picture model is busy, AIcoveSX waits its turn.
+Pictures are shown with 225 pt on the longer side, a click opens them in [slynxview](slynxview). The icon in the corner opens the prompt, shape, seed, Faces to paint the picture again. If another picture model is busy, AIcoveSX waits its turn.
 
 ## Long chats
 
@@ -87,7 +87,7 @@ An AI persona has no access to files, machines or mails until the user allows it
 | **May** | Look only; Look, and commands after your yes: each one is confirmed | Look only |
 
 
-File access… sets the folders for all AI personas. Always blocked are keys, password stores, the folders of browsers, mail programs, chat programs, the logins of rclone, the data of [slynx-keyring](slynx-keyring) & [slynxvault](slynxvault), also if a link leads there. Never read takes more folders, or patterns for names such as \*.sql. System files allows reading /etc, /var/log, /usr & others; they are never written. The AIcoveSX folder is never written either, except the AI persona's own knowledge & notes.
+File access… sets the folders for all AI personas. With a model with eyes the persona also looks at pictures there, one at a time; the chat shows each one. Always blocked are keys, password stores, the folders of browsers, mail programs, chat programs, the logins of rclone, the data of [slynx-keyring](slynx-keyring) & [slynxvault](slynxvault), also if a link leads there. Never read takes more folders, or patterns for names such as \*.sql. System files allows reading /etc, /var/log, /usr & others; they are never written. The AIcoveSX folder is never written either, except the AI persona's own knowledge & notes.
 
 The question before a write or a command shows all of it & starts on No. Commands never run as root. Other machines are reached with a key of its own, created with Make its key.
 

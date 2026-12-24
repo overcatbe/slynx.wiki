@@ -95,7 +95,7 @@ A window in full screen is drawn without the compositor: less latency, the frame
 | **Alt+Tab: windows of all workspaces** | on, off | off |
 | **Scroll on the desktop changes workspace** | on, off | off |
 | **Template for, Shape** | Free, Halves, Top and bottom, Thirds, 2×2 | Free |
-| **Gap** | 0 to 32 px between zones | 0 |
+| **Gap** | 0 to 24 pt between zones | 0 |
 
 
 Under *Appearance, Screen*:

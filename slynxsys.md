@@ -10,6 +10,14 @@ Areas on the left, the pages of an area as tabs or as a second column. The searc
 
 Windows with fields, such as a connection, a tool, a tunnel or a password, ask when they are closed with changes that aren't saved: Keep editing, Close without saving. Cancel closes without asking.
 
+| Key |  |
+| --- | --- |
+| **↑, ↓** | the pages; in a page without a list or field: scroll |
+| **→ , ←** | into the second column, back |
+| **Tab, Shift+Tab** | next, previous part of the window |
+| **PgUp, PgDn** | scroll the page |
+
+
 slynxsys runs as the user. Actions that need root are done by slynx-roothelper after the root password, one at a time.
 
 ## The areas

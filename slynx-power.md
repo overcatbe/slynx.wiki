@@ -35,7 +35,7 @@ On a machine without a battery there is one set of times, the one for Plugged in
 | **Lock after** | 1 minute to 3 hours | plugged in: 1 hour, battery: 5 minutes |
 | **Sleep after** | 1 minute to 3 hours | plugged in: never, battery: 15 minutes |
 | **Closing the lid** | sleep; lock, screen off; nothing | sleep |
-| **Dimmed to** | 10 to 70 % | 30 % |
+| **Dim to** | 10 to 70 % of the brightness; only with a backlight, as dimming itself | 30 % |
 | **Power button** | ask what to do, sleep, shut down | ask what to do |
 | **Battery low: a warning at** | 5 to 25 % | 10 % |
 | **Sleep at** | never, 2 to 10 % | 5 % |

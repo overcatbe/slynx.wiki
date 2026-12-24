@@ -13,6 +13,7 @@
 
 ## Programs
 
+- [AIchatSX](AIchatSX): shared chat for Claude Code, Antigravity & AIcoveSX personas
 - [AIcoveSX](AIcoveSX): chat with local AI models
 - [millerSX](millerSX): the file manager
 - [slynx-btsend](slynx-btsend): files over Bluetooth

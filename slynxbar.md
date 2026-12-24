@@ -34,13 +34,14 @@ If the bar is full, launchers & windows that don't fit are behind ». Windows ge
 
 - Menu: opens [slynxnav](slynxnav)
 - Tray: click opens the program, right click its menu, middle click its second action
-- Workspaces: click or wheel switches
+- Workspaces: click or wheel switches; one with windows is bright, with a line under its number
 - Network: click opens *Network*, right click switches VPNs
 - Bluetooth: click lists the paired devices, right click the same as a menu, with Search for devices …
 - Sound: click opens the volume, also for each program & the microphone; wheel changes it by 5 %, middle click mutes
 - Colour temperature: the wheel makes the screen's colours cooler or warmer, click opens a slider, middle click switches between neutral & the last warm value
 - Clipboard: the copied texts, with the history of [slynxclip](slynxclip) on
 - Keyboard: the active layout, click selects another one
+- Do not disturb: a bell, click switches it on & off, right click sets it for a time. A number shows how many notifications came meanwhile, see [slynxnote](slynxnote)
 - Lock keys: Caps Lock & Num Lock, lit when on (for keyboards without lights)
 - Battery: charge & remaining time, click opens *Power*
 - Music: click controls the player, right click opens the settings. Supports all MPRIS players (VLC, Strawberry, Spotify, browsers) & MPD
@@ -53,7 +54,7 @@ If the bar is full, launchers & windows that don't fit are behind ». Windows ge
 | --- | --- | --- |
 | **Show this bar** | on, off | bar 1 on, the others off |
 | **Edge** | Bottom, Top, Left, Right; one bar per edge | Bottom |
-| **Size** | 0 to 200 px, 0: from the font | 0 |
+| **Size** | 0 to 150 pt, 0: from the font | 0 |
 | **Full length** | the whole edge or as long as needed | bar 1 on, the others off |
 | **Background** | opacity, 0 to 100 % | 100 % |
 | **Hiding** | Always visible; Dodge windows: hidden while a window covers it; Auto-hide | Auto-hide |

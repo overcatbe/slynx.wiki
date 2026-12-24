@@ -6,13 +6,14 @@ Themes, colours, icons are described under [Themes](Themes), Workspaces under [s
 
 ## Fonts
 
-Fonts for slynx's programs, in every desktop. In a slynx session GTK & Qt programs get them too, through fontconfig, Xft, their own settings. They belong to the user, not to the theme. pt sizes grow with the scale, px sizes don't.
+Fonts for slynx's programs, in every desktop. In a slynx session GTK & Qt programs get them too, through fontconfig, Xft, their own settings. They belong to the user, not to the theme. pt & px sizes grow with the scale.
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
 | **Normal** | any installed font | sans-serif, 11 pt |
 | **Headings** | any installed font | sans-serif, 14 pt, bold |
 | **Size** | of title bars: Normal, Bigger, Biggest | Normal |
+| **px without the scale** | on, off; for bitmap fonts, which look right only at their own size | off |
 | **Smooth edges (antialiasing)** | on, off | on |
 | **Hinting** | None, Slight, Medium, Full | Slight |
 | **Subpixel order** | None, RGB, BGR, Vertical RGB, Vertical BGR | None |
@@ -30,7 +31,8 @@ A monitor plugged in later is set as it was kept here; an unknown one gets its o
 | **Main screen** | shows slynxbar | the one X reports |
 | **Mode** | resolution & refresh rate | the current one |
 | **Rotation** | Normal, Left, Upside down, Right | Normal |
-| **Scale** | Auto (from Xft.dpi, 96 is 1×), 1×, 1.25×, √2×, 1.5×, 1.75×, 2×; the screen's, not part of the theme | Auto |
+| **Scale** | Auto (by the main monitor's DPI: 96 is 1×, on a laptop's panel 125, in quarters; Xft.dpi if set), 0.5×, 0.75×, 1×, 1.25×, √2×, 1.5×, 1.75×, 2×; the screen's, not part of the theme | Auto |
+| **Other programs** | Xft/DPI sent to GTK, Qt & browsers: Off (sends none), Same as slynx, 0.5×, 0.75×, 1×, 1.25×, √2×, 1.5×, 1.75×, 2× | Off |
 | **Colour temperature** | 2500 K (warm) to 6500 K (neutral), for all screens, by hand; also a widget of [slynxbar](slynxbar) | 6500 K |
 
 
@@ -54,14 +56,14 @@ The locale sets the format of dates, numbers, paper, units, currency in all prog
 
 | Setting | What it can be | Default |
 | --- | --- | --- |
-| **Locale** | any installed locale | the system's |
+| **Locale** | English (UK), English (US), German, Greek, Spanish; the system's too, if another one | the system's |
 | **slynx speaks** | As the locale, or a language of slynx | As the locale, else English |
 | **Dates** | In the locale's language, In slynx's language; only if they differ | In the locale's language |
 
 
-slynx comes in English, German, Greek, Spanish. More languages… downloads the fun languages from GitHub: Pirate, Pirate salty, Wizard, Wienerisch, LOLCAT, USS Enterprise. Import… takes a .po or .mo file. Both are checked with msgfmt before they are used.
+slynx comes in English (UK), English (US), German, Greek, Spanish. As the locale, an American system gets English (US), every other English one English (UK). More languages… downloads the fun languages from GitHub: Pirate, Pirate salty, Wizard, Wienerisch, LOLCAT, USS Enterprise. Import… takes a .po or .mo file. Both are checked with msgfmt before they are used.
 
-Time zone: the zone of the whole computer, such as Europe/Athens. The time there is shown below the field. Apply needs the root password. Open slynx programs change at once, others after a restart.
+Time zone: the zone of the whole computer, such as Europe/Athens. The open list has a search field. The time there is shown below. Apply needs the root password. Open slynx programs change at once, others after a restart.
 
 ## Files
 
