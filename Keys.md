@@ -101,6 +101,7 @@
 | **Shift+wheel, tilt the wheel** | scroll the columns sideways |
 | **Drag the edge of a column** | change its width; a double click resets it |
 | **Drag files** | Ctrl copies, Shift moves, both link, Alt or the right button asks |
+| **Drag from empty space, Shift+drag** | mark files in columns, Gallery, or Details; Ctrl adds to existing marks; Esc cancels and restores previous marks |
 
 ## [slynxart](slynxart)
 
@@ -181,6 +182,7 @@
 | **Ctrl+Home, Ctrl+End** | start, end of the file |
 | **Ctrl+←, Ctrl+→** | previous, next word |
 | **Double click, triple click** | select a word, the line |
+| **Drag** | select; past the top or bottom edge it scrolls on |
 | **F7, F8** | previous, next change |
 | **Alt+←, Alt+→** | copy the change to the left, to the right |
 

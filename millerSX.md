@@ -57,6 +57,7 @@ File manager with Miller columns: every folder from / to the current one has its
 | **Shift+wheel, tilt the wheel** | scroll the columns sideways |
 | **Drag the edge of a column** | change its width; a double click resets it |
 | **Drag files** | Ctrl copies, Shift moves, both link, Alt or the right button asks |
+| **Drag from empty space, Shift+drag** | mark files in columns, Gallery, or Details; Ctrl adds to existing marks; Esc cancels and restores previous marks |
 
 
 ## Toolbar

@@ -52,11 +52,14 @@ In the text:
 | **Ctrl+Home, Ctrl+End** | start, end of the file |
 | **Ctrl+←, Ctrl+→** | previous, next word |
 | **Double click, triple click** | select a word, the line |
+| **Drag** | select; past the top or bottom edge it scrolls on |
 
 
 ## Files
 
 A • marks unsaved changes; closing asks. A file changed on the disk by another program is reloaded. If it has unsaved changes here, nothing is overwritten: Reload takes the version from the disk, Save keeps the one in the editor.
+
+Saving a file that needs root prompts for the root password through polkit and keeps permission for that tab's file alone for up to 5 minutes idle or until the tab closes. Another root file prompts again.
 
 Encoding (UTF-8, Latin-1) & line endings (LF, CRLF) stay as they are in the file. Text, Encoding or Line endings changes them with the next save.
 
