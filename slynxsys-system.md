@@ -32,7 +32,7 @@ Output, input, volume, balance, every program playing or recording with its own 
 
 ## Network
 
-NetworkManager connections: Wi-Fi, cable, VPN. Saved connections can be connected, edited, forgotten. Hidden network… connects to a network by name, Import OpenVPN reads an .ovpn file.
+Connections: Wi-Fi, cable, VPN. Saved connections can be connected, edited, forgotten. Hidden network… connects to a network by name, Import OpenVPN reads an .ovpn file.
 
 Bluetooth: search, pair, connect, forget devices.
 
@@ -41,6 +41,14 @@ Bluetooth: search, pair, connect, forget devices.
 | **Visible to others** | for 3 minutes | off |
 | **Show on the bar** | on, off | on for new bars |
 | **Off at login** | switches Bluetooth off at every login | off |
+
+
+Network service sets the program that runs the network: NetworkManager or [slynx-net](slynx-net), the network manager of slynx (experimental). VPN settings, DNS & limitations are described there.
+
+| Setting | What it can be | Default |
+| --- | --- | --- |
+| **Run by** | NetworkManager, slynx-net | NetworkManager |
+| **Also at boot** | start slynx-net at boot | off |
 
 
 ## Hardware, Sensors

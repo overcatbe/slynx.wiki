@@ -19,6 +19,7 @@
 - [slynx-btsend](slynx-btsend): files over Bluetooth
 - [slynx-keyring](slynx-keyring): passwords of programs
 - [slynx-mount](slynx-mount): network folders
+- [slynx-net](slynx-net): network manager
 - [slynx-power](slynx-power): energy, screen, sleep
 - [slynx-wm](slynx-wm): the window manager
 - [slynxart](slynxart): pictures with a local AI model

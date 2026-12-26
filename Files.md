@@ -44,8 +44,9 @@ Written by the installation:
 | --- | --- |
 | `/etc/rc.d/rc.slynx-guard` | traffic guard, not executable: off |
 | `/etc/rc.d/rc.slynx-charge-limit` | charge limit at boot, not executable: off |
+| `/etc/rc.d/rc.slynx-net` | slynx-net at boot, not executable: off |
 | `/etc/rc.d/rc.local, rc.local_shutdown` | a block for each of them, without effect while they are off |
-| `slynx-guard.service, slynx-firewall.service, slynx-charge-limit.service` | with systemd, not enabled |
+| `slynx-guard.service, slynx-firewall.service, slynx-charge-limit.service, slynx-net.service` | with systemd, not enabled |
 | `common-auth, common-password, common-session in /etc/pam.d` | Debian only: one optional line each for the keyring |
 
 
@@ -55,6 +56,7 @@ Written in slynxsys after the root password:
 | --- | --- |
 | `/etc/slynx/firewall.conf, /etc/rc.d/rc.firewall` | firewall |
 | `/etc/slynx-guard/never, /var/log/slynx-guard.log` | traffic guard |
+| `/etc/slynx/net/, /var/log/slynx-net.log` | slynx-net: saved networks, VPNs with their keys |
 | `/etc/ssh/sshd_slynx.conf` | SSH, with one Include line in sshd_config |
 | `/etc/pam.d/sshd` | one line for phone codes |
 | `/etc/pam.d/system-auth` | three optional lines for the keyring |
@@ -74,4 +76,4 @@ slynx-clean removes this. It has to run before the package is removed, once as t
 | `slynx-clean --do --own` | also slynx's own folders, after a question |
 
 
---own deletes all of the user's data in these folders: mailboxes, passwords, the keyring, calendars, contacts, the voices of slynxvoice, the looks, LoRAs & pictures of slynxart. Export them first. \~/AIcoveSX, \~/slynxmedia & \~/models are never touched.
+--own deletes all of the user's data in these folders: mailboxes, passwords, the keyring, calendars, contacts, the voices of slynxvoice, the looks, LoRAs & pictures of slynxart; as root the networks & VPNs of slynx-net too. Export them first. \~/AIcoveSX, \~/slynxmedia & \~/models are never touched.

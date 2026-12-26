@@ -19,6 +19,7 @@
 - [slynx-btsend](slynx-btsend)
 - [slynx-keyring](slynx-keyring)
 - [slynx-mount](slynx-mount)
+- [slynx-net](slynx-net)
 - [slynx-power](slynx-power)
 - [slynx-wm](slynx-wm)
 - [slynxart](slynxart)
