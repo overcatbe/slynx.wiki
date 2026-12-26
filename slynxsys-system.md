@@ -4,6 +4,19 @@
 
 Keys are described under [slynx-wm](slynx-wm), Power under [slynx-power](slynx-power).
 
+## User
+
+Account of the logged-in user. Other accounts are created & removed in a shell (useradd, userdel).
+
+- Picture: cropped to a square, saved as \~/.config/slynx/faces/LOGIN.png (AIchatSX) & \~/.face (login screens). Paint… opens slynxart, Remove moves both files to the trash
+- Full name, room, phone numbers: GECOS field of /etc/passwd, readable by all users & programs. The characters , : = are not allowed
+- Shell: any entry of /etc/shells, effective from the next login
+- Groups: effective from the next login. The primary group is fixed, groups of system services are not listed. Removal from wheel or sudo requires confirmation: root access through sudo may be lost
+- Password expires: maximum password age, counted from the last change: never, a year, 180 or 90 days. An older password must be replaced at the next login
+- Account expires: first day without login. Empty: never
+
+Authentication: none for the picture; the user's password for name, room, phone numbers, shell & password (chfn, chsh, passwd); the root password for groups & expiry (slynx-roothelper: gpasswd, chage).
+
 ## Input
 
 Changes take effect at once, Apply keeps them. Up to four active layouts; own layouts start as a copy of an existing one.
@@ -15,10 +28,14 @@ Changes take effect at once, Apply keeps them. Up to four active layouts; own la
 | **Num Lock at login** | Default, On, Off | Default |
 | **Caps Lock at login** | Default, On, Off | Default |
 | **Speed** | mouse & touchpad, -100 to 100 | 0 |
+| **Pointer** | cursor theme, any installed icon theme with cursors | Default |
+| **Pointer size** | cursor size, 16 to 96 px | Default |
 | **On** | the touchpad | on |
 | **Tap to click** | on, off | on |
 | **Natural scrolling** | the content follows the fingers | off |
 
+
+Apply updates the window manager & GTK programs; other programs use the new pointer after a restart. The environment variables XCURSOR_THEME & XCURSOR_SIZE take precedence over both settings.
 
 A password field says "Caps Lock" at its right end while Caps Lock is on.
 
